@@ -1,0 +1,38 @@
+{
+  "app": {
+    "applicationId": "com.negi.survey.local.issue98",
+    "sha256": "e443afce369fa297bcbce3f1bb691290f1d981d2f8ccbdc720159d0ee2dacefe",
+    "test_only_classes_in_dex": {
+      "StrictHarnessSession": false,
+      "StrictRuntimeMethodRule": false,
+      "StrictInfrastructureTest": false,
+      "FixtureSelectionKt": false
+    }
+  },
+  "test": {
+    "applicationId": "com.negi.survey.local.issue98.test",
+    "sha256": "b57809dd687acc977d775da19e68a72f0239aa916ef698110ca9e0099ce9635b",
+    "test_only_classes_in_dex": {
+      "StrictHarnessSession": true,
+      "StrictRuntimeMethodRule": true,
+      "StrictInfrastructureTest": true,
+      "FixtureSelectionKt": true
+    }
+  },
+  "source_sha256": {
+    "app/build.gradle.kts": "7d25f8639449c544e8978af2aee37b4a8b33058aaa181fdbc715af5f96ce2477",
+    "app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt": "acd03d63b00b9806e58fa7e30527603bd241b884a8505b29aed146aa2f5ba5ed",
+    "app/src/androidTest/java/com/negi/survey/vm/AiViewModelSurveyBaseTest.kt": "1b6edf31629a673a95ff431c45b9576ad81c9e4bcec6460b1ae0f34c7777f3f9",
+    "app/src/androidTest/java/com/negi/survey/screens/RealLiteRtAiFollowupFlowInstrumentationTest.kt": "4a59f107246d97349dfccd5879486a5e6eb8432825052c7c451e759e5806a0a3",
+    "app/src/test/kotlin/com/negi/survey/slm/Issue98RuntimeSafetyTest.kt": "05d13db0b0f1f6d32464df32c0488eebced8e4923f60db816d3498fb399ad530",
+    "app/src/testShared/kotlin/com/negi/survey/StrictHarnessSession.kt": "57b14d2f7ee521f978e43481e805efa2011c5eedf68aa132a49593816b0a3259",
+    "app/src/testShared/kotlin/com/negi/survey/FixtureSelection.kt": "774b5b74737066cbeb150f80fa7b93b094bc9e4bacc24f91f0e9715652bcf788",
+    "app/src/testShared/kotlin/com/negi/survey/StrictRuntimeMethodRule.kt": "09545af14774832f4a14f4351957d90fda42e37f158654d56bdb3706f1a3c0ff",
+    "app/src/testShared/kotlin/com/negi/survey/StrictInfrastructureTest.kt": "b44f30f86595160d6818d642aa048059fc83d138c35461bdadac8ea4b7ebd619"
+  },
+  "baseline": "036febd19c6328975c85af3946ad9729f3edb696",
+  "production_yaml_sha256": {
+    "survey_config_sw_10.yaml": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+    "survey_config10.yaml": "9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2"
+  }
+}

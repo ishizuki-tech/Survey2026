@@ -17,6 +17,10 @@ import android.content.Context
 import android.os.SystemClock
 import androidx.test.platform.app.InstrumentationRegistry
 import com.negi.survey.Logx
+import com.negi.survey.StrictRuntimeMethodRule
+import com.negi.survey.StrictHarnessSession
+import com.negi.survey.slm.LiteRtLM
+import com.negi.survey.slm.Repository
 import com.negi.survey.ModelAssetRule
 import com.negi.survey.config.SurveyConfig
 import com.negi.survey.config.SurveyConfigLoader
@@ -73,6 +77,17 @@ import org.junit.Rule
  */
 open class AiViewModelSurveyBase {
 
+    @get:Rule(order = Int.MIN_VALUE)
+    val strictMethodRule = StrictRuntimeMethodRule(
+        strict = { strictRuntime },
+        supported = { strictMethodSupported(it.methodName) },
+        record = { android.util.Log.i("Issue98Runtime", it) },
+    )
+
+    protected open fun strictMethodSupported(methodName: String?): Boolean = false
+
+    private var strictCandidate: Model? = null
+
     @get:Rule
     val modelRule =
         ModelAssetRule()
@@ -82,7 +97,24 @@ open class AiViewModelSurveyBase {
     protected lateinit var vm: AiViewModel
     protected lateinit var config: SurveyConfig
 
+    protected val strictRuntime: Boolean
+        get() = argBool("ISSUE98_STRICT_RUNTIME") == true
+
+    protected val strictSession = StrictHarnessSession { event ->
+        val line = "ISSUE98_RUNTIME $event"
+        android.util.Log.i("Issue98Runtime", line)
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        java.io.FileOutputStream(java.io.File(context.filesDir, "issue98-runtime.txt"), true).use {
+            it.write((line + "\n").toByteArray())
+            it.fd.sync()
+        }
+    }
+
+    protected open fun repositoryForViewModel(): Repository = repo
+
     companion object {
+        private var strictCleanupAction: (() -> Unit)? = null
+
         protected const val TAG =
             "AiViewModelSurvey"
 
@@ -311,6 +343,12 @@ open class AiViewModelSurveyBase {
         @AfterClass
         @JvmStatic
         fun afterClass() {
+            if (argBool("ISSUE98_STRICT_RUNTIME") == true) {
+                val action = strictCleanupAction
+                strictCleanupAction = null
+                action?.invoke()
+                return
+            }
             if (!initialized.get()) {
                 return
             }
@@ -386,6 +424,7 @@ open class AiViewModelSurveyBase {
 
     @Before
     open fun setUp() {
+        if (strictRuntime) strictCleanupAction = { performStrictCleanup() }
         appCtx =
             InstrumentationRegistry
                 .getInstrumentation()
@@ -467,7 +506,7 @@ open class AiViewModelSurveyBase {
 
         vm =
             AiViewModel(
-                repo = repo,
+                repo = repositoryForViewModel(),
                 defaultTimeoutMs =
                     VM_TIMEOUT_MS,
             )
@@ -482,8 +521,35 @@ open class AiViewModelSurveyBase {
         )
     }
 
+    private fun performStrictCleanup() {
+        val outcome = runBlocking {
+            strictSession.terminalCleanup {
+                withTimeout(60_000L) {
+                    if (::repo.isInitialized) repo.endSurveySession()
+                    strictCandidate?.let { target ->
+                        val lease = LiteRtLM.generationAtSessionSafepoint(target)
+                        if (lease != null) LiteRtLM.retireGenerationAndWait(lease, "strict-test-final")
+                        else SLM.forceCleanUpAndWait(target)
+                        check(LiteRtLM.generationAtSessionSafepoint(target) == null)
+                    }
+                    true
+                }
+            }
+        }
+        if (outcome.status != StrictHarnessSession.CleanupStatus.CONFIRMED) {
+            throw strictSession.failure ?: checkNotNull(outcome.error)
+        }
+        initialized.set(false)
+        initializedRequestKey = null
+        strictSession.failure?.let { throw it }
+    }
+
     @After
     open fun tearDown() {
+        if (strictRuntime) {
+            performStrictCleanup()
+            return
+        }
         if (::vm.isInitialized) {
             runCatching {
                 vm.resetStates(
@@ -566,6 +632,25 @@ open class AiViewModelSurveyBase {
                 config =
                     requestedConfig,
             )
+
+        if (strictRuntime) {
+            check(!initialized.get()) { "Strict run must initialize exactly once in a fresh process" }
+            check(requestedAccelerator == Accelerator.GPU) { "Strict run requires GPU" }
+            val candidate = Model("gemma-3n-E4B-it", internalModelPath, requestedConfig.toMap())
+            strictCandidate = candidate
+            runBlocking {
+                strictSession.checked("gpu-initialization fallback=PROHIBITED") {
+                    withTimeout(INIT_TIMEOUT_MS) {
+                        LiteRtLM.initializeIfNeeded(appCtx, candidate, false, false, allowCpuFallback = false)
+                    }
+                    checkNotNull(LiteRtLM.generationAtSessionSafepoint(candidate))
+                }
+            }
+            model = candidate
+            initializedRequestKey = requestKey
+            initialized.set(true)
+            return
+        }
 
         if (
             initialized.get() &&

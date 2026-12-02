@@ -1,0 +1,24 @@
+diff --git a/app/src/main/assets/survey_config_sw_10.yaml b/app/src/main/assets/survey_config_sw_10.yaml
+index 799227c..6541e55 100644
+--- a/app/src/main/assets/survey_config_sw_10.yaml
++++ b/app/src/main/assets/survey_config_sw_10.yaml
+@@ -427,6 +427,9 @@ prompts:
+       EVAL_JSON: {{EVAL_JSON}}
+ 
+   - nodeId: Q14b
++    phase_sampling:
++      eval_temperature: 0.0
++      followup_temperature: 1.0
+     eval_prompt: |-
+       Lengo la jibu: mifugo inayolishwa mahindi meupe na mara ngapi.
+       Question: {{QUESTION}}
+@@ -440,6 +443,9 @@ prompts:
+       EVAL_JSON: {{EVAL_JSON}}
+ 
+   - nodeId: Q15
++    phase_sampling:
++      eval_temperature: 0.0
++      followup_temperature: 1.0
+     eval_prompt: |-
+       Lengo la jibu: chanzo cha kawaida cha mbegu na sababu ya kuchagua chanzo hicho.
+       Question: {{QUESTION}}

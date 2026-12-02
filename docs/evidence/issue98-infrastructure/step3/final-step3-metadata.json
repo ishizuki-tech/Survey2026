@@ -1,0 +1,21 @@
+{
+  "head": "036febd19c6328975c85af3946ad9729f3edb696",
+  "runId": "FINAL_BASELINE_YAML_NO_INFERENCE",
+  "strictRuntime": true,
+  "matrix": true,
+  "iterations": 1,
+  "app": {
+    "applicationId": "com.negi.survey.local.issue98",
+    "versionCode": 1,
+    "sha256": "cad70be16ed34dad1071129bb57753512f759ad28e495ba0fc677b48085d4fe5"
+  },
+  "test": {
+    "applicationId": "com.negi.survey.local.issue98.test",
+    "versionCode": 0,
+    "sha256": "4c9dfd2bbbb5b53431300301e572e8dcd1401aa3b1e99095c6492b7cd1bba72d"
+  },
+  "configSha256": {
+    "survey_config_sw_10.yaml": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+    "survey_config10.yaml": "9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2"
+  }
+}

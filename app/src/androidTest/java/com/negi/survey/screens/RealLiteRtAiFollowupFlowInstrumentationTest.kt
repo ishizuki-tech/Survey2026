@@ -15,7 +15,19 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
+import com.negi.survey.selectFixtures
 import com.negi.survey.SurveyApp
+import com.negi.survey.slm.ConfigKey
+import com.negi.survey.slm.LiteRtLM
+import com.negi.survey.slm.Repository
+import com.negi.survey.slm.RepositoryTraceContext
+import com.negi.survey.slm.RepositoryTraceEvent
+import com.negi.survey.slm.SamplingProfile
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.withTimeout
 import com.negi.survey.slm.PromptPhase
 import com.negi.survey.slm.SLM
 import com.negi.survey.vm.AiViewModel
@@ -56,19 +68,85 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
     override fun configAssetName(): String =
         instrumentationString("configAsset") ?: "survey_config_sw_10.yaml"
 
+    override fun strictMethodSupported(methodName: String?): Boolean =
+        methodName == "q7_q16_real_model_fixture_runner"
+
+    override fun repositoryForViewModel(): Repository {
+        if (!strictRuntime) return repo
+        return object : Repository by repo {
+            override suspend fun request(prompt: String, traceContext: RepositoryTraceContext?): Flow<String> =
+                request(prompt, traceContext, null)
+
+            override suspend fun request(
+                prompt: String, traceContext: RepositoryTraceContext?, samplingProfile: SamplingProfile?,
+            ): Flow<String> = flow {
+                strictSession.checked("request phase=${traceContext?.phase} temperature=${samplingProfile?.temperature ?: model.getFloatConfigValue(ConfigKey.TEMPERATURE, -1f)}") {
+                    val generation = checkNotNull(LiteRtLM.generationAtSessionSafepoint(model))
+                    val terminal = CompletableDeferred<RepositoryTraceEvent.Finished>()
+                    val trace = RepositoryTraceContext(
+                        traceContext?.answerTraceId ?: "issue98",
+                        traceContext?.questionId ?: "issue98",
+                        traceContext?.phase ?: PromptPhase.EVAL,
+                    ) { event ->
+                        if (event is RepositoryTraceEvent.Finished) terminal.complete(event)
+                        traceContext?.emit(event)
+                    }
+                    repo.request(prompt, trace, samplingProfile).collect { emit(it) }
+                    // Flow completion is logical; the existing Finished event follows native repair.
+                    val finished = withTimeout(60_000L) { terminal.await() }
+                    strictSession.confirmTerminal(finished.terminalStatus, finished.error) {
+                        val current = checkNotNull(LiteRtLM.generationAtSessionSafepoint(model))
+                        check(current.runtimeIdentity === generation.runtimeIdentity) {
+                            "Unexpected Engine replacement during strict inference"
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     @Test
     fun q7_q16_real_model_fixture_runner() {
         val iterations = instrumentationInt("ITERATIONS")?.coerceAtLeast(1) ?: 1
+        val issue98 = instrumentationString("ISSUE98_MATRIX") == "true"
+        if (issue98) {
+            check(strictRuntime && iterations == 1) { "Issue #98 requires strict mode and one iteration" }
+        }
+        val matrix = if (issue98) issue98Fixtures() else FIXTURES
+        val args = InstrumentationRegistry.getArguments()
+        val legacyIds = args.getString("ISSUE98_FIXTURES")
+        check(legacyIds == null || issue98) { "ISSUE98_FIXTURES requires ISSUE98_MATRIX" }
+        check(legacyIds == null || (args.getString("FIXTURE_IDS") == null && args.getString("NODE_IDS") == null)) {
+            "Do not combine ISSUE98_FIXTURES with generic selectors"
+        }
+        val selectedFixtures = selectFixtures(
+            matrix, args.getString("FIXTURE_IDS") ?: legacyIds, args.getString("NODE_IDS"),
+            fixtureId = { it.fixtureId }, nodeId = { it.nodeId },
+        )
         val report = ResultReporter(
             filesDir = appCtx.filesDir,
             runId = instrumentationString("RESULT_RUN_ID"),
+            runtimeMetadata = { nodeId ->
+                JSONObject().apply {
+                    put("strictRuntime", strictRuntime)
+                    put("configAsset", configAssetName())
+                    put("top_k", model.getIntConfigValue(ConfigKey.TOP_K, -1))
+                    put("top_p", model.getFloatConfigValue(ConfigKey.TOP_P, -1f))
+                    put("temperature", model.getFloatConfigValue(ConfigKey.TEMPERATURE, -1f))
+                    put("eval_temperature", config.resolvePhaseSampling(nodeId)?.evalTemperature
+                        ?: model.getFloatConfigValue(ConfigKey.TEMPERATURE, -1f).toDouble())
+                    put("followup_temperature", config.resolvePhaseSampling(nodeId)?.followupTemperature
+                        ?: model.getFloatConfigValue(ConfigKey.TEMPERATURE, -1f).toDouble())
+                    put("max_tokens", model.getIntConfigValue(ConfigKey.MAX_TOKENS, -1))
+                }
+            },
         )
         val classifications = linkedMapOf<ResultClassification, Int>()
         var stoppedAfterTimeout = false
         val fixture = hostAiScreen()
 
         fixtureIterations@ for (iteration in 1..iterations) {
-            fixtureCases@ for (fixtureCase in FIXTURES) {
+            fixtureCases@ for (fixtureCase in selectedFixtures) {
                 val attempt = runCatching {
                     runFixture(
                         fixture = fixture,
@@ -80,6 +158,16 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
                     failedFixtureResult(fixture, fixtureCase, iteration, error)
                 }
                 report.append(result)
+                if (strictRuntime) {
+                    runBlocking {
+                        strictSession.checked("fixture ${fixtureCase.fixtureId}") {
+                            check(!result.evalTimedOut && !result.followupTimedOut &&
+                                result.evalError == null && result.followupError == null && attempt.isSuccess) {
+                                "Fixture runtime failure: ${result.classification}"
+                            }
+                        }
+                    }
+                }
                 classifications[result.classification] =
                     (classifications[result.classification] ?: 0) + 1
 
@@ -100,7 +188,7 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
 
         Log.i(
             TAG,
-            "REAL_AI_FIXTURE_SUMMARY iterations=$iterations fixtures=${FIXTURES.map { it.fixtureId }} " +
+            "REAL_AI_FIXTURE_SUMMARY iterations=$iterations fixtures=${selectedFixtures.map { it.fixtureId }} " +
                 "stoppedAfterTimeout=$stoppedAfterTimeout " +
                 "classifications=$classifications report=${report.file.absolutePath}",
         )
@@ -402,7 +490,12 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
         val entries = fixture.survey.followups.value[nodeId].orEmpty()
         val generation = mainSteps.lastOrNull { it.phase == PromptPhase.FOLLOWUP }
         val conversation = vm.conversationStateFlow(contextKey).value
-        val expectedIdsMatch = fixtureCase.expectedMissingIds?.let { it == admission.missingPoints }
+        val expectedIdsMatch = fixtureCase.expectedMissingIds?.let {
+            if (instrumentationString("ISSUE98_MATRIX") == "true") {
+                it.toSet() == admission.missingPoints.toSet() &&
+                    admission.missingPoints.distinct().size == admission.missingPoints.size
+            } else it == admission.missingPoints
+        }
         val expectedDecisionMatch = admission.decision == fixtureCase.expectedDecision
         val requiredMissingIdsMatch = fixtureCase.requiredMissingIds.takeIf { it.isNotEmpty() }
             ?.let { requiredIds -> requiredIds.all { it in admission.missingPoints } }
@@ -805,6 +898,7 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
     private class ResultReporter(
         filesDir: File,
         runId: String?,
+        private val runtimeMetadata: (String) -> JSONObject,
     ) {
         private val normalizedRunId = runId
             ?.replace(Regex("[^A-Za-z0-9_.-]"), "_")
@@ -839,6 +933,11 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
                 put("requiredMissingIds", JSONArray(result.requiredMissingIds))
                 put("allowedMissingIds", result.allowedMissingIds?.let { JSONArray(it) } ?: JSONObject.NULL)
                 put("rawEval", result.rawEval)
+                put("runtime", runtimeMetadata(result.nodeId))
+                val evalObject = parseStrictModelJsonObject(result.rawEval)?.let { JSONObject(it.toString()) }
+                put("rawMissingIds", evalObject?.optJSONArray("missing_points") ?: JSONObject.NULL)
+                put("score", evalObject?.opt("score") ?: JSONObject.NULL)
+                put("followupNeeded", evalObject?.opt("followup_needed") ?: JSONObject.NULL)
                 put("productionParseSuccess", result.parseSuccess)
                 put("productionPolicyDecision", result.policyDecision.name)
                 put("canonicalMissingPoints", JSONArray(result.canonicalMissingPoints))
@@ -918,6 +1017,33 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
         const val LOGCAT_EXPORT_CHUNK_CHARS = 2_500
 
         val FIXTURES = partialFixtures() + completeFixtures() + unhelpfulFixtures()
+
+        /** Exact Issue #98 controls plus the two bounded historical-case repetitions. */
+        private fun issue98Fixtures(): List<SemanticFixture> {
+            val controls = FIXTURES.filter {
+                it.nodeId in setOf("Q14b", "Q15") && it.category == FixtureCategory.COMPLETE
+            }
+            val partials = listOf(
+                sourceFixture("Q14b", FixtureCategory.PARTIAL,
+                    "Nawalisha ng'ombe na kuku mahindi meupe.",
+                    "Feeding frequency is unresolved.", "Animals are supplied.",
+                    listOf("feeding_frequency")).copy(fixtureId = "Q14b_PARTIAL_ANIMALS"),
+                sourceFixture("Q14b", FixtureCategory.PARTIAL,
+                    "Nawapa mahindi meupe kila siku.",
+                    "Animals are unresolved.", "Daily frequency is supplied.",
+                    listOf("animals")).copy(fixtureId = "Q14b_PARTIAL_FREQUENCY"),
+                FIXTURES.first { it.fixtureId == "Q15_PARTIAL" },
+                sourceFixture("Q15", FixtureCategory.PARTIAL,
+                    "Ninachagua chanzo hicho kwa sababu mbegu zake huota vizuri.",
+                    "Seed source is unresolved.", "Preference reason is supplied.",
+                    listOf("seed_source")).copy(fixtureId = "Q15_PARTIAL_REASON"),
+            )
+            val unhelpful = FIXTURES.filter {
+                it.nodeId in setOf("Q14b", "Q15") && it.category == FixtureCategory.UNHELPFUL
+            }
+            return controls + partials + unhelpful +
+                unhelpful.map { it.copy(fixtureId = "${it.fixtureId}_REPEAT") }
+        }
 
         private fun partialFixtures() = listOf(
             SemanticFixture(

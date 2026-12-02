@@ -1,0 +1,35 @@
+{
+  "step1": {
+    "focused": 17,
+    "integrated": 677,
+    "failures": 0,
+    "lint_errors": 0,
+    "lint_warnings": 85,
+    "real_model_calls": 0
+  },
+  "step2": {
+    "real_model_calls": 0,
+    "implementation": "not implemented within then-authorized scope"
+  },
+  "step3": {
+    "focused": 60,
+    "integrated": 685,
+    "failures": 0,
+    "skipped": 0,
+    "history_instrumentation": 23,
+    "eval_calls": 26,
+    "followup_calls": 11,
+    "native_terminal_confirmed": 37,
+    "gpu_initializations": 3,
+    "final_cleanup_confirmed": 3,
+    "lint_errors": 0,
+    "lint_warnings": 85,
+    "A0_passed": 7,
+    "A0_total": 10,
+    "A1_passed": 7,
+    "A1_total": 10,
+    "A2_passed": 3,
+    "A2_total": 6,
+    "classification": "ISSUE98_NO_CHANGE_RECOMMENDED"
+  }
+}

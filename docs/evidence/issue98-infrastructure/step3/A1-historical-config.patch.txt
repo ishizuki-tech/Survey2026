@@ -1,0 +1,28 @@
+diff --git a/app/src/main/assets/survey_config_sw_10.yaml b/app/src/main/assets/survey_config_sw_10.yaml
+index 799227c..8825986 100644
+--- a/app/src/main/assets/survey_config_sw_10.yaml
++++ b/app/src/main/assets/survey_config_sw_10.yaml
+@@ -429,6 +429,11 @@ prompts:
+   - nodeId: Q14b
+     eval_prompt: |-
+       Lengo la jibu: mifugo inayolishwa mahindi meupe na mara ngapi.
++      Tathmini kila kipengele kivyake kwa kutumia jibu la awali na jozi za ufuatiliaji zilizojibiwa:
++      animals: wanyama wanaolishwa mahindi meupe.
++      feeding_frequency: mara ngapi mahindi meupe hulishwa.
++      Kutaja wanyama hakuelezi mara ngapi, na kutaja mara ngapi hakutaji wanyama.
++      Kwa kila kipengele kisichojibiwa, rudisha ID yake halisi katika missing_points; usirudishe maelezo, tafsiri au swali.
+       Question: {{QUESTION}}
+       Original answer: {{ANSWER}}
+       Answered followup pairs: {{HISTORY}}
+@@ -442,6 +447,11 @@ prompts:
+   - nodeId: Q15
+     eval_prompt: |-
+       Lengo la jibu: chanzo cha kawaida cha mbegu na sababu ya kuchagua chanzo hicho.
++      Tathmini kila kipengele kivyake kwa kutumia jibu la awali na jozi za ufuatiliaji zilizojibiwa:
++      seed_source: chanzo cha kawaida cha mbegu za mahindi meupe.
++      source_reason: sababu ya kupendelea chanzo hicho.
++      Kutaja chanzo hakuelezi sababu, na kutaja sababu hakutaji chanzo.
++      Kwa kila kipengele kisichojibiwa, rudisha ID yake halisi katika missing_points; usirudishe maelezo, tafsiri au swali.
+       Question: {{QUESTION}}
+       Original answer: {{ANSWER}}
+       Answered followup pairs: {{HISTORY}}

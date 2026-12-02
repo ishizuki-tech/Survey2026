@@ -1,0 +1,27 @@
+package com.negi.survey
+
+/** Fail-closed test admission; lifecycle authority remains with the production runtime. */
+class StrictHarnessSession(private val record: (String) -> Unit) {
+    private var stopped = false
+
+    suspend fun <T> checked(stage: String, operation: suspend () -> T): T {
+        check(!stopped) { "Strict harness already stopped" }
+        record("BEGIN $stage")
+        try {
+            return operation().also { record("CONFIRMED $stage") }
+        } catch (error: Throwable) {
+            stopped = true
+            record("STOP $stage ${error.javaClass.simpleName}: ${error.message}")
+            throw error
+        }
+    }
+
+    suspend fun confirmTerminal(status: String, error: String?, safepoint: suspend () -> Unit) {
+        checked("native-terminal") {
+            check(status == "native-terminated" && error == null) {
+                "Unconfirmed native completion: status=$status error=$error"
+            }
+            safepoint()
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+  "HEAD": "036febd19c6328975c85af3946ad9729f3edb696",
+  "origin_main": "036febd19c6328975c85af3946ad9729f3edb696",
+  "branch": "codex/issue-98-component-id-eval",
+  "step1_sha256": "b44f0aa827b1e1858d6bfa178212b5537219431c1ab7c83d1b85779bc0ab6f42",
+  "device": {
+    "serial": "55191JEBF03764",
+    "state": "device",
+    "release": "16",
+    "api": 36,
+    "model": "Pixel 9a"
+  },
+  "gemma": {
+    "path": "/sdcard/Download/Survey2026Models/gemma-3n-E4B-it-int4.litertlm",
+    "observed_bytes": 4919541760,
+    "sha256_rechecked_step2": false,
+    "runtime_compatibility": "NOT_EXECUTED"
+  },
+  "strict_mode": "NOT_IMPLEMENTED_NO_EXISTING_INTERNAL_FALLBACK_OPT_OUT",
+  "installs": 0,
+  "inferences": 0,
+  "cpu_fallback_attempts": 0,
+  "new_safety_tests": "NOT_RUN_IMPLEMENTATION_PRECONDITION_UNSATISFIED"
+}

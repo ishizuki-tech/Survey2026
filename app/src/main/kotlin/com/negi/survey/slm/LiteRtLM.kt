@@ -62,6 +62,11 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.asCoroutineDispatcher
 
+/** Per-call fallback gate; rejection leaves failure cleanup with the existing init owner. */
+internal fun requireCpuFallbackAllowed(error: Exception, allowCpuFallback: Boolean = true) {
+    if (!allowCpuFallback) throw error
+}
+
 private const val TAG = "LiteRtLM"
 
 /** The existing terminal-owner CAS, shared by normal completion and hard-close. */
@@ -2038,6 +2043,7 @@ object LiteRtLM {
         tools: List<Any> = emptyList(),
         samplingProfile: SamplingProfile? = null,
         publicationHandoff: LiteRtPublicationHandoff? = null,
+        allowCpuFallback: Boolean = true,
     ) {
         val appContext =
             context.applicationContext
@@ -2729,6 +2735,7 @@ object LiteRtLM {
                             candidate.initialize()
                             candidate
                         } catch (firstError: Exception) {
+                            requireCpuFallbackAllowed(firstError, allowCpuFallback)
                             if (backend is Backend.GPU) {
                                 val failedGpu = engineToCloseOnFailure
                                     ?: throw firstError
@@ -3320,6 +3327,7 @@ object LiteRtLM {
         samplingProfile: SamplingProfile? = null,
         publicationHandoff: LiteRtPublicationHandoff? = null,
         onInitializationRequired: () -> Unit = {},
+        allowCpuFallback: Boolean = true,
     ) {
         val appContext =
             context.applicationContext
@@ -3435,6 +3443,7 @@ object LiteRtLM {
                 tools = tools,
                 samplingProfile = samplingProfile,
                 publicationHandoff = publicationHandoff,
+                allowCpuFallback = allowCpuFallback,
             )
 
             val error =

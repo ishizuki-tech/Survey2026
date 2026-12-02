@@ -1,0 +1,16 @@
+{
+  "head": "036febd19c6328975c85af3946ad9729f3edb696",
+  "origin_main": "036febd19c6328975c85af3946ad9729f3edb696",
+  "serial": "55191JEBF03764",
+  "device": "Pixel 9a",
+  "api": 36,
+  "model": "/sdcard/Download/Survey2026Models/gemma-3n-E4B-it-int4.litertlm",
+  "model_bytes": 4919541760,
+  "model_sha256": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4",
+  "model_magic_hex": "4c49544552544c4d0100000004000000",
+  "model_runtime_compatibility": "NOT_EXECUTED",
+  "inferences": 0,
+  "installations": 0,
+  "historical_raw": "HISTORICAL_RAW_EVIDENCE_UNAVAILABLE",
+  "blocking_source": "AiViewModelSurveyBaseTest.kt:625-688; cleanup boolean:337-354; init timeout:709-725"
+}

@@ -1,0 +1,31 @@
+{
+  "baseline": "036febd19c6328975c85af3946ad9729f3edb696",
+  "original_records": {
+    "A0-results.ndjson": {
+      "original_sha256": "101ce563501d17d2f1dc1d94bb1ebab748e61694d9efffb47ccc170a16904aa0",
+      "records": 10,
+      "transformation": "Retained listed controlled-fixture fields; omitted redundant UI/language review metadata."
+    },
+    "A1-results.ndjson": {
+      "original_sha256": "6f7803c567aaf127cc30c531aa4c56d86baa65399569c5facfa51452283a7485",
+      "records": 10,
+      "transformation": "Retained listed controlled-fixture fields; omitted redundant UI/language review metadata."
+    },
+    "A2-results.ndjson": {
+      "original_sha256": "058c5735714a4e6cbee5f7f7f991931212c5b788bd10a0bbd3db838a929e4e58",
+      "records": 6,
+      "transformation": "Retained listed controlled-fixture fields; omitted redundant UI/language review metadata."
+    }
+  },
+  "A0_source_hashes": {
+    "app/build.gradle.kts": "7d25f8639449c544e8978af2aee37b4a8b33058aaa181fdbc715af5f96ce2477",
+    "app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt": "acd03d63b00b9806e58fa7e30527603bd241b884a8505b29aed146aa2f5ba5ed",
+    "app/src/androidTest/java/com/negi/survey/vm/AiViewModelSurveyBaseTest.kt": "4b122045664d610a9dd3c3aa103676514cb2a75cd6a63b2aa9e1a9bef7acb892",
+    "app/src/androidTest/java/com/negi/survey/screens/RealLiteRtAiFollowupFlowInstrumentationTest.kt": "9443d44948f44fecdff53e3db540eefc5df49a6da6edcb2660ff9a04162dbe2a",
+    "app/src/testShared/kotlin/com/negi/survey/StrictHarnessSession.kt": "0bca73d9c56025c9d700c35f37cf4c833e9a157e648ba496a07863bd98e67c9b",
+    "app/src/test/kotlin/com/negi/survey/slm/Issue98RuntimeSafetyTest.kt": "05d13db0b0f1f6d32464df32c0488eebced8e4923f60db816d3498fb399ad530"
+  },
+  "A0_source_diff_sha256": "6024abdaec6a34d818e6c1aac623a66f9278085b014d285238c0be1566212287",
+  "A1_source_diff_sha256": "375b55c64a4bd287cb411a85a6e170ed789217e17fd6a35b77e3a48fde1d11cb",
+  "A2_source_diff_sha256": "6e187dc51c3763cbb1b332259c316bdb51c72567752d165603ff4398a679a065"
+}

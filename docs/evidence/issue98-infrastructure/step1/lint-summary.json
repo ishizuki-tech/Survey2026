@@ -1,0 +1,24 @@
+{
+  "severities": {
+    "Warning": 85
+  },
+  "issues": {
+    "EmptySuperCall": 6,
+    "ApplySharedPref": 2,
+    "InlinedApi": 6,
+    "OldTargetApi": 1,
+    "AndroidGradlePluginVersion": 3,
+    "GradleDependency": 15,
+    "NewerVersionAvailable": 8,
+    "ComposableNaming": 1,
+    "ConfigurationScreenWidthHeight": 2,
+    "ModifierFactoryExtensionFunction": 2,
+    "ModifierParameter": 2,
+    "HardwareIds": 1,
+    "ObsoleteSdkInt": 5,
+    "StaticFieldLeak": 2,
+    "UnusedResources": 11,
+    "IconDuplicates": 5,
+    "UseKtx": 13
+  }
+}
