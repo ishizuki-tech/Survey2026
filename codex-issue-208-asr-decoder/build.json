@@ -1,0 +1,12 @@
+{
+  "original_branch": "codex/issue-208-asr-decoder",
+  "branch_slug": "codex-issue-208-asr-decoder",
+  "commit_sha": "7474280b352e7dc199db26e23533c4b4f061506a",
+  "short_sha": "7474280",
+  "apk_name": "Survey2026-codex-issue-208-asr-decoder-7474280.apk",
+  "apk_sha256": "28b6c7df9345b8160aae44733df41928412d7417c518828349e1a95b15898c66",
+  "apk_download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/branch-preview-codex-issue-208-asr-decoder-7474280-run-237/Survey2026-codex-issue-208-asr-decoder-7474280.apk",
+  "page_url": "https://ishizuki-tech.github.io/Survey2026/codex-issue-208-asr-decoder/",
+  "run_url": "https://github.com/ishizuki-tech/Survey2026/actions/runs/46958763012",
+  "generated_utc": "2026-12-02T20:10:49Z"
+}
