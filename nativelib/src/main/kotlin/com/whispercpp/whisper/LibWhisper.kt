@@ -143,7 +143,8 @@ class WhisperContext private constructor(
                     language,
                     numThreads,
                     translate,
-                    data
+                    data,
+                    printTimestamp
                 )
                 if (status != 0) {
                     throw IllegalStateException(
@@ -461,7 +462,8 @@ private class WhisperLib {
             lang: String,
             numThreads: Int,
             translate: Boolean,
-            audioData: FloatArray
+            audioData: FloatArray,
+            timestampsRequested: Boolean
         ): Int
 
         @JvmStatic

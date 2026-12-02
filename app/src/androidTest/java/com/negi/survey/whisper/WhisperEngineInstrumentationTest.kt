@@ -38,6 +38,8 @@ class WhisperEngineInstrumentationTest {
         val args = InstrumentationRegistry.getArguments()
         val model = args.getString("whisperModel") ?: MODEL_ASSET_PATH
         val language = args.getString("whisperLanguage") ?: "en"
+        val printTimestamp = args.getString("whisperPrintTimestamp")?.toBooleanStrict() ?: false
+        val translate = args.getString("whisperTranslate")?.toBooleanStrict() ?: false
         val repetitions = args.getString("whisperRepetitions")?.toInt() ?: 1
         val warmups = args.getString("whisperWarmups")?.toInt() ?: 0
         require(repetitions in 1..10 && warmups in 0..3)
@@ -57,13 +59,17 @@ class WhisperEngineInstrumentationTest {
             val loadedPss = pssKb()
             val start = SystemClock.elapsedRealtime()
             val transcription = WhisperEngine.transcribeWaveFile(
-                file = fixture, lang = language, translate = false, printTimestamp = false,
+                file = fixture, lang = language, translate = translate, printTimestamp = printTimestamp,
                 targetSampleRate = 16_000,
             )
             val transcribeMs = SystemClock.elapsedRealtime() - start
             assertTrue("Whisper transcription failed: ${transcription.exceptionOrNull()}", transcription.isSuccess)
             val text = transcription.getOrThrow()
             assertFalse("Whisper returned a blank transcription", text.isBlank())
+            if (printTimestamp) {
+                assertTrue("Timestamp-requesting callers must receive formatted segment times",
+                    Regex("""\[\d{2}:\d{2}:\d{2}\.\d{3} - \d{2}:\d{2}:\d{2}\.\d{3}\]""").containsMatchIn(text))
+            }
             val transcribedPss = pssKb()
             val nativeBytes = Debug.getNativeHeapAllocatedSize()
             val releaseStart = SystemClock.elapsedRealtime()
@@ -74,6 +80,7 @@ class WhisperEngineInstrumentationTest {
                 .put("warmup", iteration < warmups)
                 .put("repetition", iteration - warmups + 1)
                 .put("model", model).put("language", language)
+                .put("translate", translate).put("printTimestamp", printTimestamp)
                 .put("threads", WhisperCpuConfig.preferredThreadCount)
                 .put("initMs", initMs).put("transcribeMs", transcribeMs).put("releaseMs", releaseMs)
                 .put("beforePssKb", beforePss).put("loadedPssKb", loadedPss)

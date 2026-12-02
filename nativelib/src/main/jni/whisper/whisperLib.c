@@ -737,7 +737,8 @@ Java_com_whispercpp_whisper_WhisperLib_fullTranscribe(
         jstring lang_str,
         jint nthreads,
         jboolean translate,
-        jfloatArray audio) {
+        jfloatArray audio,
+        jboolean timestamps_requested) {
     (void) clazz;
 
     struct whisper_context *ctx =
@@ -821,11 +822,20 @@ Java_com_whispercpp_whisper_WhisperLib_fullTranscribe(
         p.translate = false;
     }
 
-    LOGI("Starting whisper_full(): samples=%d threads=%d translate=%d lang=%s",
+    // CV14 Swahili is consumed as text. Timestamp decoding causes repeated
+    // 220-token failures and temperature fallback on short Swahili recordings.
+    // Preserve callers requesting timestamps, English, auto-detection and translation.
+    if (timestamps_requested != JNI_TRUE && !p.translate && !p.detect_language &&
+        p.language && strcmp(p.language, "sw") == 0) {
+        p.no_timestamps = true;
+    }
+
+    LOGI("Starting whisper_full(): samples=%d threads=%d translate=%d lang=%s no_timestamps=%d",
          (int) n,
          p.n_threads,
          p.translate ? 1 : 0,
-         p.detect_language ? "auto" : (p.language ? p.language : "en"));
+         p.detect_language ? "auto" : (p.language ? p.language : "en"),
+         p.no_timestamps ? 1 : 0);
 
     whisper_reset_timings(ctx);
 
