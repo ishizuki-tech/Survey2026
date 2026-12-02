@@ -19,7 +19,7 @@ Stable application baseline:
 - The V2 artifact protocol uses UUIDv7 survey identity and survey-start UTC filenames/paths; see the V2 section below. Earlier V1 field evidence is historical, not V2 acceptance.
 - Pixel 9a / Android 16 field validation: PASS for the completed upload/recovery scenarios recorded in [ROADMAP.md](ROADMAP.md)
 - The production release pipeline publishes source SHA, release tag, APK SHA-256, signing-certificate SHA-256, exact English/Swahili config assets and hashes, and dynamic "What's New"
-- `whisper.cpp` baseline: v1.9.3
+- `whisper.cpp` baseline: v1.9.6
 - LiteRT-LM: 0.18.0
 
 For current completed work and remaining priorities:

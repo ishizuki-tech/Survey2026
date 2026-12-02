@@ -83,7 +83,7 @@ private val CREDITS = listOf(
         url = "https://play.google.com/store/apps/details?id=com.google.android.tts"
     ),
     Credit(
-        name = "whisper.cpp v1.9.3",
+        name = "whisper.cpp v1.9.6",
         role = "On-device speech recognition engine.",
         license = "MIT",
         url = "https://github.com/ggml-org/whisper.cpp",

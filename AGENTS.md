@@ -276,7 +276,7 @@ Current native baseline:
 - CMake `3.22.1`
 - ABI: `arm64-v8a`
 - CPU-only JNI build
-- whisper.cpp baseline: v1.9.3
+- whisper.cpp baseline: v1.9.6
 
 The native build currently forces non-CPU GGML backends off.
 

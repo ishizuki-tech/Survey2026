@@ -444,6 +444,10 @@ set(
         ${GGML_CORE_SRC}
         ${GGML_CPU_SRC}
         ${GGML_CPU_ARCH_SRC}
+        # Required upstream units outside the non-recursive source globs.
+        "${WHISPER_LIB_DIR}/src/aneforge/whisper-aneforge.cpp"
+        "${WHISPER_LIB_DIR}/ggml/src/ggml-cpu/tiled/tiled.cpp"
+        "${WHISPER_LIB_DIR}/ggml/src/ggml-cpu/tiled/tiled-kernel.cpp"
 )
 
 # Protect against overlapping glob patterns in future upstream versions.
@@ -468,6 +472,15 @@ endif()
 # Android / whisper / ggml include directories
 # ---------------------------------------------------------------------
 
+# GGML now reads its build identity from a generated header.
+set(GGML_VERSION "ggml-android")
+set(GGML_BUILD_COMMIT "${WHISPER_UPSTREAM_COMMIT}")
+configure_file(
+        "${WHISPER_LIB_DIR}/ggml/src/ggml-version.h.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/ggml-version.h"
+        @ONLY
+)
+
 set(
         WHISPER_INCLUDE_DIRS
         "${WHISPER_LIB_DIR}"
@@ -476,6 +489,7 @@ set(
         "${WHISPER_LIB_DIR}/ggml/include"
         "${WHISPER_LIB_DIR}/ggml/src"
         "${WHISPER_LIB_DIR}/ggml/src/ggml-cpu"
+        "${CMAKE_CURRENT_BINARY_DIR}"
 )
 
 # ---------------------------------------------------------------------
@@ -519,8 +533,6 @@ function(build_whisper_library target_name optimized_variant)
             _GNU_SOURCE
             GGML_USE_CPU
             WHISPER_VERSION="${WHISPER_UPSTREAM_VERSION}"
-            GGML_VERSION="ggml-android"
-            GGML_COMMIT="${WHISPER_UPSTREAM_COMMIT}"
     )
 
     # Defensive undefines in case flags are inherited from Gradle/toolchain.
