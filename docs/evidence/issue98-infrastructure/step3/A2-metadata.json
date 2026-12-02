@@ -1,0 +1,29 @@
+{
+  "head": "036febd19c6328975c85af3946ad9729f3edb696",
+  "runId": "issue98_A2_step3",
+  "strictRuntime": true,
+  "matrix": true,
+  "iterations": 1,
+  "app": {
+    "applicationId": "com.negi.survey.local.issue98",
+    "versionCode": 1,
+    "sha256": "838afba19b5a76d67d344f580b20cf44798702700286e2cba361915d64ba8923"
+  },
+  "test": {
+    "applicationId": "com.negi.survey.local.issue98.test",
+    "versionCode": 0,
+    "sha256": "058e1d3cf4138c371c971d28f40cc6fcee1a715a1c32533186af9c8f5d4741f2"
+  },
+  "configSha256": {
+    "survey_config_sw_10.yaml": "7c416c0f15c1675c6d1063ed59e44d8cbdd5167a4a52dd74e50c3506225ed79a",
+    "survey_config10.yaml": "9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2"
+  },
+  "fixtureSelection": [
+    "Q14b_COMPLETE",
+    "Q15_COMPLETE",
+    "Q14b_PARTIAL_ANIMALS",
+    "Q14b_PARTIAL_FREQUENCY",
+    "Q15_PARTIAL",
+    "Q15_PARTIAL_REASON"
+  ]
+}

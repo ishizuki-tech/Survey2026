@@ -1,0 +1,21 @@
+{
+  "head": "036febd19c6328975c85af3946ad9729f3edb696",
+  "runId": "issue98_A0_step3",
+  "strictRuntime": true,
+  "matrix": true,
+  "iterations": 1,
+  "app": {
+    "applicationId": "com.negi.survey.local.issue98",
+    "versionCode": 1,
+    "sha256": "7291f29a445fa2b9b7156647a215aa32ae7a1cf4f104c4e2c0b4a18615290849"
+  },
+  "test": {
+    "applicationId": "com.negi.survey.local.issue98.test",
+    "versionCode": 0,
+    "sha256": "deb6a4013b8b60276be0738f169d4713e4ec37231d7e257d15fdc42f75b19070"
+  },
+  "configSha256": {
+    "survey_config_sw_10.yaml": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+    "survey_config10.yaml": "9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2"
+  }
+}

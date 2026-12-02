@@ -1,0 +1,162 @@
+{
+  "executed": 6,
+  "passed": 3,
+  "rows": [
+    {
+      "fixture": "Q14b_COMPLETE",
+      "expected": [],
+      "raw": [],
+      "canonical": [],
+      "parse": true,
+      "score": 95,
+      "followupNeeded": false,
+      "admission": "ACHIEVED",
+      "latency": 10506,
+      "result": "PASS",
+      "evalPass": true,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 0,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "runnerClassification": "PASS"
+    },
+    {
+      "fixture": "Q15_COMPLETE",
+      "expected": [],
+      "raw": [],
+      "canonical": [],
+      "parse": true,
+      "score": 95,
+      "followupNeeded": false,
+      "admission": "ACHIEVED",
+      "latency": 9324,
+      "result": "PASS",
+      "evalPass": true,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 0,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "runnerClassification": "PASS"
+    },
+    {
+      "fixture": "Q14b_PARTIAL_ANIMALS",
+      "expected": [
+        "feeding_frequency"
+      ],
+      "raw": [],
+      "canonical": [],
+      "parse": true,
+      "score": 95,
+      "followupNeeded": false,
+      "admission": "ACHIEVED",
+      "latency": 8579,
+      "result": "OMITTED_IDS",
+      "evalPass": false,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 0,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "runnerClassification": "EXPECTATION_MISMATCH"
+    },
+    {
+      "fixture": "Q14b_PARTIAL_FREQUENCY",
+      "expected": [
+        "animals"
+      ],
+      "raw": [],
+      "canonical": [],
+      "parse": true,
+      "score": 95,
+      "followupNeeded": false,
+      "admission": "ACHIEVED",
+      "latency": 8238,
+      "result": "OMITTED_IDS",
+      "evalPass": false,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 0,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "runnerClassification": "EXPECTATION_MISMATCH"
+    },
+    {
+      "fixture": "Q15_PARTIAL",
+      "expected": [
+        "source_reason"
+      ],
+      "raw": [
+        "source_reason"
+      ],
+      "canonical": [
+        "source_reason"
+      ],
+      "parse": true,
+      "score": 75,
+      "followupNeeded": true,
+      "admission": "GENERATE",
+      "latency": 9662,
+      "result": "PASS",
+      "evalPass": true,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 0,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "runnerClassification": "PASS"
+    },
+    {
+      "fixture": "Q15_PARTIAL_REASON",
+      "expected": [
+        "seed_source"
+      ],
+      "raw": [],
+      "canonical": [],
+      "parse": true,
+      "score": 95,
+      "followupNeeded": false,
+      "admission": "ACHIEVED",
+      "latency": 9199,
+      "result": "OMITTED_IDS",
+      "evalPass": false,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 0,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "runnerClassification": "EXPECTATION_MISMATCH"
+    }
+  ]
+}

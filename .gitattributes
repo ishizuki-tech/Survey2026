@@ -1,0 +1,4 @@
+# Preserve intentional whitespace in these exact raw historical evidence files.
+/docs/evidence/issue98-infrastructure/step2/source-evidence.txt -whitespace
+/docs/evidence/issue98-infrastructure/step3/A2-historical-config.patch.txt -whitespace
+/docs/evidence/issue98-infrastructure/step3/A2-tested-source.patch.txt -whitespace

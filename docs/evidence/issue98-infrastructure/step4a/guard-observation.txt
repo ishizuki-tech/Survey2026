@@ -1,0 +1,2 @@
+12-02 15:33:23.197 21303 21317 I Issue98Runtime: STRICT_RUNTIME_REJECTED com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest#issue77_q10_real_litert_whisper_litert_handoff
+No model preparation or GPU initialization event for this process. Task-private runtime capture byte-identical before/after rejection.

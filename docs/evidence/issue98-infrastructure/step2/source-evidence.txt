@@ -1,0 +1,396 @@
+app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt
+1499:         data object Returned : NativeCloseOutcome
+1500:         data class Threw(val error: Throwable) : NativeCloseOutcome
+1501:     }
+1502: 
+1503:     private suspend fun closeNativeDetached(
+1504:         key: String,
+1505:         flight: NativeLifecycleCoordinator.TeardownFlight,
+1506:         closeIdentity: Any,
+1507:         label: String,
+1508:         onScheduled: (() -> Unit)? = null,
+1509:         close: () -> Unit,
+1510:     ): Boolean {
+1511:         val finished = CompletableDeferred<NativeCloseOutcome>()
+1512:         nativeTeardownScope.launch {
+1513:             try {
+1514:                 nativeLifecycleTestHooks?.beforeNativeClose?.invoke(label)
+1515:                 close()
+1516:                 finished.complete(NativeCloseOutcome.Returned)
+1517:             } catch (error: Throwable) {
+1518:                 finished.complete(NativeCloseOutcome.Threw(error))
+1519:             }
+1520:         }
+1521:         onScheduled?.invoke()
+1522: 
+1523:         val result = withTimeoutOrNull(HARD_CLOSE_TIMEOUT_MS) { finished.await() }
+1524:         if (result == null) {
+1525:             nativeLifecycle.poisonIfCloseUnconfirmed(flight, closeIdentity)?.notifyWaiters()
+1526:             RuntimeLogStore.e(TAG, "Native close confirmation timed out: key='$key' label='$label'")
+1527:             return false
+1528:         }
+1529:         if (result is NativeCloseOutcome.Threw) {
+1530:             nativeLifecycle.recordCloseException(flight, closeIdentity, result.error)?.notifyWaiters()
+1531:             RuntimeLogStore.e(TAG, "Native close failed: key='$key' label='$label' err=${result.error.message}", result.error)
+1532:             return false
+1533:         }
+
+2029:      * comparatively lightweight.
+2030:      */
+2031:     fun initialize(
+2032:         context: Context,
+2033:         model: Model,
+2034:         supportImage: Boolean,
+2035:         supportAudio: Boolean,
+2036:         onDone: (String) -> Unit,
+2037:         systemMessage: Message? = null,
+2038:         tools: List<Any> = emptyList(),
+2039:         samplingProfile: SamplingProfile? = null,
+2040:         publicationHandoff: LiteRtPublicationHandoff? = null,
+2041:     ) {
+2042:         val appContext =
+
+2719:                     val engineInitStartedAt =
+2720:                         SystemClock.elapsedRealtime()
+2721: 
+2722:                     var replacementAuthorization:
+2723:                             NativeLifecycleCoordinator.ReplacementAuthorization? = null
+2724:                     val engine: Engine =
+2725:                         try {
+2726:                             engineConstructionStarted = true
+2727:                             val candidate = Engine(engineConfig)
+2728:                             engineToCloseOnFailure = candidate
+2729:                             candidate.initialize()
+2730:                             candidate
+2731:                         } catch (firstError: Exception) {
+2732:                             if (backend is Backend.GPU) {
+2733:                                 val failedGpu = engineToCloseOnFailure
+2734:                                     ?: throw firstError
+2735:                                 RuntimeLogStore.w(
+2736:                                     TAG,
+2737:                                     "GPU initialization failed; " +
+2738:                                             "trying CPU fallback: " +
+2739:                                             "${firstError.message}",
+2740:                                     firstError,
+2741:                                 )
+2742: 
+2743:                                 /*
+2744:                                  * Close the failed GPU Engine before allocating
+2745:                                  * the CPU fallback. The previous implementation
+2746:                                  * overwrote this reference and could retain
+2747:                                  * native resources from the failed attempt.
+2748:                                  */
+2749:                                 val lease = engineCreationLease
+2750:                                     ?: throw firstError
+2751:                                 val failedFlight =
+2752:                                     (nativeLifecycle.convertFailedEngineLeaseToTeardown(
+2753:                                         lease = lease,
+2754:                                         metadata =
+2755:                                             NativeLifecycleCoordinator.TeardownMetadata(
+2756:                                                 runtimeIdentity = generationIdentity,
+2757:                                                 closeIdentities = listOf(failedGpu),
+2758:                                             ),
+2759:                                         onStarted = { flight ->
+2760:                                             activeTeardownFlight = flight
+2761:                                             fallbackTeardownFlight = flight
+2762:                                             engineCreationLease = null
+2763:                                         },
+2764:                                     ) as? NativeLifecycleCoordinator.TeardownStartResult.Started)
+2765:                                         ?.flight
+2766:                                     ?: throw firstError
+2767:                                 if (!closeInitializationEngine(
+2768:                                         flight = failedFlight,
+2769:                                         engine = failedGpu,
+2770:                                         label = "gpu-fallback",
+2771:                                     )
+2772:                                 ) {
+2773:                                     throw nativeLifecycle.poisonErrorOrNull()
+2774:                                         ?: firstError
+2775:                                 }
+2776: 
+2777:                                 /* GPU destruction is confirmed before CPU planning begins. */
+2778:                                 engineToCloseOnFailure = null
+2779:                                 engineConstructionStarted = false
+2780:                                 replacementAuthorization =
+2781:                                     nativeLifecycle.authorizeReplacement(failedFlight)
+2782:                                         ?: throw firstError
+2783: 
+2784:                                 val fallbackVision =
+2785:                                     if (supportImage) {
+2786:                                         Backend.CPU()
+2787:                                     } else {
+2788:                                         null
+2789:                                     }
+2790: 
+2791:                                 val fallbackAudio =
+2792:                                     if (supportAudio) {
+2793:                                         Backend.CPU()
+2794:                                     } else {
+2795:                                         null
+2796:                                     }
+2797: 
+2798:                                 engineConfig =
+2799:                                     buildConfig(
+2800:                                         forBackend =
+2801:                                             Backend.CPU(),
+2802:                                         visionBackend =
+2803:                                             fallbackVision,
+2804:                                         audioBackend =
+2805:                                             fallbackAudio,
+2806:                                     )
+2807: 
+2808:                                 engineConstructionStarted = true
+2809:                                 val candidate = Engine(engineConfig)
+2810:                                 engineToCloseOnFailure = candidate
+2811:                                 candidate.initialize()
+2812:                                 candidate
+2813:                             } else {
+2814:                                 throw firstError
+2815:                             }
+
+3313:     suspend fun initializeIfNeeded(
+3314:         context: Context,
+3315:         model: Model,
+3316:         supportImage: Boolean,
+3317:         supportAudio: Boolean,
+3318:         systemMessage: Message? = null,
+3319:         tools: List<Any> = emptyList(),
+3320:         samplingProfile: SamplingProfile? = null,
+3321:         publicationHandoff: LiteRtPublicationHandoff? = null,
+3322:         onInitializationRequired: () -> Unit = {},
+3323:     ) {
+3324:         val appContext =
+3325:             context.applicationContext
+3326: 
+3327:         val key =
+3328:             runtimeKey(model)
+
+3417:             // Presentation notification after the final serialized readiness check.
+3418:             // This never grants runtime admission or changes lifecycle ownership.
+3419:             onInitializationRequired()
+
+4250:      *
+4251:      * This is intended for recovery paths where the caller cannot safely
+4252:      * release its own serialization gate while a poisoned or unresponsive
+4253:      * Conversation may still exist.
+4254:      *
+4255:      * If inference is active, cancellation is requested first. The method then
+4256:      * waits for normal native termination or the wrapper's hard-close watchdog.
+4257:      * Once the stream is inactive, any remaining Engine/Conversation instance
+4258:      * is closed synchronously from the caller's perspective.
+4259:      */
+4260:     suspend fun forceCleanUpAndWait(
+4261:         model: Model,
+4262:     ) {
+
+4333:                 withTimeoutOrNull(
+4334:                     FORCE_CLOSE_WAIT_TIMEOUT_MS
+4335:                 ) {
+4336:                     while (rs.active.get()) {
+4337:                         delay(
+4338:                             FORCE_CLOSE_WAIT_POLL_MS
+4339:                         )
+4340:                     }
+4341: 
+4342:                     true
+4343:                 } ?: false
+4344: 
+4345:             check(becameIdle) {
+4346:                 "forceCleanUpAndWait timed out while waiting for " +
+4347:                         "native termination: key='$key' timeoutMs=" +
+4348:                         FORCE_CLOSE_WAIT_TIMEOUT_MS
+4349:             }
+4350:         }
+4351: 
+4352:         closeInstanceNowBestEffort(
+4353:             key = key,
+4354:             reason = "forceCleanUpAndWait",
+4355:         )
+4356:     }
+
+4373:     /** Retires the exact generation and joins any already-started teardown for its key. */
+4374:     internal suspend fun retireGenerationAndWait(lease: LiteRtGenerationLease, reason: String) {
+4375:         closeGenerationIfCurrent(lease, reason)
+4376:         val flight = stateMutex.withLock { fullTeardownAssociations[lease.key]?.flight }
+4377:         if (flight != null) awaitFlight(flight)
+4378:         stateMutex.withLock {
+4379:             check(instances[lease.key]?.runtimeIdentity !== lease.runtimeIdentity) {
+4380:                 "LiteRT-LM generation remains resident after retirement."
+4381:             }
+4382:             val lifecycle = nativeLifecycle.snapshot()
+4383:             check(lifecycle.status == NativeLifecycleCoordinator.Status.HEALTHY && !lifecycle.hasEngineCreationLease) {
+4384:                 "LiteRT-LM retirement is not confirmed."
+4385:             }
+4386:         }
+4387:     }
+4388: 
+
+800:     internal data class RunControlTestHooks(
+801:         val beforeScopedCancelValidation: suspend (Long) -> Unit = {},
+802:         val beforeGenerationCloseCancellationSelection: suspend (LiteRtGenerationLease) -> Unit = {},
+803:         val beforeFirstNativeMessage: (Long) -> Unit = {},
+804:         val armHardCloseOnRunStart: (Long) -> Boolean = { false },
+805:         val awaitHardCloseAction: (suspend (Long) -> Unit)? = null,
+806:         val beforeTerminalClaim: (Long) -> Unit = {},
+807:         val afterHardCloseTerminalClaim: (Long) -> Unit = {},
+808:         val beforeTerminalRelease: (Long) -> Unit = {},
+809:         val afterTerminalReleaseBeforeCallbacks: (Long) -> Unit = {},
+810:     )
+811: 
+812:     @Volatile
+813:     internal var runControlTestHooks: RunControlTestHooks? = null
+814: 
+815:     internal data class NativeLifecycleTestHooks(
+816:         val beforeNativeClose: suspend (String) -> Unit = {},
+817:         val onCleanupJoin: (String, NativeLifecycleCoordinator.TeardownFlight) -> Unit = { _, _ -> },
+818:     )
+819: 
+820:     @Volatile
+821:     internal var nativeLifecycleTestHooks: NativeLifecycleTestHooks? = null
+822: 
+823:     internal data class InitializationTestHooks(
+824:         val beforeWarmTeardownPlan: suspend (String) -> Unit = {},
+825:         val onWarmTeardownSessionLockAcquired: (String) -> Unit = {},
+826:         val beforeEnginePublication: suspend (String) -> Unit = {},
+827:         val beforeAbandonedPublicationCleanup: suspend (LiteRtGenerationLease) -> Unit = {},
+828:         val afterAbandonedPublicationCleanup: (LiteRtGenerationLease) -> Unit = {},
+829:     )
+830: 
+831:     @Volatile
+832:     internal var initializationTestHooks: InitializationTestHooks? = null
+
+app/src/main/kotlin/com/negi/survey/slm/SLM.kt
+667:     suspend fun initializeIfNeeded(
+668:         context: Context,
+669:         model: Model,
+670:         supportImage: Boolean,
+671:         supportAudio: Boolean,
+672:         systemMessage: Message? = null,
+673:         tools: List<Any> = emptyList(),
+674:         samplingProfile: SamplingProfile? = null,
+675:         publicationHandoff: LiteRtPublicationHandoff? = null,
+676:     ) {
+677:         val appContext =
+678:             context.applicationContext ?: context
+679: 
+680:         d {
+681:             "initializeIfNeeded: model='${model.name}' " +
+682:                     "image=$supportImage audio=$supportAudio"
+683:         }
+684: 
+685:         LiteRtLM.initializeIfNeeded(
+686:             context = appContext,
+687:             model = model,
+688:             supportImage = supportImage,
+689:             supportAudio = supportAudio,
+690:             systemMessage = systemMessage,
+691:             tools = tools,
+692:             samplingProfile = samplingProfile,
+693:             publicationHandoff = publicationHandoff,
+694:         )
+695:     }
+696: 
+
+785:     /**
+786:      * Recovery teardown that suspends until the runtime is no longer active and
+787:      * any remaining Engine/Conversation has been closed.
+788:      *
+789:      * This is intentionally stronger than [forceCleanUp], which preserves the
+790:      * legacy callback-style deferred teardown contract.
+791:      */
+792:     suspend fun forceCleanUpAndWait(
+793:         model: Model,
+794:     ) {
+795:         d {
+796:             "forceCleanUpAndWait: model='${model.name}'"
+797:         }
+798: 
+799:         LiteRtLM.forceCleanUpAndWait(
+800:             model = model,
+801:         )
+802:     }
+
+app/src/androidTest/java/com/negi/survey/vm/AiViewModelSurveyBaseTest.kt
+625:             try {
+626:                 initializeModelBlocking(
+627:                     candidate
+628:                 )
+629:             } catch (firstError: Throwable) {
+630:                 if (
+631:                     requestedAccelerator ==
+632:                     Accelerator.CPU
+633:                 ) {
+634:                     throw firstError
+635:                 }
+636: 
+637:                 Logx.w(
+638:                     TAG,
+639:                     "GPU init failed: ${firstError.message} -> " +
+640:                             "fallback to CPU"
+641:                 )
+642: 
+643:                 /**
+644:                  * Runtime identity is model/path based, so clean up any partial
+645:                  * GPU runtime before retrying CPU for the same logical model.
+646:                  */
+647:                 runCatching {
+648:                     forceCleanUpBlocking(
+649:                         targetModel = candidate,
+650:                         timeoutMs = 20_000L,
+651:                     )
+652:                 }.onFailure { cleanupError ->
+653:                     Logx.w(
+654:                         TAG,
+655:                         "Cleanup before CPU fallback failed: " +
+656:                                 "${cleanupError.message}"
+657:                     )
+658:                 }
+659: 
+660:                 val cpuConfig =
+661:                     requestedConfig
+662:                         .toMutableMap()
+663:                         .apply {
+664:                             this[
+665:                                 ConfigKey.ACCELERATOR
+666:                             ] =
+667:                                 Accelerator.CPU.label
+668:                         }
+669: 
+670:                 candidate =
+671:                     Model(
+672:                         name =
+673:                             candidate.name,
+674:                         taskPath =
+675:                             internalModelPath,
+676:                         config =
+677:                             cpuConfig.toMap(),
+678:                     )
+679: 
+680:                 try {
+681:                     initializeModelBlocking(
+682:                         candidate
+683:                     )
+684:                 } catch (cpuError: Throwable) {
+685:                     cpuError.addSuppressed(
+686:                         firstError
+687:                     )
+688:                     throw cpuError
+
+709:     private fun initializeModelBlocking(
+710:         targetModel: Model,
+711:     ) {
+712:         runBlocking {
+713:             withTimeout(
+714:                 INIT_TIMEOUT_MS
+715:             ) {
+716:                 SLM.initializeIfNeeded(
+717:                     context = appCtx,
+718:                     model = targetModel,
+719:                     supportImage = false,
+720:                     supportAudio = false,
+721:                     systemMessage = null,
+722:                     tools = emptyList(),
+723:                 )
+724:             }
+725:         }
+

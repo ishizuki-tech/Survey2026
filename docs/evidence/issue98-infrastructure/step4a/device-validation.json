@@ -1,0 +1,34 @@
+{
+  "device": "Pixel 9a",
+  "api": 36,
+  "serial": "55191JEBF03764",
+  "model_sha256": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4",
+  "unsupported_method": {
+    "outcome": "ASSUMPTION_SKIP",
+    "model_preparation_calls_observed": 0,
+    "gpu_initializations_observed": 0,
+    "runtime_capture_unchanged": true
+  },
+  "deterministic_instrumentation": {
+    "tests": 14,
+    "failures": 0,
+    "skipped": 0
+  },
+  "healthy_fixture": {
+    "id": "Q14b_COMPLETE",
+    "eval_calls": 1,
+    "followup_calls": 0,
+    "admission": "ACHIEVED",
+    "score": 95,
+    "raw_eval": "{\"score\":95,\"missing_points\":[],\"followup_needed\":false}",
+    "eval_observed_ms": 10074,
+    "native_terminal_confirmed": 1,
+    "terminal_cleanup_callback_calls": 1,
+    "terminal_cleanup_confirmed": 1,
+    "afterClass_cleanup_reuse": 1,
+    "errors": 0,
+    "timeouts": 0
+  },
+  "new_semantic_experiments": 0,
+  "historical_step3_native_calls": 37
+}

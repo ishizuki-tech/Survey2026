@@ -761,6 +761,9 @@ extensions.configure<ApplicationExtension> {
         ] = "1"
     }
 
+    sourceSets.getByName("test").kotlin.srcDir("src/testShared/kotlin")
+    sourceSets.getByName("androidTest").kotlin.srcDir("src/testShared/kotlin")
+
     testBuildType = "debug"
 
     testOptions {
