@@ -133,7 +133,7 @@ Known validation limitation:
 ### Native speech baseline
 
 - On-device whisper.cpp JNI integration
-- whisper.cpp pinned to v1.9.3
+- whisper.cpp pinned to v1.9.6
 - Bundled baseline model: `models/ggml-small-q5_1.bin`
 
 ### Release / CI baseline
