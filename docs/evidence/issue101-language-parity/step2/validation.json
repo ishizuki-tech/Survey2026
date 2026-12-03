@@ -1,0 +1,30 @@
+{
+  "source_changes_in_step2": false,
+  "rebuilt_apks": false,
+  "reason": "Blocker was device sleep/secure lock. Same source and exact APK bytes; no code correction justified.",
+  "reused_step1": {
+    "focused_jvm": 31,
+    "integrated_jvm": 705,
+    "deterministic_android": 18,
+    "lint_errors": 0,
+    "lint_warnings": 85,
+    "apk_builds_and_production_exclusion": "PASS; current artifact hashes match Step1"
+  },
+  "step1_artifact_identity_reference": "../step1/validation.json",
+  "apk_sha256_matches_rechecked": {
+    "production": "7f8b336f2118c497018760388e95120e8e1920bbc4fce69993bc08d36c88883a",
+    "isolated": "24797bf1b6911059a6e4b4cec620ca57671645100e0b861781f363a2399f73e6",
+    "androidTest": "ecb5dd3b71fe224deb14ec31337348e5802a096a3e405da4ee0fa20bcb2c9385"
+  },
+  "new_step2_noninference_android": {
+    "compose_smoke": 1,
+    "actual_ai_screen_typed_input_focus_and_restoration": 1,
+    "passed": 2
+  },
+  "integrated_rerun": false,
+  "lint_rerun": false,
+  "production_yaml_native_gradle_diff": [],
+  "limitations": [
+    "No CI, release/signing, other-device, ASR, native-speaker or answered-second-turn validation."
+  ]
+}

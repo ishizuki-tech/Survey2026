@@ -1,0 +1,167 @@
+INSTRUMENTATION_STATUS: class=com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest:
+INSTRUMENTATION_STATUS: test=q7_q16_real_model_fixture_runner
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Fixture runtime failure: RUNTIME_ERROR
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:173)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:8)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:2)
+	at com.negi.survey.StrictHarnessSession.checked(StrictHarnessSession.kt:39)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:172)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest.q7_q16_real_model_fixture_runner(RealLiteRtAiFollowupFlowInstrumentationTest.kt:171)
+
+INSTRUMENTATION_STATUS: stream=
+Error in q7_q16_real_model_fixture_runner(com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest):
+java.lang.IllegalStateException: Fixture runtime failure: RUNTIME_ERROR
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:173)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:8)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:2)
+	at com.negi.survey.StrictHarnessSession.checked(StrictHarnessSession.kt:39)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:172)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest.q7_q16_real_model_fixture_runner(RealLiteRtAiFollowupFlowInstrumentationTest.kt:171)
+
+INSTRUMENTATION_STATUS: test=q7_q16_real_model_fixture_runner
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Fixture runtime failure: RUNTIME_ERROR
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:173)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:8)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:2)
+	at com.negi.survey.StrictHarnessSession.checked(StrictHarnessSession.kt:39)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:172)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest.q7_q16_real_model_fixture_runner(RealLiteRtAiFollowupFlowInstrumentationTest.kt:171)
+
+INSTRUMENTATION_STATUS: stream=
+Error in com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest:
+java.lang.IllegalStateException: Fixture runtime failure: RUNTIME_ERROR
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:173)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:8)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:2)
+	at com.negi.survey.StrictHarnessSession.checked(StrictHarnessSession.kt:39)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:172)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest.q7_q16_real_model_fixture_runner(RealLiteRtAiFollowupFlowInstrumentationTest.kt:171)
+
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 44.389
+There were 3 failures:
+1) q7_q16_real_model_fixture_runner(com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest)
+java.lang.IllegalStateException: Fixture runtime failure: RUNTIME_ERROR
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:173)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:8)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:2)
+	at com.negi.survey.StrictHarnessSession.checked(StrictHarnessSession.kt:39)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:172)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest.q7_q16_real_model_fixture_runner(RealLiteRtAiFollowupFlowInstrumentationTest.kt:171)
+2) q7_q16_real_model_fixture_runner(com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest)
+java.lang.IllegalStateException: Fixture runtime failure: RUNTIME_ERROR
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:173)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:8)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:2)
+	at com.negi.survey.StrictHarnessSession.checked(StrictHarnessSession.kt:39)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:172)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest.q7_q16_real_model_fixture_runner(RealLiteRtAiFollowupFlowInstrumentationTest.kt:171)
+3) com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest
+java.lang.IllegalStateException: Fixture runtime failure: RUNTIME_ERROR
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:173)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:8)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4$1.invoke(RealLiteRtAiFollowupFlowInstrumentationTest.kt:2)
+	at com.negi.survey.StrictHarnessSession.checked(StrictHarnessSession.kt:39)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest$q7_q16_real_model_fixture_runner$4.invokeSuspend(RealLiteRtAiFollowupFlowInstrumentationTest.kt:172)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest.q7_q16_real_model_fixture_runner(RealLiteRtAiFollowupFlowInstrumentationTest.kt:171)
+
+FAILURES!!!
+Tests run: 1,  Failures: 3
+
+
+INSTRUMENTATION_CODE: -1

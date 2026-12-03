@@ -1,0 +1,28 @@
+{
+  "raw_results": [
+    {
+      "arm": "first",
+      "runId": "issue101_step2_A0_en_first_20261203",
+      "device_sha256": "3456dfa958c8864656acf51a89ad98f450b04aa4280c03e30ac708dbaaf8cd07",
+      "repository_sha256": "3456dfa958c8864656acf51a89ad98f450b04aa4280c03e30ac708dbaaf8cd07",
+      "identical": true
+    },
+    {
+      "arm": "priority",
+      "runId": "issue101_step2_A0_en_priority_20261203",
+      "device_sha256": "6b7a0f6ea8769c0693db1ae771e36bd4c513d99a7f48f3cdde5cb53604611be6",
+      "repository_sha256": "6b7a0f6ea8769c0693db1ae771e36bd4c513d99a7f48f3cdde5cb53604611be6",
+      "identical": true
+    },
+    {
+      "arm": "remaining",
+      "runId": "issue101_step2_A0_en_remaining_20261203",
+      "device_sha256": "5d53b2eebc9578eca49d79251112d2d88e05895f5584ab8c915d7676a21a24db",
+      "repository_sha256": "5d53b2eebc9578eca49d79251112d2d88e05895f5584ab8c915d7676a21a24db",
+      "identical": true
+    }
+  ],
+  "runtime": "Only appended events of each invocation; no historical runtime mixed into these files.",
+  "timelines": "Task-filtered host logcat, dropping redundant base64 exports; original raw NDJSON is preserved byte-for-byte.",
+  "step1_evidence": "Original Step1 checksums verified and unchanged."
+}

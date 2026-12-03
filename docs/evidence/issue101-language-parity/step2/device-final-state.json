@@ -1,0 +1,7 @@
+{
+  "original": "15",
+  "restored": "15",
+  "verified_equal": true,
+  "target_app_pid_after_instrumentation": null,
+  "no_more_device_inference": true
+}

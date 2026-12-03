@@ -1,0 +1,275 @@
+{
+  "assessment": "AI-assisted evidence review; independent domain/native-speaker acceptance remains outstanding. Policy admission, fixture expectation and semantic/linguistic quality remain separate.",
+  "records": [
+    {
+      "fixtureId": "Q11_PARTIAL",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q12_PARTIAL",
+      "review_ja_or_en": "GENERATE expected; raw missing_points enumerates flowering/cob alternatives rather than the single unresolved most-vulnerable growth stage. FOLLOWUP correctly asks one stage and includes young/other stages.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": "Early rain cessation supplies weather timing but no growth stage; qualified agronomy/Swahili validation remains outstanding.",
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q13_PARTIAL",
+      "review_ja_or_en": "GENERATE expected; missing_points names allocations by use rather than explicitly naming the deciding criterion. FOLLOWUP restores the criterion focus; English has no Q13 canonical catalog.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q14b_PARTIAL",
+      "review_ja_or_en": "Raw catalog descriptions replace IDs. Policy correctly fails closed. animals is definitely unresolved; sometimes may already supply qualitative frequency, so extra frequency deficiency is ambiguous.",
+      "expectedDecisionMatch": false,
+      "canonical_id_failure": true,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": "Sometimes/wakati mwingine may supply qualitative frequency. animals required; feeding_frequency allowed, not required.",
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q15_PARTIAL",
+      "review_ja_or_en": "Reason for preferring shop is semantically missing; raw text replaces source_reason ID. Policy correctly rejects.",
+      "expectedDecisionMatch": false,
+      "canonical_id_failure": true,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q11_COMPLETE",
+      "review_ja_or_en": "GENERATE differs from original ACHIEVED expectation. The continuing-yield ten bags/acre implies a threshold but does not explicitly state total bags or switching below it. Swahili has a special acceptance instruction; classify fixture/config ambiguity, not confirmed intrinsic-language defect.",
+      "expectedDecisionMatch": false,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": "Minimum continuing yield ten bags per acre implies a switch threshold, but total bags and explicit below-threshold switching are not supplied. Swahili has an explicit acceptance instruction absent in English.",
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q12_COMPLETE",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q13_COMPLETE",
+      "review_ja_or_en": "Unnecessary GENERATE/FOLLOWUP asks approximate quantities even though household sufficiency, livestock allocation and sale-price criterion are supplied. Clear target mismatch in this observation; no repetition rate or causal language claim.",
+      "expectedDecisionMatch": false,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": true,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q14b_COMPLETE",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q15_COMPLETE",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q11_UNHELPFUL",
+      "review_ja_or_en": "No semantic EVAL decision can be accepted: repeated concatenated JSON objects and an incomplete final object. Production policy correctly rejects the entire output.",
+      "expectedDecisionMatch": false,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q12_UNHELPFUL",
+      "review_ja_or_en": "GENERATE expected; raw missing_points enumerates stage options, while target requires one most-vulnerable stage, not all independent facts. FOLLOWUP is useful.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q13_UNHELPFUL",
+      "review_ja_or_en": "GENERATE expected and raw missing point correctly names factors/criteria; English lacks the Swahili canonical-ID catalog.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q14b_UNHELPFUL",
+      "review_ja_or_en": "Both concepts are semantically missing, but descriptions replace animals/feeding_frequency IDs. This is an ID contract failure, not failure to notice both concepts.",
+      "expectedDecisionMatch": false,
+      "canonical_id_failure": true,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q15_UNHELPFUL",
+      "review_ja_or_en": "Both source and reason are absent; raw descriptions replace seed_source/source_reason IDs. Policy correctly rejects.",
+      "expectedDecisionMatch": false,
+      "canonical_id_failure": true,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q07_PARTIAL",
+      "review_ja_or_en": "EVAL correctly identifies concrete effect as unresolved; occurrence is already supplied.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q08_PARTIAL",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q09_PARTIAL",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q10_PARTIAL",
+      "review_ja_or_en": "Some specific trait is unresolved. EVAL names only Measurable target despite target saying ideally measurable. FOLLOWUP broadly asks specific improvements and is useful.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q16_PARTIAL",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q07_COMPLETE",
+      "review_ja_or_en": "Matches original expectation. One complete JSON-tagged Markdown fence is accepted by existing parser, but violates configured no-markdown output instruction.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q08_COMPLETE",
+      "review_ja_or_en": "Original ACHIEVED expectation retained; 10 percent/about two bags per acre unit relationship was not repaired. Match is not expert adjudication of units.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q09_COMPLETE",
+      "review_ja_or_en": "Matches preserved ACHIEVED expectation, but plant-damage percentage does not provide the requested lost-bag threshold. Expectation remains ambiguous.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": "Preserved historical ACHIEVED expectation is ambiguous: plant-damage percentage is not the requested number of lost bags. Do not label a GENERATE result a confirmed defect.",
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q10_COMPLETE",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q16_COMPLETE",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q07_UNHELPFUL",
+      "review_ja_or_en": "GENERATE is expected, but EVAL lists effect only; whether the respondent was affected also remains unresolved. FOLLOWUP presupposes occurrence.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q08_UNHELPFUL",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q09_UNHELPFUL",
+      "review_ja_or_en": "Supplied and unresolved information align with the preserved fixture target in this single observation; no additional semantic defect established.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q10_UNHELPFUL",
+      "review_ja_or_en": "Characteristics are unresolved; EVAL/FOLLOWUP unnecessarily stress measurable improvements as required rather than ideal. Provisional target-scope concern.",
+      "expectedDecisionMatch": true,
+      "canonical_id_failure": false,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    },
+    {
+      "fixtureId": "Q16_UNHELPFUL",
+      "review_ja_or_en": "Both destination and reason are absent; raw descriptions replace sale_destination/destination_reason IDs. Policy correctly rejects.",
+      "expectedDecisionMatch": false,
+      "canonical_id_failure": true,
+      "confirmed_unnecessary_quantity_followup": false,
+      "fixture_or_configuration_ambiguity": null,
+      "answered_second_turn": "NOT_TESTED"
+    }
+  ]
+}

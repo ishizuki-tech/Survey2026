@@ -1,0 +1,187 @@
+{
+  "method": "Task logcat wall-clock delta from StrictHarnessSession BEGIN request to CONFIRMED request of the same phase; includes repository/native terminal confirmation and repair. Not independently instrumented native-only or token-generation latency.",
+  "distinction": "Harness followupObservedElapsedMs is cumulative since answer submission; these request-boundary estimates separate the FOLLOWUP phase. Historical NDJSON comparisons still use the original observed fields, not these new estimates.",
+  "summary": {
+    "eval_request_boundary_ms": {
+      "count": 30,
+      "min": 6730,
+      "median": 8286.0,
+      "max": 14676
+    },
+    "followup_request_boundary_ms": {
+      "count": 16,
+      "min": 3543,
+      "median": 5068.5,
+      "max": 6546
+    }
+  },
+  "sessions": [
+    {
+      "arm": "first",
+      "gpu_initialization_ms": 7784,
+      "terminal_cleanup_ms": 933
+    },
+    {
+      "arm": "priority",
+      "gpu_initialization_ms": 8318,
+      "terminal_cleanup_ms": 1077
+    },
+    {
+      "arm": "remaining",
+      "gpu_initialization_ms": 8230,
+      "terminal_cleanup_ms": 1177
+    }
+  ],
+  "records": [
+    {
+      "fixtureId": "Q11_PARTIAL",
+      "eval_request_boundary_ms": 8078,
+      "followup_request_boundary_ms": 5684
+    },
+    {
+      "fixtureId": "Q12_PARTIAL",
+      "eval_request_boundary_ms": 11681,
+      "followup_request_boundary_ms": 5805
+    },
+    {
+      "fixtureId": "Q13_PARTIAL",
+      "eval_request_boundary_ms": 8660,
+      "followup_request_boundary_ms": 6546
+    },
+    {
+      "fixtureId": "Q14b_PARTIAL",
+      "eval_request_boundary_ms": 9389,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q15_PARTIAL",
+      "eval_request_boundary_ms": 8390,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q11_COMPLETE",
+      "eval_request_boundary_ms": 10684,
+      "followup_request_boundary_ms": 5545
+    },
+    {
+      "fixtureId": "Q12_COMPLETE",
+      "eval_request_boundary_ms": 7881,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q13_COMPLETE",
+      "eval_request_boundary_ms": 7556,
+      "followup_request_boundary_ms": 5107
+    },
+    {
+      "fixtureId": "Q14b_COMPLETE",
+      "eval_request_boundary_ms": 7254,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q15_COMPLETE",
+      "eval_request_boundary_ms": 7888,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q11_UNHELPFUL",
+      "eval_request_boundary_ms": 14676,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q12_UNHELPFUL",
+      "eval_request_boundary_ms": 11525,
+      "followup_request_boundary_ms": 5092
+    },
+    {
+      "fixtureId": "Q13_UNHELPFUL",
+      "eval_request_boundary_ms": 9765,
+      "followup_request_boundary_ms": 6219
+    },
+    {
+      "fixtureId": "Q14b_UNHELPFUL",
+      "eval_request_boundary_ms": 9379,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q15_UNHELPFUL",
+      "eval_request_boundary_ms": 9881,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q07_PARTIAL",
+      "eval_request_boundary_ms": 8206,
+      "followup_request_boundary_ms": 4669
+    },
+    {
+      "fixtureId": "Q08_PARTIAL",
+      "eval_request_boundary_ms": 8712,
+      "followup_request_boundary_ms": 4567
+    },
+    {
+      "fixtureId": "Q09_PARTIAL",
+      "eval_request_boundary_ms": 8376,
+      "followup_request_boundary_ms": 5054
+    },
+    {
+      "fixtureId": "Q10_PARTIAL",
+      "eval_request_boundary_ms": 6768,
+      "followup_request_boundary_ms": 4203
+    },
+    {
+      "fixtureId": "Q16_PARTIAL",
+      "eval_request_boundary_ms": 8748,
+      "followup_request_boundary_ms": 4375
+    },
+    {
+      "fixtureId": "Q07_COMPLETE",
+      "eval_request_boundary_ms": 8366,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q08_COMPLETE",
+      "eval_request_boundary_ms": 7846,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q09_COMPLETE",
+      "eval_request_boundary_ms": 7544,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q10_COMPLETE",
+      "eval_request_boundary_ms": 7562,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q16_COMPLETE",
+      "eval_request_boundary_ms": 8027,
+      "followup_request_boundary_ms": null
+    },
+    {
+      "fixtureId": "Q07_UNHELPFUL",
+      "eval_request_boundary_ms": 6730,
+      "followup_request_boundary_ms": 3543
+    },
+    {
+      "fixtureId": "Q08_UNHELPFUL",
+      "eval_request_boundary_ms": 8083,
+      "followup_request_boundary_ms": 4520
+    },
+    {
+      "fixtureId": "Q09_UNHELPFUL",
+      "eval_request_boundary_ms": 6742,
+      "followup_request_boundary_ms": 4891
+    },
+    {
+      "fixtureId": "Q10_UNHELPFUL",
+      "eval_request_boundary_ms": 6751,
+      "followup_request_boundary_ms": 5083
+    },
+    {
+      "fixtureId": "Q16_UNHELPFUL",
+      "eval_request_boundary_ms": 9907,
+      "followup_request_boundary_ms": null
+    }
+  ]
+}
