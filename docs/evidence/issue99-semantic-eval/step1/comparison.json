@@ -1,0 +1,144 @@
+{
+  "classification": "ISSUE99_NO_CHANGE_RECOMMENDED",
+  "A0": {
+    "fixture_evaluations": 10,
+    "followup_calls": 5,
+    "reevaluation_calls": 0,
+    "native_calls": 15,
+    "expected_decision_matches": 9,
+    "harness_classifications": {
+      "SEMANTIC_REVIEW": 9,
+      "MALFORMED_EVAL": 1
+    },
+    "sessions": [
+      {
+        "name": "primary",
+        "fixture_evaluations": 6,
+        "followup_calls": 3,
+        "reevaluation_calls": 0,
+        "native_terminal_confirmed": 9,
+        "final_cleanup_confirmed": 1,
+        "afterClass_cleanup_reuse": 1,
+        "gpu_initialization_confirmed": 1,
+        "instrumentation_tests": 1,
+        "instrumentation_failures": 0
+      },
+      {
+        "name": "controls",
+        "fixture_evaluations": 4,
+        "followup_calls": 2,
+        "reevaluation_calls": 0,
+        "native_terminal_confirmed": 6,
+        "final_cleanup_confirmed": 1,
+        "afterClass_cleanup_reuse": 1,
+        "gpu_initialization_confirmed": 1,
+        "instrumentation_tests": 1,
+        "instrumentation_failures": 0
+      }
+    ],
+    "per_fixture": [
+      {
+        "fixtureId": "Q12_PARTIAL",
+        "iteration": 1,
+        "score": 75,
+        "policy": "GENERATE",
+        "decision_matches": true,
+        "eval_ms": 13541,
+        "followup_ms": 18582
+      },
+      {
+        "fixtureId": "Q13_COMPLETE",
+        "iteration": 1,
+        "score": 93,
+        "policy": "ACHIEVED",
+        "decision_matches": true,
+        "eval_ms": 9260,
+        "followup_ms": null
+      },
+      {
+        "fixtureId": "Q12_PARTIAL",
+        "iteration": 2,
+        "score": 75,
+        "policy": "GENERATE",
+        "decision_matches": true,
+        "eval_ms": 11375,
+        "followup_ms": 15920
+      },
+      {
+        "fixtureId": "Q13_COMPLETE",
+        "iteration": 2,
+        "score": 93,
+        "policy": "ACHIEVED",
+        "decision_matches": true,
+        "eval_ms": 8928,
+        "followup_ms": null
+      },
+      {
+        "fixtureId": "Q12_PARTIAL",
+        "iteration": 3,
+        "score": 75,
+        "policy": "GENERATE",
+        "decision_matches": true,
+        "eval_ms": 11356,
+        "followup_ms": 15919
+      },
+      {
+        "fixtureId": "Q13_COMPLETE",
+        "iteration": 3,
+        "score": 93,
+        "policy": "ACHIEVED",
+        "decision_matches": true,
+        "eval_ms": 8895,
+        "followup_ms": null
+      },
+      {
+        "fixtureId": "Q13_PARTIAL",
+        "iteration": 1,
+        "score": 45,
+        "policy": "GENERATE",
+        "decision_matches": true,
+        "eval_ms": 12336,
+        "followup_ms": 18641
+      },
+      {
+        "fixtureId": "Q12_COMPLETE",
+        "iteration": 1,
+        "score": 95,
+        "policy": "ACHIEVED",
+        "decision_matches": true,
+        "eval_ms": 9547,
+        "followup_ms": null
+      },
+      {
+        "fixtureId": "Q12_UNHELPFUL",
+        "iteration": 1,
+        "score": 65,
+        "policy": "FAILURE",
+        "decision_matches": false,
+        "eval_ms": 9874,
+        "followup_ms": null
+      },
+      {
+        "fixtureId": "Q13_UNHELPFUL",
+        "iteration": 1,
+        "score": 25,
+        "policy": "GENERATE",
+        "decision_matches": true,
+        "eval_ms": 9897,
+        "followup_ms": 15508
+      }
+    ]
+  },
+  "A1": {
+    "executed": false,
+    "production_changes_adopted": false,
+    "reason": "Historical target decisions matched 3/3 each; Q12_UNHELPFUL produced one contradictory EVAL in its one permitted control observation. A reproducible relevant EVAL defect was not established within A0; no extra samples or prompt tuning performed."
+  },
+  "coverage_limits": [
+    "Qualified Swahili/agronomy review pending",
+    "All harness SEMANTIC_REVIEW labels retained; no automated language-quality pass inferred",
+    "Q12_UNHELPFUL contradiction has one observation, not a reproduction rate",
+    "No CI, release, full JVM or lint reruns: no production changes",
+    "Original October 8 raw artifact not found in bounded local search; Issue #99 historical claims not revalidated from original raw output"
+  ]
+}
