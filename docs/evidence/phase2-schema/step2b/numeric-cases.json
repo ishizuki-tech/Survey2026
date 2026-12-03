@@ -1,0 +1,104 @@
+[
+  {
+    "score": "95",
+    "schema": true,
+    "raw": true,
+    "policy": "ACHIEVED"
+  },
+  {
+    "score": "95.0",
+    "schema": true,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "9.5e1",
+    "schema": true,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "95.5",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "\"95\"",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "true",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "null",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": null,
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "0.0",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "101",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "101.0",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "95.00000000000000000000000000001",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "1.00000000000000000000000000001",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "100.00000000000000000000000000001",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "1e0",
+    "schema": true,
+    "raw": true,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "-1e0",
+    "schema": false,
+    "raw": false,
+    "policy": "FAILURE"
+  },
+  {
+    "score": "95e0",
+    "schema": true,
+    "raw": true,
+    "policy": "ACHIEVED"
+  }
+]

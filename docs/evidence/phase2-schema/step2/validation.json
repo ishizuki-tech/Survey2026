@@ -1,0 +1,36 @@
+{
+  "focused": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "log": "/private/tmp/phase2-focused-build-final.log"
+  },
+  "integrated": {
+    "tests": 710,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "integrated_classes": 93,
+  "lint": {
+    "Warning": 86
+  },
+  "build": "isolated app + androidTest SUCCESS",
+  "commands": [
+    ":app:testDebugUnitTest --tests *ConstrainedEvalContractTest --tests *StrictInfrastructureTest --tests *Issue98RuntimeSafetyTest --tests *SurveyAiPolicyTest --tests *PhaseSamplingConfigTest :app:assembleDebug :app:assembleDebugAndroidTest",
+    ":app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest"
+  ],
+  "common_flags": "--no-daemon -PlocalBuild=true -Papp.applicationIdSuffix=.issue98 -PskipModelDownload=true -Pdebug.embedSecrets=false -Prelease.allowSecrets=false",
+  "build_asset": "Copied byte-identical ignored Swahili ASR asset from existing issue101 builder after initial missing-asset failure; existing verification passed. No ASR invoked; no device model writes.",
+  "final_deterministic_android": {
+    "tests": 19,
+    "result": "PASS",
+    "real_inference_calls": 0,
+    "classes": [
+      "com.negi.survey.StrictInfrastructureTest",
+      "com.negi.survey.EnglishFixtureTest",
+      "com.negi.survey.screens.VoiceFirstComposerTest#processingDisablesRecording"
+    ]
+  },
+  "production_debug_build": "SUCCESS"
+}

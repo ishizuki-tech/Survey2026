@@ -1,0 +1,10 @@
+{
+  "installed": {
+    "com.negi.survey.local.issue98": "baa3b209b594780ee6c88ed41aae28af87b136d92798bf1b728fcaad60ed9b16",
+    "com.negi.survey.local.issue98.test": "b54cc93e1bcac7ccadbc0b5dcb80aefc23d5469f514ae9f45550b767627f7424"
+  },
+  "new_real_model_calls": 0,
+  "temporary_settings_changed": false,
+  "stay_awake": "15",
+  "model_sha256_after": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4"
+}

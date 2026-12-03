@@ -1983,7 +1983,10 @@ object LiteRtLM {
         systemMessage: Message?,
         tools: List<Any>,
         samplingProfile: SamplingProfile? = null,
+        enableResponseFormat: Boolean = false,
     ): ConversationConfig {
+        requireResponseFormatToolsAllowed(enableResponseFormat, tools)
+
         val topK =
             sanitizeTopK(
                 model.getIntConfigValue(ConfigKey.TOP_K, DEFAULT_TOPK)
@@ -2011,6 +2014,7 @@ object LiteRtLM {
         }
 
         return ConversationConfig(
+            enableResponseFormat = enableResponseFormat,
             samplerConfig = SamplerConfig(
                 topK = topK,
                 topP = topP.toDouble(),
@@ -2042,9 +2046,13 @@ object LiteRtLM {
         systemMessage: Message? = null,
         tools: List<Any> = emptyList(),
         samplingProfile: SamplingProfile? = null,
+        enableResponseFormat: Boolean = false,
         publicationHandoff: LiteRtPublicationHandoff? = null,
         allowCpuFallback: Boolean = true,
     ) {
+        val tools = tools.toList()
+        requireResponseFormatToolsAllowed(enableResponseFormat, tools)
+
         val appContext =
             context.applicationContext
 
@@ -2226,6 +2234,7 @@ object LiteRtLM {
                             systemMessage = systemMessage,
                             tools = tools,
                             samplingProfile = samplingProfile,
+                            enableResponseFormat = enableResponseFormat,
                         )
 
                     /*
@@ -3325,10 +3334,14 @@ object LiteRtLM {
         systemMessage: Message? = null,
         tools: List<Any> = emptyList(),
         samplingProfile: SamplingProfile? = null,
+        enableResponseFormat: Boolean = false,
         publicationHandoff: LiteRtPublicationHandoff? = null,
         onInitializationRequired: () -> Unit = {},
         allowCpuFallback: Boolean = true,
     ) {
+        val tools = tools.toList()
+        requireResponseFormatToolsAllowed(enableResponseFormat, tools)
+
         val appContext =
             context.applicationContext
 
@@ -3360,6 +3373,7 @@ object LiteRtLM {
                 systemMessage = systemMessage,
                 tools = tools,
                 samplingProfile = samplingProfile,
+                enableResponseFormat = enableResponseFormat,
             )
 
         val ready =
@@ -3442,6 +3456,7 @@ object LiteRtLM {
                 systemMessage = systemMessage,
                 tools = tools,
                 samplingProfile = samplingProfile,
+                enableResponseFormat = enableResponseFormat,
                 publicationHandoff = publicationHandoff,
                 allowCpuFallback = allowCpuFallback,
             )
@@ -4782,6 +4797,7 @@ object LiteRtLM {
         notifyCancelToOnError: Boolean = false,
         maxOutputTokens: Int = MAX_OUTPUT_TOKENS_PER_REQUEST,
         onRunStarted: (Long) -> Unit = {},
+        evalFormat: ExperimentalEvalFormat? = null,
     ) {
         val key = runtimeKey(model)
         throwIfPoisoned(key)
@@ -4789,7 +4805,16 @@ object LiteRtLM {
 
         ioScope.launch {
             val startupFailure =
-                runCatching { throwIfPoisoned(key) }
+                runCatching {
+                    throwIfPoisoned(key)
+                    if (evalFormat != null) stateMutex.withLock {
+                        val config = checkNotNull(instances[key]) {
+                            "Experimental EVAL requires an initialized Conversation."
+                        }.conversationConfigSnapshot
+                        requireResponseFormatToolsAllowed(true, config.tools)
+                        check(config.enableResponseFormat) { "Conversation response-format support is disabled." }
+                    }
+                }.onFailure { if (it is CancellationException) throw it }
                     .exceptionOrNull()
             if (startupFailure != null) {
                 val message = cleanError(startupFailure.message)
@@ -4804,8 +4829,10 @@ object LiteRtLM {
             val requestStartedAtMs =
                 SystemClock.elapsedRealtime()
 
-            markUsed(key)
-            cancelScheduledCleanup(key, "runInference")
+            if (evalFormat == null) {
+                markUsed(key)
+                cancelScheduledCleanup(key, "runInference")
+            }
 
             runCatching { awaitInitIfInFlight(key, reason = "runInference") }
                 .onFailure { t ->
@@ -5081,6 +5108,16 @@ object LiteRtLM {
                     if (i == null) {
                         rejectMsg = "LiteRT-LM model '${model.name}' is not initialized. Call initializeIfNeeded() first."
                         return@withLock
+                    }
+
+                    if (evalFormat != null) {
+                        val config = i.conversationConfigSnapshot
+                        if (config.tools.isNotEmpty() || !config.enableResponseFormat) {
+                            rejectMsg = "Experimental EVAL rejected: incompatible Conversation response-format/tools configuration."
+                            return@withLock
+                        }
+                        markUsed(key)
+                        cancelScheduledCleanup(key, "runInference")
                     }
 
                     if (images.isNotEmpty() && !i.supportImage) {
@@ -5725,6 +5762,7 @@ object LiteRtLM {
                             effectiveText,
                             callback,
                             maxOutputToken = effectiveMaxOutputTokens,
+                            responseFormat = evalFormat?.toResponseFormat(),
                         )
                     } else {
                         RuntimeLogStore.d(
@@ -5737,6 +5775,7 @@ object LiteRtLM {
                             contentsObj,
                             callback,
                             maxOutputToken = effectiveMaxOutputTokens,
+                            responseFormat = evalFormat?.toResponseFormat(),
                         )
                     }
                     val acceptedAt =

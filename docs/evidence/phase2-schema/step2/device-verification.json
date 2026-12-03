@@ -1,0 +1,17 @@
+{
+  "serial": "55191JEBF03764",
+  "android": "16",
+  "api": "36",
+  "stay_awake_before": "15",
+  "stay_awake_after": "15",
+  "temporary_device_settings_changed": false,
+  "installed_experiment": {
+    "com.negi.survey.local.issue98": {
+      "sha256": "538934e9ce11c54d783a70e351473f5876d6677d49775022ec850b4cf815ba4a"
+    },
+    "com.negi.survey.local.issue98.test": {
+      "sha256": "1d1f3edc99cea5ba7a38b3786e077152dd11005b27517d68ba0fc26b2c76e38e"
+    }
+  },
+  "awake_unlocked": true
+}

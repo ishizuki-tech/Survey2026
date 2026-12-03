@@ -1,0 +1,101 @@
+{
+  "isolated_app": {
+    "path": "app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 259425125,
+    "sha256": "538934e9ce11c54d783a70e351473f5876d6677d49775022ec850b4cf815ba4a"
+  },
+  "isolated_test": {
+    "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "bytes": 9864956,
+    "sha256": "1d1f3edc99cea5ba7a38b3786e077152dd11005b27517d68ba0fc26b2c76e38e"
+  },
+  "aar": {
+    "path": "/Users/negi/.gradle/caches/modules-2/files-2.1/com.google.ai.edge.litertlm/litertlm-android/0.20.0/ecd2582383e6b0775b7fe3257b44b7647f39798c/litertlm-android-0.20.0.aar",
+    "bytes": 9850771,
+    "sha256": "9cd2699d796a7120ff567316de85e797250cc10b2b67cb616c48567b719e7ed8"
+  },
+  "aar_arm64_native": {
+    "bytes": 10596192,
+    "sha256": "ee16845de713efb03785dc621ebd5c6870b3a2c16a902696239f00182e3aa8a0",
+    "noop_disabled_message_present": false,
+    "implementation_strings": {
+      "Failed to create LLGuidance constraint: ": true,
+      "LlgConstraintProvider only supports LlGuidanceConstraintArg.": true,
+      "third_party/rust/llguidance/v1/src/earley/parser.rs": true,
+      "llg_compute_mask": false
+    }
+  },
+  "source_files": {
+    "app/src/main/kotlin/com/negi/survey/slm/NativeLifecycleCoordinator.kt": "717fa754e9d568056be932e5f67683b72066536c03cbe49356d3fbd488a9d3f8",
+    "app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt": "70b73293e2e6a3664d3a7649f0c26861a1b1f6a716a31b449052088b042b54d9",
+    "app/src/main/kotlin/com/negi/survey/slm/ExperimentalEvalFormat.kt": "e560f07ac378eb3a13f18d649b57f7ff7fd4d1fe80d50b6d4696926ebd3a8f3f",
+    "app/src/main/kotlin/com/negi/survey/slm/AiRepository.kt": "f958c5f2357276fe24b7d7a98c88488fbab2cd3e82dddc624947ab01545f31fc",
+    "app/src/main/kotlin/com/negi/survey/slm/SLM.kt": "97a3ee2878ce2804e35ae03bb1452dd930c52ea87bd0fd30d24268bcb169d229",
+    "app/src/main/kotlin/com/negi/survey/slm/FollowupExtractor.kt": "514dc42b29a1257213c0f72cac2966833cb4c479b548440c4c82c8e3606a56d3",
+    "app/src/main/assets/survey_config10.yaml": "9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2",
+    "app/src/main/assets/survey_config_sw_10.yaml": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+    "app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt": "99bcdb81c113bfbb24ff64e95ccc01da9722c63df6bd363bf52f93c9b40f4dc9",
+    "app/src/androidTest/java/com/negi/survey/screens/RealLiteRtAiFollowupFlowInstrumentationTest.kt": "b4a1481ae477768def1b72f7258580c75d3299a5c40b1c4b00d5cbd33b1497ba"
+  },
+  "focused_tests": [
+    {
+      "name": "com.negi.survey.ConstrainedEvalContractTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-03T21:26:28.464Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.104"
+    },
+    {
+      "name": "com.negi.survey.vm.SurveyAiPolicyTest",
+      "tests": "14",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-03T21:26:28.728Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.004"
+    },
+    {
+      "name": "com.negi.survey.config.PhaseSamplingConfigTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-03T21:26:28.616Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.012"
+    },
+    {
+      "name": "com.negi.survey.slm.Issue98RuntimeSafetyTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-03T21:26:28.688Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.013"
+    },
+    {
+      "name": "com.negi.survey.StrictInfrastructureTest",
+      "tests": "14",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-03T21:26:28.579Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.031"
+    }
+  ],
+  "device_model": {
+    "sha256": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4",
+    "bytes": 4919541760,
+    "verification": "adb run-as sha256sum before install; no model writes"
+  },
+  "packaged_arm64_native": {
+    "bytes": 10596184,
+    "sha256": "1114aeaad22086d9fb3454d1949fe1bfd829bbb05a60277772ceacfbb245254d"
+  }
+}

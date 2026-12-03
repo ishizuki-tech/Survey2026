@@ -673,6 +673,7 @@ object SLM {
         tools: List<Any> = emptyList(),
         samplingProfile: SamplingProfile? = null,
         publicationHandoff: LiteRtPublicationHandoff? = null,
+        enableResponseFormat: Boolean = false,
     ) {
         val appContext =
             context.applicationContext ?: context
@@ -691,6 +692,7 @@ object SLM {
             tools = tools,
             samplingProfile = samplingProfile,
             publicationHandoff = publicationHandoff,
+            enableResponseFormat = enableResponseFormat,
         )
     }
 
@@ -826,6 +828,7 @@ object SLM {
         images: List<Bitmap> = emptyList(),
         audioClips: List<ByteArray> = emptyList(),
         onRunStarted: (Long) -> Unit = {},
+        evalFormat: ExperimentalEvalFormat? = null,
     ) {
         d {
             "runInference: model='${model.name}' " +
@@ -848,6 +851,7 @@ object SLM {
             audioClips = audioClips,
             notifyCancelToOnError = false,
             onRunStarted = onRunStarted,
+            evalFormat = evalFormat,
         )
     }
 

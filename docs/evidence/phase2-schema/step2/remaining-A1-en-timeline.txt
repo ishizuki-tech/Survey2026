@@ -1,0 +1,46 @@
+12-03 13:29:34.413 28304 28304 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-03 13:29:34.467 28304 28304 I AndroidRuntime: Using default boot image
+12-03 13:29:34.467 28304 28304 I AndroidRuntime: Leaving lock profiling enabled
+12-03 13:29:34.922 28304 28304 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-03 13:29:37.964 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME BEGIN gpu-initialization fallback=PROHIBITED
+12-03 13:29:45.883 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED gpu-initialization fallback=PROHIBITED
+12-03 13:29:47.630 28318 28334 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 13:29:47.632 28318 28334 I RealLiteRtAiFollowup: PHASE2_REQUEST phase=EVAL node=Q15 schema={"type":"object","properties":{"score":{"type":"integer","minimum":1,"maximum":100},"missing_points":{"type":"array","items":{"type":"string","enum":["seed_source","source_reason"]}},"followup_needed":{"type":"boolean"}},"required":["score","missing_points","followup_needed"],"additionalProperties":false}
+12-03 13:29:49.274 28318 28334 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=1 dispatchMs=16
+12-03 13:29:58.820 28318 28554 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 13:29:58.823 28318 28554 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 13:29:58.823 28318 28554 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 13:29:58.844 28318 28554 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=FOLLOWUP temperature=0.0
+12-03 13:29:58.845 28318 28554 I RealLiteRtAiFollowup: PHASE2_REQUEST phase=FOLLOWUP node=Q15 schema=none
+12-03 13:29:58.855 28318 28555 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=2 dispatchMs=5
+12-03 13:30:03.011 28318 28337 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 13:30:03.015 28318 28337 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 13:30:03.016 28318 28337 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=FOLLOWUP temperature=0.0
+12-03 13:30:03.051 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q15_PARTIAL
+12-03 13:30:03.052 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q15_PARTIAL
+12-03 13:30:03.981 28318 28337 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 13:30:03.987 28318 28337 I RealLiteRtAiFollowup: PHASE2_REQUEST phase=EVAL node=Q16 schema={"type":"object","properties":{"score":{"type":"integer","minimum":1,"maximum":100},"missing_points":{"type":"array","items":{"type":"string","enum":["sale_destination","destination_reason"]}},"followup_needed":{"type":"boolean"}},"required":["score","missing_points","followup_needed"],"additionalProperties":false}
+12-03 13:30:05.471 28318 28337 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=3 dispatchMs=6
+12-03 13:30:14.325 28318 28554 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 13:30:14.328 28318 28554 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 13:30:14.330 28318 28554 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 13:30:14.339 28318 28554 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=FOLLOWUP temperature=0.0
+12-03 13:30:14.340 28318 28554 I RealLiteRtAiFollowup: PHASE2_REQUEST phase=FOLLOWUP node=Q16 schema=none
+12-03 13:30:14.346 28318 28554 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=4 dispatchMs=3
+12-03 13:30:18.786 28318 28556 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 13:30:18.789 28318 28556 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 13:30:18.789 28318 28556 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=FOLLOWUP temperature=0.0
+12-03 13:30:18.814 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q16_PARTIAL
+12-03 13:30:18.817 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q16_PARTIAL
+12-03 13:30:19.764 28318 28556 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 13:30:19.767 28318 28556 I RealLiteRtAiFollowup: PHASE2_REQUEST phase=EVAL node=Q15 schema={"type":"object","properties":{"score":{"type":"integer","minimum":1,"maximum":100},"missing_points":{"type":"array","items":{"type":"string","enum":["seed_source","source_reason"]}},"followup_needed":{"type":"boolean"}},"required":["score","missing_points","followup_needed"],"additionalProperties":false}
+12-03 13:30:21.283 28318 28555 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=5 dispatchMs=16
+12-03 13:30:29.230 28318 28337 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 13:30:29.235 28318 28337 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 13:30:29.236 28318 28337 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 13:30:29.284 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q15_COMPLETE
+12-03 13:30:29.285 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q15_COMPLETE
+12-03 13:30:29.288 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME BEGIN terminal-cleanup
+12-03 13:30:30.217 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED terminal-cleanup
+12-03 13:30:31.012 28318 28332 I Issue98Runtime: ISSUE98_RUNTIME REUSED terminal-cleanup CONFIRMED
+12-03 13:30:31.056 28304 28304 I AndroidRuntime: VM exiting with result code 0.

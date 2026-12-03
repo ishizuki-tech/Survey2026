@@ -1,0 +1,22 @@
+{
+  "R1": "VERIFIED_FIXED",
+  "R2": "VERIFIED_FIXED",
+  "C1": "VERIFIED_FIXED",
+  "origin_main": "6e7ba689d403291b617755c9ebb0a9537847a231",
+  "head": "6e7ba689d403291b617755c9ebb0a9537847a231",
+  "production_source_sha256_unchanged_from_step2c": {
+    "app/src/main/kotlin/com/negi/survey/slm/AiRepository.kt": "da56304393cd82c2c4a553d818dac069846925e8c5534081efc37fc31f9eda64",
+    "app/src/main/kotlin/com/negi/survey/slm/ExperimentalEvalFormat.kt": "85d90428ee512d1ea4f41b7d31413b017d4e7b409678b417808137749669e5f9",
+    "app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt": "dc2e5b3d1101898674e6816b1cde95f22617ed3b7192529ec18d4413fa8e9fe4",
+    "app/src/main/kotlin/com/negi/survey/slm/SLM.kt": "97a3ee2878ce2804e35ae03bb1452dd930c52ea87bd0fd30d24268bcb169d229"
+  },
+  "original_step2_and_step2b_files_preserved": 64,
+  "existing_step2b_artifacts_verified": true,
+  "only_existing_file_changed_this_step": "app/src/test/kotlin/com/negi/survey/ConstrainedEvalContractTest.kt",
+  "new_derived_evidence_directory": "docs/evidence/phase2-schema/step2e",
+  "shared_score_cases": 17,
+  "shared_array_cases": 17,
+  "kotlin_python_array_results_identical": true,
+  "new_model_inference": 0,
+  "known_measurement_correctness_findings_remaining": []
+}

@@ -1,0 +1,131 @@
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: stream=
+com.negi.survey.slm.ConstrainedEvalRepositoryTest:
+INSTRUMENTATION_STATUS: test=synchronous_schema_or_send_exception_is_failure_and_successor_is_not_stale
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=synchronous_schema_or_send_exception_is_failure_and_successor_is_not_stale
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=tools_rejection_precedes_driver_and_preserves_subsequent_unconstrained_execution
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: stack=io.mockk.MockKException: can't find stub RuntimeLogStore(object RuntimeLogStore)
+	at io.mockk.impl.stub.StubRepository.stubFor(StubRepository.kt:17)
+	at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:15)
+	at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+	at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+	at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+	at io.mockk.proxy.android.advice.Advice.handle$lambda$0(Advice.kt:82)
+	at io.mockk.proxy.android.advice.Advice$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.negi.survey.net.RuntimeLogStore.w(RuntimeLogStore.kt:320)
+	at com.negi.survey.slm.AiTrace.dumpToFile(AiRepository.kt:383)
+	at com.negi.survey.slm.LiteRtRepository$request$4$driverJob$1$1$finalizeOnce$1.invokeSuspend(AiRepository.kt:1620)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@66c7690, Dispatchers.IO]
+
+INSTRUMENTATION_STATUS: stream=
+Process crashed while executing tools_rejection_precedes_driver_and_preserves_subsequent_unconstrained_execution(com.negi.survey.slm.ConstrainedEvalRepositoryTest):
+io.mockk.MockKException: can't find stub RuntimeLogStore(object RuntimeLogStore)
+	at io.mockk.impl.stub.StubRepository.stubFor(StubRepository.kt:17)
+	at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:15)
+	at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+	at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+	at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+	at io.mockk.proxy.android.advice.Advice.handle$lambda$0(Advice.kt:82)
+	at io.mockk.proxy.android.advice.Advice$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.negi.survey.net.RuntimeLogStore.w(RuntimeLogStore.kt:320)
+	at com.negi.survey.slm.AiTrace.dumpToFile(AiRepository.kt:383)
+	at com.negi.survey.slm.LiteRtRepository$request$4$driverJob$1$1$finalizeOnce$1.invokeSuspend(AiRepository.kt:1620)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@66c7690, Dispatchers.IO]
+
+INSTRUMENTATION_STATUS: test=tools_rejection_precedes_driver_and_preserves_subsequent_unconstrained_execution
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: stack=io.mockk.MockKException: can't find stub RuntimeLogStore(object RuntimeLogStore)
+	at io.mockk.impl.stub.StubRepository.stubFor(StubRepository.kt:17)
+	at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:15)
+	at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+	at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+	at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+	at io.mockk.proxy.android.advice.Advice.handle$lambda$0(Advice.kt:82)
+	at io.mockk.proxy.android.advice.Advice$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.negi.survey.net.RuntimeLogStore.w(RuntimeLogStore.kt:320)
+	at com.negi.survey.slm.AiTrace.dumpToFile(AiRepository.kt:383)
+	at com.negi.survey.slm.LiteRtRepository$request$4$driverJob$1$1$finalizeOnce$1.invokeSuspend(AiRepository.kt:1620)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@66c7690, Dispatchers.IO]
+
+INSTRUMENTATION_STATUS: stream=
+Process crashed while executing tools_rejection_precedes_driver_and_preserves_subsequent_unconstrained_execution(com.negi.survey.slm.ConstrainedEvalRepositoryTest):
+io.mockk.MockKException: can't find stub RuntimeLogStore(object RuntimeLogStore)
+	at io.mockk.impl.stub.StubRepository.stubFor(StubRepository.kt:17)
+	at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:15)
+	at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+	at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+	at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+	at io.mockk.proxy.android.advice.Advice.handle$lambda$0(Advice.kt:82)
+	at io.mockk.proxy.android.advice.Advice$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.negi.survey.net.RuntimeLogStore.w(RuntimeLogStore.kt:320)
+	at com.negi.survey.slm.AiTrace.dumpToFile(AiRepository.kt:383)
+	at com.negi.survey.slm.LiteRtRepository$request$4$driverJob$1$1$finalizeOnce$1.invokeSuspend(AiRepository.kt:1620)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@66c7690, Dispatchers.IO]
+
+INSTRUMENTATION_STATUS: test=tools_rejection_precedes_driver_and_preserves_subsequent_unconstrained_execution
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=27
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=cancelled_collector_during_configuration_does_not_release_gate_to_successor
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

@@ -1,0 +1,62 @@
+{
+  "artifacts": {
+    "isolated_app": {
+      "path": "/private/tmp/phase2b-final-apks/isolated-app.apk",
+      "bytes": 259064056,
+      "sha256": "baa3b209b594780ee6c88ed41aae28af87b136d92798bf1b728fcaad60ed9b16",
+      "dex_class_markers": {
+        "ConstrainedEvalContract": false,
+        "ConstrainedEvalRepositoryTest": false,
+        "ConstrainedEvalConfigurationTest": false,
+        "FollowupSemanticFixtures": false,
+        "ExperimentalEvalFormat": true
+      }
+    },
+    "isolated_test": {
+      "path": "/private/tmp/phase2b-final-apks/isolated-test.apk",
+      "bytes": 10050613,
+      "sha256": "b54cc93e1bcac7ccadbc0b5dcb80aefc23d5469f514ae9f45550b767627f7424",
+      "dex_class_markers": {
+        "ConstrainedEvalContract": true,
+        "ConstrainedEvalRepositoryTest": true,
+        "ConstrainedEvalConfigurationTest": true,
+        "FollowupSemanticFixtures": true,
+        "ExperimentalEvalFormat": true
+      }
+    },
+    "ordinary_debug": {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 259064036,
+      "sha256": "0767baddac0e150609b4c2258dd05f715ba414a1ed5cb0f2184c92ecaaa5b605",
+      "dex_class_markers": {
+        "ConstrainedEvalContract": false,
+        "ConstrainedEvalRepositoryTest": false,
+        "ConstrainedEvalConfigurationTest": false,
+        "FollowupSemanticFixtures": false,
+        "ExperimentalEvalFormat": true
+      }
+    }
+  },
+  "original_experiment_apk_reference": "../step2/identities.json",
+  "real_model_inference_with_corrected_apks": 0,
+  "source_hashes": {
+    "app/src/main/kotlin/com/negi/survey/slm/NativeLifecycleCoordinator.kt": "717fa754e9d568056be932e5f67683b72066536c03cbe49356d3fbd488a9d3f8",
+    "app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt": "dc2e5b3d1101898674e6816b1cde95f22617ed3b7192529ec18d4413fa8e9fe4",
+    "app/src/main/kotlin/com/negi/survey/slm/ExperimentalEvalFormat.kt": "85d90428ee512d1ea4f41b7d31413b017d4e7b409678b417808137749669e5f9",
+    "app/src/main/kotlin/com/negi/survey/slm/AiRepository.kt": "da56304393cd82c2c4a553d818dac069846925e8c5534081efc37fc31f9eda64",
+    "app/src/main/kotlin/com/negi/survey/slm/SLM.kt": "97a3ee2878ce2804e35ae03bb1452dd930c52ea87bd0fd30d24268bcb169d229",
+    "app/src/main/kotlin/com/negi/survey/slm/FollowupExtractor.kt": "514dc42b29a1257213c0f72cac2966833cb4c479b548440c4c82c8e3606a56d3",
+    "app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt": "d8c90e5a2fd2aa11b0ff1b499bde1eec0e5c0d76f6bde9f132a96c22ab7003a8",
+    "app/src/test/kotlin/com/negi/survey/ConstrainedEvalContractTest.kt": "f546c1c1f4b4463356fbf162cd8120d80c87dc1a9d19dcc6f026dc87cae2cec3",
+    "app/src/test/kotlin/com/negi/survey/slm/ConstrainedEvalAdmissionTest.kt": "818e39a3053c1232a751117852700dd6ff60d6f143bc05d1c3f8949c49de1374",
+    "app/src/androidTest/java/com/negi/survey/slm/ConstrainedEvalRepositoryTest.kt": "ec55b9a6c3e099279435ee6a813dd1daed87ea4e50515c95591e4c8c5b160f6a",
+    "app/src/androidTest/java/com/negi/survey/slm/ConstrainedEvalConfigurationTest.kt": "2c44d99e48c6117259b530f4a62fc50bc490fce12d91b99ba177dc95a0fc5ae9",
+    "app/src/main/assets/survey_config10.yaml": "9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2",
+    "app/src/main/assets/survey_config_sw_10.yaml": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+    "gradle/libs.versions.toml": "fd569e87ce3d859022e77066c70da33d99f256549013d7df6147b125b26b35f4"
+  },
+  "preserved_step2_final_isolated_apks": {
+    "final_isolated_app": "15e12bc02b44a92ce2c19b485902a317eb2f2d00eb88339b903e23a3372a90d1",
+    "final_isolated_test": "026ab68523f4b56b7e9bcdf237367867a05e0682f4eb5fa6ad623d8ec362574c"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "original": "../step2/comparison.json",
+  "corrected": "comparison.json",
+  "original_raw_records": 16,
+  "numeric_vectors": 17,
+  "unchanged_original_aggregate_fields": true
+}

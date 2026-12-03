@@ -1,0 +1,18 @@
+{
+  "method": "Single opportunistic dumpsys meminfo snapshots during each Swahili batch. Not aligned to identical fixture/phase; not peak memory or a paired resource comparison. Sampling itself may perturb latency.",
+  "snapshots": {
+    "A0": {
+      "total_pss_kb": 4023512,
+      "total_rss_kb": 3824604,
+      "total_swap_pss_kb": 275400
+    },
+    "A1": {
+      "total_pss_kb": 4429921,
+      "total_rss_kb": 4253776,
+      "total_swap_pss_kb": 252901
+    }
+  },
+  "token_count": null,
+  "thermal": null,
+  "power": null
+}

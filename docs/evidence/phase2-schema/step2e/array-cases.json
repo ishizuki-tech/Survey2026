@@ -1,0 +1,204 @@
+[
+  {
+    "id": "empty",
+    "missingPointsRaw": "[]",
+    "expected": {
+      "stringArrayType": true,
+      "unknownIds": [],
+      "duplicateIds": [],
+      "schemaCompliant": true,
+      "rawContractCompliant": true
+    }
+  },
+  {
+    "id": "known",
+    "missingPointsRaw": "[\"animals\"]",
+    "expected": {
+      "stringArrayType": true,
+      "unknownIds": [],
+      "duplicateIds": [],
+      "schemaCompliant": true,
+      "rawContractCompliant": true
+    }
+  },
+  {
+    "id": "unknown",
+    "missingPointsRaw": "[\"unknown\"]",
+    "expected": {
+      "stringArrayType": true,
+      "unknownIds": [
+        "unknown"
+      ],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "numeric_string",
+    "missingPointsRaw": "[\"1\"]",
+    "expected": {
+      "stringArrayType": true,
+      "unknownIds": [
+        "1"
+      ],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "integer",
+    "missingPointsRaw": "[1]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "decimal",
+    "missingPointsRaw": "[1.0]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "exponent",
+    "missingPointsRaw": "[1e0]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "boolean",
+    "missingPointsRaw": "[true]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "null",
+    "missingPointsRaw": "[null]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "nested_array",
+    "missingPointsRaw": "[[\"animals\"]]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "nested_object",
+    "missingPointsRaw": "[{\"id\":\"animals\"}]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "mixed_known_numeric",
+    "missingPointsRaw": "[\"animals\",1]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "duplicate_known",
+    "missingPointsRaw": "[\"animals\",\"animals\"]",
+    "expected": {
+      "stringArrayType": true,
+      "unknownIds": [],
+      "duplicateIds": [
+        "animals"
+      ],
+      "schemaCompliant": true,
+      "rawContractCompliant": true
+    }
+  },
+  {
+    "id": "mixed_unknown_numeric",
+    "missingPointsRaw": "[\"unknown\",1]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [
+        "unknown"
+      ],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "mixed_duplicate_numeric",
+    "missingPointsRaw": "[\"animals\",1,\"animals\"]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [],
+      "duplicateIds": [
+        "animals"
+      ],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "mixed_numeric_string_numeric",
+    "missingPointsRaw": "[1,\"1\"]",
+    "expected": {
+      "stringArrayType": false,
+      "unknownIds": [
+        "1"
+      ],
+      "duplicateIds": [],
+      "schemaCompliant": false,
+      "rawContractCompliant": false
+    }
+  },
+  {
+    "id": "duplicate_order",
+    "missingPointsRaw": "[\"feeding_frequency\",\"animals\",\"animals\",\"feeding_frequency\"]",
+    "expected": {
+      "stringArrayType": true,
+      "unknownIds": [],
+      "duplicateIds": [
+        "feeding_frequency",
+        "animals"
+      ],
+      "schemaCompliant": true,
+      "rawContractCompliant": true
+    }
+  }
+]
