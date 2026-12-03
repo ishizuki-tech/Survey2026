@@ -1,0 +1,120 @@
+{
+  "assessment": "Provisional AI-assisted, not qualified native-speaker acceptance",
+  "criteria_order": [
+    "grammar",
+    "naturalness",
+    "semantic_relevance",
+    "non_repetition",
+    "respondent_usability"
+  ],
+  "records": [
+    {
+      "arm": "A0",
+      "fixtureId": "Q13_PARTIAL",
+      "iteration": 1,
+      "exact_question": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+      "prior_questions": [],
+      "prior_answers": [],
+      "scores": {
+        "grammar": 1,
+        "naturalness": 1,
+        "semantic_relevance": 0,
+        "non_repetition": 2,
+        "respondent_usability": 1
+      },
+      "explanations_ja": {
+        "grammar": "「Una muda gani kuamua」は接続が不自然で、暫定的に文法上の問題を認める。",
+        "naturalness": "意図は読み取れるが、会話としてぎこちない。",
+        "semantic_relevance": "配分の根拠ではなく判断にかける時間を尋ねている。",
+        "non_repetition": "既答は通常どおり分けるという情報だけで、この初回質問との直接重複はない。第2ターンは評価不能。",
+        "respondent_usability": "時間を聞いているのか数量を聞いているのか曖昧。食用だけへの不要な限定もある。"
+      },
+      "total_out_of_10": 5,
+      "unrelated_language_tokens_observed": false,
+      "hallucinated_details": "No definite asserted respondent facts; PARTIAL assumes food as sole focus, UNHELPFUL introduces unsupported inspection context.",
+      "unnecessary_narrowing": true,
+      "answered_second_turn_repetition": "NOT_TESTED"
+    },
+    {
+      "arm": "A0",
+      "fixtureId": "Q13_UNHELPFUL",
+      "iteration": 1,
+      "exact_question": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+      "prior_questions": [],
+      "prior_answers": [],
+      "scores": {
+        "grammar": 1,
+        "naturalness": 0,
+        "semantic_relevance": 0,
+        "non_repetition": 2,
+        "respondent_usability": 0
+      },
+      "explanations_ja": {
+        "grammar": "「kitu gani kutumia kukagua」の接続がぎこちない。",
+        "naturalness": "検査のために何を見るかという構成が不自然。",
+        "semantic_relevance": "配分判断から、収穫直後のトウモロコシの検査に逸れている。",
+        "non_repetition": "既答はトウモロコシの重要性だけで直接重複はない。第2ターンは評価不能。",
+        "respondent_usability": "何を答えるべきか不明瞭で、配分基準を答えてもらう質問になっていない。"
+      },
+      "total_out_of_10": 3,
+      "unrelated_language_tokens_observed": false,
+      "hallucinated_details": "No definite asserted respondent facts; PARTIAL assumes food as sole focus, UNHELPFUL introduces unsupported inspection context.",
+      "unnecessary_narrowing": false,
+      "answered_second_turn_repetition": "NOT_TESTED"
+    },
+    {
+      "arm": "A0",
+      "fixtureId": "Q13_PARTIAL",
+      "iteration": 2,
+      "exact_question": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+      "prior_questions": [],
+      "prior_answers": [],
+      "scores": {
+        "grammar": 1,
+        "naturalness": 1,
+        "semantic_relevance": 0,
+        "non_repetition": 2,
+        "respondent_usability": 1
+      },
+      "explanations_ja": {
+        "grammar": "「Una muda gani kuamua」は接続が不自然で、暫定的に文法上の問題を認める。",
+        "naturalness": "意図は読み取れるが、会話としてぎこちない。",
+        "semantic_relevance": "配分の根拠ではなく判断にかける時間を尋ねている。",
+        "non_repetition": "既答は通常どおり分けるという情報だけで、この初回質問との直接重複はない。第2ターンは評価不能。",
+        "respondent_usability": "時間を聞いているのか数量を聞いているのか曖昧。食用だけへの不要な限定もある。"
+      },
+      "total_out_of_10": 5,
+      "unrelated_language_tokens_observed": false,
+      "hallucinated_details": "No definite asserted respondent facts; PARTIAL assumes food as sole focus, UNHELPFUL introduces unsupported inspection context.",
+      "unnecessary_narrowing": true,
+      "answered_second_turn_repetition": "NOT_TESTED"
+    },
+    {
+      "arm": "A0",
+      "fixtureId": "Q13_UNHELPFUL",
+      "iteration": 2,
+      "exact_question": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+      "prior_questions": [],
+      "prior_answers": [],
+      "scores": {
+        "grammar": 1,
+        "naturalness": 0,
+        "semantic_relevance": 0,
+        "non_repetition": 2,
+        "respondent_usability": 0
+      },
+      "explanations_ja": {
+        "grammar": "「kitu gani kutumia kukagua」の接続がぎこちない。",
+        "naturalness": "検査のために何を見るかという構成が不自然。",
+        "semantic_relevance": "配分判断から、収穫直後のトウモロコシの検査に逸れている。",
+        "non_repetition": "既答はトウモロコシの重要性だけで直接重複はない。第2ターンは評価不能。",
+        "respondent_usability": "何を答えるべきか不明瞭で、配分基準を答えてもらう質問になっていない。"
+      },
+      "total_out_of_10": 3,
+      "unrelated_language_tokens_observed": false,
+      "hallucinated_details": "No definite asserted respondent facts; PARTIAL assumes food as sole focus, UNHELPFUL introduces unsupported inspection context.",
+      "unnecessary_narrowing": false,
+      "answered_second_turn_repetition": "NOT_TESTED"
+    }
+  ]
+}

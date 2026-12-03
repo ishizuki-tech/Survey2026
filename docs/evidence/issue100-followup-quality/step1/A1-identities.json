@@ -1,0 +1,34 @@
+{
+  "artifacts": {
+    "app": {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "beca7fc19ab95d49192051ec5590bd20bdf5c7d18b443d8dae0e1faa53dbe696"
+    },
+    "test": {
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "2f1d39b5519ef348d2f0f3f74e34442fd37bca98272c38ca46a4f8719201e627"
+    }
+  },
+  "focused_tests": {
+    "com.negi.survey.config.SurveyConfigConditionalNavigationTest": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.negi.survey.vm.SurveyAiPolicyTest": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.negi.survey.config.PhaseSamplingConfigTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "config_sha256": "b5685ccd0e66f34d27e6f04280011870c4ff439174e7e7893a50b1b47ae82115",
+  "unchanged_other_assets_and_litert_jni": true
+}

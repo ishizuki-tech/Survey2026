@@ -1,0 +1,19 @@
+{
+  "initial_build": "FAILED: missing bundled Swahili ASR asset, no inference failure",
+  "recovery": "Copied two ignored bundled ASR assets from existing PR210 builder, matched their hashes to baseline APK; no model download or source model modification; exact pinned whisper.cpp submodule initialized by existing preBuild task.",
+  "candidate_build": "BUILD SUCCESSFUL in 40s; app + instrumentation APK, 37 focused JVM tests passed",
+  "native_capability_warnings": "CMake gold-linker capability probes failed; final native and APK build succeeded. No flags changed.",
+  "final_suites": "Integrated JVM and lint not rerun because no production candidate adopted.",
+  "raw_build_logs": {
+    "A1-build-retry.log": {
+      "sha256": "579e127306f4e9ee7c9a255c1e148172022119626778877a915a0f666308f789",
+      "bytes": 10553,
+      "local_path": "/private/tmp/issue100-step1-capture/A1-build-retry.log"
+    },
+    "A1-build.log": {
+      "sha256": "3ff0bc61227b0180898a4b7c2f84056d2459563e917b95b2da77e83a117fef88",
+      "bytes": 1330,
+      "local_path": "/private/tmp/issue100-step1-capture/A1-build.log"
+    }
+  }
+}
