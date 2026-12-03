@@ -8,30 +8,30 @@
   <script id="release-metadata" type="application/json">{
   "repository": "ishizuki-tech/Survey2026",
   "stable_tag": "",
-  "source_commit_sha": "c3fe1dae605443f30f0feaa8882c46cd1e566172",
-  "release_tag": "build-191-c3fe1da",
+  "source_commit_sha": "6e7ba689d403291b617755c9ebb0a9537847a231",
+  "release_tag": "build-192-6e7ba68",
   "branch": "main",
-  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-191-c3fe1da",
-  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-191-c3fe1da/Survey2026-c3fe1da-release.apk",
+  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-192-6e7ba68",
+  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-192-6e7ba68/Survey2026-6e7ba68-release.apk",
   "config_files": {
     "english": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/c3fe1dae605443f30f0feaa8882c46cd1e566172/app/src/main/assets/survey_config10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-191-c3fe1da/survey_config10.yaml",
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/6e7ba689d403291b617755c9ebb0a9537847a231/app/src/main/assets/survey_config10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-192-6e7ba68/survey_config10.yaml",
       "sha256": "9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2"
     },
     "swahili": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/c3fe1dae605443f30f0feaa8882c46cd1e566172/app/src/main/assets/survey_config_sw_10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-191-c3fe1da/survey_config_sw_10.yaml",
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/6e7ba689d403291b617755c9ebb0a9537847a231/app/src/main/assets/survey_config_sw_10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-192-6e7ba68/survey_config_sw_10.yaml",
       "sha256": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32"
     }
   },
-  "apk_name": "Survey2026-c3fe1da-release.apk",
-  "apk_sha256": "43cc7398724f640b8f7d82a195c395116151721e6cbec65df4a16a06953bee9e",
+  "apk_name": "Survey2026-6e7ba68-release.apk",
+  "apk_sha256": "0ad2654b8adf860ba9701e13466094e4ebc44e35b3393f61a28d628ca958a466",
   "signing_cert_sha256": "d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea",
-  "short_sha": "c3fe1da",
-  "run_id": "47013009611",
-  "run_number": "191",
-  "generated_utc": "2026-12-03T01:48:06Z",
+  "short_sha": "6e7ba68",
+  "run_id": "47200752106",
+  "run_number": "192",
+  "generated_utc": "2026-12-03T21:03:17Z",
   "deployment_status": "Field validated",
   "verified_device": {
     "model": "Samsung SM-S731U",
@@ -80,76 +80,80 @@
         <h2>Build provenance</h2>
         
         <p>
-        <strong>Source:</strong> <code>c3fe1dae605443f30f0feaa8882c46cd1e566172</code></p>
+        <strong>Source:</strong> <code>6e7ba689d403291b617755c9ebb0a9537847a231</code></p>
         <p><strong>Deployment status:</strong> <code>Field validated</code></p>
         <p><strong>Verified device:</strong> <code>Samsung SM-S731U, Android 16 (API 36)</code></p>
       </section>
-      <section class="config-files"><h2>What's New</h2><h3>Document Q13 Swahili FOLLOWUP quality investigation</h3><pre class="whats-new-body">This documentation-only PR preserves the completed bounded Q13 Swahili FOLLOWUP quality investigation for Issue #100. It adds 26 text evidence files under `docs/evidence/issue100-followup-quality/step1/`. Production code, survey configuration, fixtures, test infrastructure, dependencies, and whitespace attributes are unchanged.
+      <section class="config-files"><h2>What's New</h2><h3>Add English semantic fixture coverage and cross-language validation</h3><pre class="whats-new-body">This PR adds test-only English semantic fixture support and preserves the completed English/Swahili validation evidence. It establishes validation coverage, **not complete semantic acceptance or resolution of Issue #101**.
 
-## Matched A0/A1 comparison
+## Test-only changes
 
-The investigation used baseline `1d5c3da28804982dd291f50a745dc760595a1d0f`, the PR #210 strict GPU harness, Pixel 9a (Android 16/API 36), Gemma 3n E4B IT INT4, and LiteRT-LM 0.20.0. Each arm ran Q13_PARTIAL twice, Q13_UNHELPFUL twice, and Q13_COMPLETE once with unchanged fixtures and sampling.
+- Add English equivalents of all 30 primary Q07–Q16 COMPLETE/PARTIAL/UNHELPFUL cases and three additional component-specific PARTIAL cases.
+- Select fixtures with their configuration, reject language/configuration mismatches, and report the actual expected language. Reuse existing fixture/node selectors.
+- Preserve existing Swahili inputs, expectations, source order and defaults. Document fixture ambiguities rather than changing expectations.
+- Keep production code/YAML, prompts, sampling, dependencies, parser, admission, routing and strict GPU/cleanup contracts unchanged. Shared test sources remain excluded from application APKs.
 
-| Fixture | A0 provisional score | A1 provisional score |
-| --- | --- | --- |
-| PARTIAL | 5/10 | 3/10 |
-| UNHELPFUL | 3/10 | 5/10 |
-| Overall average | 4/10 | 4/10 |
+## Real-model findings
 
-A1 changed only the Q13-specific FOLLOWUP instructions during the experiment. Semantic relevance improved toward the allocation decision criterion, but malformed wording, grammar and respondent-usability concerns, and narrowing to food prevented adoption. The candidate was rejected; its patch is retained as historical text evidence only. Production YAML was restored byte-for-byte to baseline, and the isolated app/test APK restoration hashes are recorded.
+On Pixel 9a, Android 16/API 36, Gemma 3n E4B IT INT4 and LiteRT-LM 0.20.0:
 
-Both arms retained the expected EVAL decisions. COMPLETE remained ACHIEVED with no FOLLOWUP in both arms. Parser/policy acceptance is separate from linguistic quality.
+- **30/30 primary English cases executed once; expected decisions matched 22/30.** The three additional component-specific translations were prepared but not executed.
+- Five canonical component-ID violations and one invalid JSON observation were rejected by existing policy.
+- Two COMPLETE cases generated additional FOLLOWUP questions: Q13 unnecessarily requested allocation quantities; Q11 retains the documented threshold/unit/expectation ambiguity.
+- **30 EVAL, 16 additional FOLLOWUP, zero re-evaluation calls; 46 confirmed native completions.** All three sessions confirmed terminal cleanup and cleanup-result reuse. No CPU fallback, native crash, runtime timeout or unconfirmed cleanup was observed.
+- Step 1 stopped before inference because device lock/sleep kept the Compose host Activity paused/stopped. Step 2 used the same verified APKs after device unlock, without code changes or timeout increases, and completed the matrix. Temporary device stay-awake configuration was restored.
 
-## Runtime safety and evidence integrity
+Policy admission, fixture agreement and semantic/linguistic quality are reported separately. Ten outputs omitted `followup_needed` and were admitted through the existing low-score compatibility path; a complete JSON-tagged fence was also accepted by the existing parser. Neither is presented as full configured output-contract compliance.
 
-- 10 EVAL calls, 8 FOLLOWUP calls, 0 re-evaluation calls.
-- 18 confirmed native completions and four confirmed terminal cleanups, with cleanup-result reuse observed.
-- Strict GPU execution with CPU fallback prohibited; no unsafe runtime outcome was observed.
-- All evidence checksums and repository-relative references verified; 12 raw capture files remain byte-identical to the original captures.
-- Recorded baseline/candidate APK identities and final restoration hashes checked against the available artifacts.
-- Controlled fixture answers match source; no credentials, private respondent data, binaries, or unrelated generated files were found.
-- The report&#x27;s source-hash count was corrected from 13 to the actual 12 entries; its checksum was updated. Raw evidence bytes were preserved.
-- `git diff --cached --check` passed; all 26 committed blobs match the reviewed SHA-256 snapshot.
+## Cross-language comparison and limits
 
-## Acceptance limits
+The evidence compares **11 distinct equivalent fixture scenarios** against unchanged historical Swahili A0 evidence from Issues #98, #99 and #100. Twenty-two historical records map to those scenarios; the remaining three component-specific controls are not treated as equivalent to generic partial answers. Rejected A1/A2 outputs are excluded from the baseline. This is a historical production-configuration comparison, not a contemporaneous matched experiment.
 
-The language rubric is a provisional AI-assisted assessment. Qualified Swahili-speaker review remains outstanding. The token `gumuni` is unidentified/malformed; no unrelated-language attribution is confirmed.
+English and Swahili differ in sampling and token limits (1/0/0/1024 versus 64/0.95/1/4096 for top-K/top-P/temperature/max tokens), with Swahili Q11 phase-temperature overrides of 0/0.3. Q11/Q12/Q13 instructions and the Q13 component catalog also differ. Q09 and other fixture ambiguities remain documented. No intrinsic language-capability difference or statistically reliable failure rate is claimed.
 
-Answered-second-turn real-model validation was not performed: the existing supported strict fixture path starts each scenario with empty history. Repeated first-turn runs do not establish second-turn relevance or non-repetition.
+Five-dimension FOLLOWUP reviews are provisional AI-assisted assessments. Independent human/domain/native-speaker review, held-out inputs and actual answered-second-turn non-repetition/rephrase validation remain outstanding. Issues #98, #99, #100 and #101 remain open and unchanged.
 
-**This investigation does not establish Issue #100 acceptance or resolution.** The investigation recommendation remains no production change. Issue #100 and the related outstanding acceptance work remain open.
+## Validation and evidence integrity
 
-No additional inference, prompt experiments, JVM tests, APK builds, or lint were run for this submission. Prior Step 1 build/test observations remain historical evidence; push-triggered branch CI runs independently.
+Existing results apply to the unchanged validated source and exact APK identities:
 
-Related: #100.</pre></section>
-      <a class="download" href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-191-c3fe1da/Survey2026-c3fe1da-release.apk">Download APK</a>
+- Focused JVM: **31 passed**; integrated JVM: **705 passed**.
+- Deterministic Android instrumentation: **18 passed**; two additional non-inference Compose/AiScreen checks passed.
+- Lint: **0 errors, 85 warnings**; isolated/production APK builds and production APK test-class exclusion passed.
+- Final review verified all evidence checksums, repository-relative references, available artifact identities and staged blob hashes. Raw evidence bytes were preserved; no credentials, private respondent data, binaries or unrelated generated files are included.
+- `git diff --cached --check` passed. No additional inference, regression tests or builds were run during submission.
+
+Evidence: [Step 1](docs/evidence/issue101-language-parity/step1/README.md), [Step 2](docs/evidence/issue101-language-parity/step2/README.md).
+
+Related: #101.</pre></section>
+      <a class="download" href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-192-6e7ba68/Survey2026-6e7ba68-release.apk">Download APK</a>
       <p class="note">Direct GitHub Release asset. No ZIP extraction is required.</p>
       <section class="config-files">
         <h2>Config files included in this APK</h2>
         <p class="note">These config files were extracted from the exact APK build shown on this page.</p>
-        <p><strong>English — survey_config10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/c3fe1dae605443f30f0feaa8882c46cd1e566172/app/src/main/assets/survey_config10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-191-c3fe1da/survey_config10.yaml">Download</a><br><code>SHA-256: 9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2</code></p>
-        <p><strong>Swahili — survey_config_sw_10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/c3fe1dae605443f30f0feaa8882c46cd1e566172/app/src/main/assets/survey_config_sw_10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-191-c3fe1da/survey_config_sw_10.yaml">Download</a><br><code>SHA-256: 8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32</code></p>
+        <p><strong>English — survey_config10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/6e7ba689d403291b617755c9ebb0a9537847a231/app/src/main/assets/survey_config10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-192-6e7ba68/survey_config10.yaml">Download</a><br><code>SHA-256: 9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2</code></p>
+        <p><strong>Swahili — survey_config_sw_10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/6e7ba689d403291b617755c9ebb0a9537847a231/app/src/main/assets/survey_config_sw_10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-192-6e7ba68/survey_config_sw_10.yaml">Download</a><br><code>SHA-256: 8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32</code></p>
       </section>
       <div class="qr-panel">
-        <div class="qr-box"><img src="qr.png" alt="QR code that downloads the Survey2026 APK for build-191-c3fe1da" width="300" height="300"></div>
-        <div><h2>Scan with Android</h2><p class="subtitle">This QR code downloads the APK for this build (build-191-c3fe1da).</p><code>https://github.com/ishizuki-tech/Survey2026/releases/download/build-191-c3fe1da/Survey2026-c3fe1da-release.apk</code></div>
+        <div class="qr-box"><img src="qr.png" alt="QR code that downloads the Survey2026 APK for build-192-6e7ba68" width="300" height="300"></div>
+        <div><h2>Scan with Android</h2><p class="subtitle">This QR code downloads the APK for this build (build-192-6e7ba68).</p><code>https://github.com/ishizuki-tech/Survey2026/releases/download/build-192-6e7ba68/Survey2026-6e7ba68-release.apk</code></div>
       </div>
       <div class="grid">
-        <div class="item"><span class="label">Release tag</span><code>build-191-c3fe1da</code></div>
+        <div class="item"><span class="label">Release tag</span><code>build-192-6e7ba68</code></div>
         <div class="item"><span class="label">Branch</span><code>main</code></div>
-        <div class="item"><span class="label">Commit SHA</span><code>c3fe1da</code></div>
-        <div class="item"><span class="label">APK filename</span><code>Survey2026-c3fe1da-release.apk</code></div>
-        <div class="item"><span class="label">Workflow run number</span><code>191</code></div>
-        <div class="item"><span class="label">APK SHA-256</span><code>43cc7398724f640b8f7d82a195c395116151721e6cbec65df4a16a06953bee9e</code></div>
+        <div class="item"><span class="label">Commit SHA</span><code>6e7ba68</code></div>
+        <div class="item"><span class="label">APK filename</span><code>Survey2026-6e7ba68-release.apk</code></div>
+        <div class="item"><span class="label">Workflow run number</span><code>192</code></div>
+        <div class="item"><span class="label">APK SHA-256</span><code>0ad2654b8adf860ba9701e13466094e4ebc44e35b3393f61a28d628ca958a466</code></div>
         <div class="item"><span class="label">Signing certificate SHA-256</span><code>d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea</code></div>
-        <div class="item"><span class="label">Generated timestamp</span><code>2026-12-03T01:48:06Z</code></div>
+        <div class="item"><span class="label">Generated timestamp</span><code>2026-12-03T21:03:17Z</code></div>
       </div>
       <div class="links">
-        <a href="https://github.com/ishizuki-tech/Survey2026/releases/tag/build-191-c3fe1da">GitHub Release</a>
-        <a href="https://github.com/ishizuki-tech/Survey2026/actions/runs/47013009611">GitHub Actions run</a>
+        <a href="https://github.com/ishizuki-tech/Survey2026/releases/tag/build-192-6e7ba68">GitHub Release</a>
+        <a href="https://github.com/ishizuki-tech/Survey2026/actions/runs/47200752106">GitHub Actions run</a>
         <a href="https://github.com/ishizuki-tech/Survey2026">Repository</a>
       </div>
-      <footer>Survey2026 release metadata generated 2026-12-03T01:48:06Z.</footer>
+      <footer>Survey2026 release metadata generated 2026-12-03T21:03:17Z.</footer>
     </section>
   </main>
 </body>
