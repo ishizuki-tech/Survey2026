@@ -1,0 +1,17 @@
+diff --git a/app/src/main/assets/survey_config_sw_10.yaml b/app/src/main/assets/survey_config_sw_10.yaml
+index 799227c..069beb9 100644
+--- a/app/src/main/assets/survey_config_sw_10.yaml
++++ b/app/src/main/assets/survey_config_sw_10.yaml
+@@ -420,7 +420,11 @@ prompts:
+       Original answer: {{ANSWER}}
+       Answered followup pairs: {{HISTORY}}
+     followup_prompt: |-
+-      Lengo la jibu: vigezo/sababu zinazotumika kuamua ugawaji wa mahindi kati ya chakula, malisho, kuuza, na matumizi mengine.
++      Uliza kuhusu kigezo au sababu ambayo mhojiwa hutumia kuamua kiasi cha mahindi cha kutenga kwa matumizi aliyotaja baada ya mavuno.
++      Kutaja matumizi ya mahindi pekee si kueleza jinsi ya kuamua ugawaji. Usiulize tu mahindi yanatumika kwa nini, lini anaamua, au jinsi ya kukagua mahindi.
++      Soma jibu la awali na majibu ya ufuatiliaji; uliza tu kuhusu msingi wa uamuzi ambao bado haujaelezwa katika EVAL_JSON. Usirudie taarifa iliyojibiwa.
++      Usilazimishe kutaja chakula, mifugo na kuuza pamoja; zingatia matumizi yanayohusika na taarifa inayokosekana tu.
++      Toa swali moja fupi na rahisi kwa Kiswahili cha mazungumzo. Usitumie maneno ya lugha nyingine, usibuni maelezo ya mhojiwa, wala usipendekeze jibu.
+       Question: {{QUESTION}}
+       Original answer: {{ANSWER}}
+       Answered followup pairs: {{HISTORY}}

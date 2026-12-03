@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-02",
+  "baseline": "1d5c3da28804982dd291f50a745dc760595a1d0f",
+  "branch": "codex/issue-100-followup-quality",
+  "initial_worktree_clean": true,
+  "remote_main_verified_by": "git ls-remote origin refs/heads/main",
+  "remote_main": "1d5c3da28804982dd291f50a745dc760595a1d0f",
+  "artifact_reuse": {
+    "source": "Installed PR #210 Step 4A APKs, freshly pulled and hashes matched before A0; cfab0e3-to-current tracked build inputs have no diff.",
+    "reference": "../../issue98-infrastructure/step4a/artifact-identities.json",
+    "tracked_build_inputs_compared": 314,
+    "builder_worktree_content_differences": [],
+    "merge_parent": "cfab0e3",
+    "merge_vs_parent_build_input_diff_empty": true
+  },
+  "device": {
+    "model": "Pixel 9a",
+    "serial": "55191JEBF03764",
+    "android": "16",
+    "api": 36
+  },
+  "model": {
+    "name": "Gemma 3n E4B IT INT4",
+    "file": "gemma-3n-E4B-it-int4.litertlm",
+    "bytes": 4919541760,
+    "sha256": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4",
+    "verified_from": "Fresh adb run-as SHA-256 before this A0; 4919541760 bytes confirmed."
+  },
+  "app": {
+    "applicationId": "com.negi.survey.local.issue98",
+    "sha256": "e443afce369fa297bcbce3f1bb691290f1d981d2f8ccbdc720159d0ee2dacefe"
+  },
+  "test": {
+    "applicationId": "com.negi.survey.local.issue98.test",
+    "sha256": "b57809dd687acc977d775da19e68a72f0239aa916ef698110ca9e0099ce9635b"
+  },
+  "litertlm": {
+    "version": "0.20.0",
+    "verification": "Fresh installed APK SHA-256 exactly matches PR #210 / #211 artifact; JNI SHA-256 independently read from this APK. Resolved 0.20.0 provenance and standard-stripping comparison retained in issue99 step1 identities, not rerun here.",
+    "installed_native_sha256": "1114aeaad22086d9fb3454d1949fe1bfd829bbb05a60277772ceacfbb245254d",
+    "aar_stripped_native_sha256": "1114aeaad22086d9fb3454d1949fe1bfd829bbb05a60277772ceacfbb245254d",
+    "elf_build_id": "9cd4f7d92bdba17498c73c0725c43100"
+  },
+  "config": {
+    "asset": "survey_config_sw_10.yaml",
+    "sha256": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+    "installed_asset_matches": true
+  },
+  "source_sha256": {
+    "app/build.gradle.kts": "7d25f8639449c544e8978af2aee37b4a8b33058aaa181fdbc715af5f96ce2477",
+    "gradle/libs.versions.toml": "fd569e87ce3d859022e77066c70da33d99f256549013d7df6147b125b26b35f4",
+    "app/src/main/assets/survey_config_sw_10.yaml": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+    "app/src/main/kotlin/com/negi/survey/config/SurveyConfigLoader.kt": "e72593e0dbd84ecd05b1563a48deb61d0b181849af259b35ddbb0b24e0aa9652",
+    "app/src/main/kotlin/com/negi/survey/vm/SurveyViewModel.kt": "23f9de5547aee83eeedd054090e029f4b2373cf370213e4241c60794b12c42b2",
+    "app/src/main/kotlin/com/negi/survey/vm/AiViewModel.kt": "8d723af913364aed1679454cbe159cea4bf3f6afc9d0ec8c43d22c60dd62d9ae",
+    "app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt": "acd03d63b00b9806e58fa7e30527603bd241b884a8505b29aed146aa2f5ba5ed",
+    "app/src/androidTest/java/com/negi/survey/screens/RealLiteRtAiFollowupFlowInstrumentationTest.kt": "4a59f107246d97349dfccd5879486a5e6eb8432825052c7c451e759e5806a0a3",
+    "app/src/androidTest/java/com/negi/survey/vm/AiViewModelSurveyBaseTest.kt": "1b6edf31629a673a95ff431c45b9576ad81c9e4bcec6460b1ae0f34c7777f3f9",
+    "app/src/testShared/kotlin/com/negi/survey/StrictHarnessSession.kt": "57b14d2f7ee521f978e43481e805efa2011c5eedf68aa132a49593816b0a3259",
+    "app/src/testShared/kotlin/com/negi/survey/FixtureSelection.kt": "774b5b74737066cbeb150f80fa7b93b094bc9e4bacc24f91f0e9715652bcf788",
+    "app/src/testShared/kotlin/com/negi/survey/StrictRuntimeMethodRule.kt": "09545af14774832f4a14f4351957d90fda42e37f158654d56bdb3706f1a3c0ff"
+  },
+  "safety": {
+    "production_data_replaced": false,
+    "models_replaced": false,
+    "whisper_invoked": false,
+    "infrastructure_changed": false
+  },
+  "coverage": {
+    "A0_scenarios": 5,
+    "answered_second_turn": "Unavailable: only fixture runner is strict-supported; runFixture always resets history. Existing answered-history method is Q10 plus Whisper, strict-rejected and out of scope. No new infrastructure."
+  }
+}

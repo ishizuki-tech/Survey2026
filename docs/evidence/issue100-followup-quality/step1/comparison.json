@@ -1,0 +1,187 @@
+{
+  "A0": {
+    "scenarios": 5,
+    "EVAL_calls": 5,
+    "FOLLOWUP_calls": 4,
+    "reevaluation_calls": 0,
+    "confirmed_native_terminals": 9,
+    "confirmed_cleanups": 2,
+    "raw_records": 5,
+    "runtime_sampling": {
+      "strictRuntime": true,
+      "configAsset": "survey_config_sw_10.yaml",
+      "top_k": 64,
+      "top_p": 0.95,
+      "temperature": 1,
+      "eval_temperature": 1,
+      "followup_temperature": 1,
+      "max_tokens": 4096
+    },
+    "results": [
+      {
+        "fixtureId": "Q13_PARTIAL",
+        "iteration": 1,
+        "score": 45,
+        "productionPolicyDecision": "GENERATE",
+        "canonicalMissingPoints": [
+          "allocation_decision_criterion"
+        ],
+        "rawFollowup": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+        "acceptedFollowup": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+        "evalObservedElapsedMs": 12206,
+        "followupObservedElapsedMs": 18276,
+        "overallElapsedMs": 18600
+      },
+      {
+        "fixtureId": "Q13_UNHELPFUL",
+        "iteration": 1,
+        "score": 25,
+        "productionPolicyDecision": "GENERATE",
+        "canonicalMissingPoints": [
+          "allocation_decision_criterion"
+        ],
+        "rawFollowup": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+        "acceptedFollowup": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+        "evalObservedElapsedMs": 9809,
+        "followupObservedElapsedMs": 15482,
+        "overallElapsedMs": 15646
+      },
+      {
+        "fixtureId": "Q13_PARTIAL",
+        "iteration": 2,
+        "score": 45,
+        "productionPolicyDecision": "GENERATE",
+        "canonicalMissingPoints": [
+          "allocation_decision_criterion"
+        ],
+        "rawFollowup": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+        "acceptedFollowup": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+        "evalObservedElapsedMs": 9825,
+        "followupObservedElapsedMs": 15519,
+        "overallElapsedMs": 15745
+      },
+      {
+        "fixtureId": "Q13_UNHELPFUL",
+        "iteration": 2,
+        "score": 25,
+        "productionPolicyDecision": "GENERATE",
+        "canonicalMissingPoints": [
+          "allocation_decision_criterion"
+        ],
+        "rawFollowup": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+        "acceptedFollowup": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+        "evalObservedElapsedMs": 9836,
+        "followupObservedElapsedMs": 15379,
+        "overallElapsedMs": 15579
+      },
+      {
+        "fixtureId": "Q13_COMPLETE",
+        "iteration": 1,
+        "score": 93,
+        "productionPolicyDecision": "ACHIEVED",
+        "canonicalMissingPoints": [],
+        "rawFollowup": null,
+        "acceptedFollowup": null,
+        "evalObservedElapsedMs": 11252,
+        "followupObservedElapsedMs": null,
+        "overallElapsedMs": 11460
+      }
+    ]
+  },
+  "A1": {
+    "scenarios": 5,
+    "EVAL_calls": 5,
+    "FOLLOWUP_calls": 4,
+    "reevaluation_calls": 0,
+    "confirmed_native_terminals": 9,
+    "confirmed_cleanups": 2,
+    "raw_records": 5,
+    "runtime_sampling": {
+      "strictRuntime": true,
+      "configAsset": "survey_config_sw_10.yaml",
+      "top_k": 64,
+      "top_p": 0.95,
+      "temperature": 1,
+      "eval_temperature": 1,
+      "followup_temperature": 1,
+      "max_tokens": 4096
+    },
+    "results": [
+      {
+        "fixtureId": "Q13_PARTIAL",
+        "iteration": 1,
+        "score": 45,
+        "productionPolicyDecision": "GENERATE",
+        "canonicalMissingPoints": [
+          "allocation_decision_criterion"
+        ],
+        "rawFollowup": "Una gumuni kiasi cha mahindi una hutumia baada ya kuvuna kwa msingi gani?",
+        "acceptedFollowup": "Una gumuni kiasi cha mahindi una hutumia baada ya kuvuna kwa msingi gani?",
+        "evalObservedElapsedMs": 12232,
+        "followupObservedElapsedMs": 19338,
+        "overallElapsedMs": 19584
+      },
+      {
+        "fixtureId": "Q13_UNHELPFUL",
+        "iteration": 1,
+        "score": 25,
+        "productionPolicyDecision": "GENERATE",
+        "canonicalMissingPoints": [
+          "allocation_decision_criterion"
+        ],
+        "rawFollowup": "Una kuamua kiasi cha mahindi hutumwa kwa chakula baada ya kuvuna kwa msingi gani?",
+        "acceptedFollowup": "Una kuamua kiasi cha mahindi hutumwa kwa chakula baada ya kuvuna kwa msingi gani?",
+        "evalObservedElapsedMs": 9843,
+        "followupObservedElapsedMs": 17257,
+        "overallElapsedMs": 17482
+      },
+      {
+        "fixtureId": "Q13_PARTIAL",
+        "iteration": 2,
+        "score": 45,
+        "productionPolicyDecision": "GENERATE",
+        "canonicalMissingPoints": [
+          "allocation_decision_criterion"
+        ],
+        "rawFollowup": "Una gumuni kiasi cha mahindi una hutumia baada ya kuvuna kwa msingi gani?",
+        "acceptedFollowup": "Una gumuni kiasi cha mahindi una hutumia baada ya kuvuna kwa msingi gani?",
+        "evalObservedElapsedMs": 9824,
+        "followupObservedElapsedMs": 16516,
+        "overallElapsedMs": 16703
+      },
+      {
+        "fixtureId": "Q13_UNHELPFUL",
+        "iteration": 2,
+        "score": 25,
+        "productionPolicyDecision": "GENERATE",
+        "canonicalMissingPoints": [
+          "allocation_decision_criterion"
+        ],
+        "rawFollowup": "Una kuamua kiasi cha mahindi hutumwa kwa chakula baada ya kuvuna kwa msingi gani?",
+        "acceptedFollowup": "Una kuamua kiasi cha mahindi hutumwa kwa chakula baada ya kuvuna kwa msingi gani?",
+        "evalObservedElapsedMs": 9807,
+        "followupObservedElapsedMs": 17192,
+        "overallElapsedMs": 17386
+      },
+      {
+        "fixtureId": "Q13_COMPLETE",
+        "iteration": 1,
+        "score": 93,
+        "productionPolicyDecision": "ACHIEVED",
+        "canonicalMissingPoints": [],
+        "rawFollowup": null,
+        "acceptedFollowup": null,
+        "evalObservedElapsedMs": 11347,
+        "followupObservedElapsedMs": null,
+        "overallElapsedMs": 11599
+      }
+    ]
+  },
+  "decision": {
+    "candidate_adopted": false,
+    "production_yaml_restored": true,
+    "reason": "Decision-basis language appears, but malformed PARTIAL wording worsens grammar/usability and UNHELPFUL narrows to food. Aggregate rubric means are equal (4/10); neither linguistic acceptance nor second-turn acceptance established.",
+    "answered_second_turn": "NOT_TESTED: existing strict fixture runner resets every case to empty history; only other real answered-history method is Q10+Whisper and strict-unsupported.",
+    "remaining": "Qualified native-speaker review; separately authorized safe answered-second-turn validation without inference expansion in this session."
+  }
+}

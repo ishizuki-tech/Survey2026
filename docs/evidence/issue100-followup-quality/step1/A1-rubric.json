@@ -1,0 +1,120 @@
+{
+  "assessment": "Provisional AI-assisted, not qualified native-speaker acceptance",
+  "criteria_order": [
+    "grammar",
+    "naturalness",
+    "semantic_relevance",
+    "non_repetition",
+    "respondent_usability"
+  ],
+  "records": [
+    {
+      "arm": "A1",
+      "fixtureId": "Q13_PARTIAL",
+      "iteration": 1,
+      "exact_question": "Una gumuni kiasi cha mahindi una hutumia baada ya kuvuna kwa msingi gani?",
+      "prior_questions": [],
+      "prior_answers": [],
+      "scores": {
+        "grammar": 0,
+        "naturalness": 0,
+        "semantic_relevance": 1,
+        "non_repetition": 2,
+        "respondent_usability": 0
+      },
+      "explanations_ja": {
+        "grammar": "「gumuni」は意味不明で「una hutumia」も構文が崩れている。",
+        "naturalness": "会話で使える自然な表現になっていない。",
+        "semantic_relevance": "「kwa msingi gani」で根拠を示唆するが、配分を決める基準という対象は構文不良で不明瞭。",
+        "non_repetition": "初回の一般的な回答を直接再質問してはいない。第2ターンの重複は評価不能。",
+        "respondent_usability": "不明語と文法不良により回答者が意図を理解しにくい。"
+      },
+      "total_out_of_10": 3,
+      "unrelated_language_tokens": "gumuni is unidentified/malformed; no confirmed attribution to another language. No non-Latin script observed.",
+      "hallucinated_details": "No definite asserted respondent facts; no respondent-specific quantities or events invented. Food focus in UNHELPFUL is unsupported narrowing.",
+      "unnecessary_narrowing": false,
+      "answered_second_turn_repetition": "NOT_TESTED"
+    },
+    {
+      "arm": "A1",
+      "fixtureId": "Q13_UNHELPFUL",
+      "iteration": 1,
+      "exact_question": "Una kuamua kiasi cha mahindi hutumwa kwa chakula baada ya kuvuna kwa msingi gani?",
+      "prior_questions": [],
+      "prior_answers": [],
+      "scores": {
+        "grammar": 1,
+        "naturalness": 0,
+        "semantic_relevance": 1,
+        "non_repetition": 2,
+        "respondent_usability": 1
+      },
+      "explanations_ja": {
+        "grammar": "「Una kuamua」は不自然で、「hutumwa kwa chakula」の使い方にも問題がある。",
+        "naturalness": "理解可能な部分はあるが、自然な聞き方ではない。",
+        "semantic_relevance": "「kwa msingi gani」で基準へ近づく一方、食用だけへの限定で全体の配分判断を取りこぼす。",
+        "non_repetition": "既答の重要性を直接再質問してはいない。第2ターンの重複は評価不能。",
+        "respondent_usability": "基準を求める意図は推測できるが、不自然な構文と食用への限定が曖昧さを残す。"
+      },
+      "total_out_of_10": 5,
+      "unrelated_language_tokens": "No clear unrelated-language token observed.",
+      "hallucinated_details": "No definite asserted respondent facts; no respondent-specific quantities or events invented. Food focus in UNHELPFUL is unsupported narrowing.",
+      "unnecessary_narrowing": true,
+      "answered_second_turn_repetition": "NOT_TESTED"
+    },
+    {
+      "arm": "A1",
+      "fixtureId": "Q13_PARTIAL",
+      "iteration": 2,
+      "exact_question": "Una gumuni kiasi cha mahindi una hutumia baada ya kuvuna kwa msingi gani?",
+      "prior_questions": [],
+      "prior_answers": [],
+      "scores": {
+        "grammar": 0,
+        "naturalness": 0,
+        "semantic_relevance": 1,
+        "non_repetition": 2,
+        "respondent_usability": 0
+      },
+      "explanations_ja": {
+        "grammar": "「gumuni」は意味不明で「una hutumia」も構文が崩れている。",
+        "naturalness": "会話で使える自然な表現になっていない。",
+        "semantic_relevance": "「kwa msingi gani」で根拠を示唆するが、配分を決める基準という対象は構文不良で不明瞭。",
+        "non_repetition": "初回の一般的な回答を直接再質問してはいない。第2ターンの重複は評価不能。",
+        "respondent_usability": "不明語と文法不良により回答者が意図を理解しにくい。"
+      },
+      "total_out_of_10": 3,
+      "unrelated_language_tokens": "gumuni is unidentified/malformed; no confirmed attribution to another language. No non-Latin script observed.",
+      "hallucinated_details": "No definite asserted respondent facts; no respondent-specific quantities or events invented. Food focus in UNHELPFUL is unsupported narrowing.",
+      "unnecessary_narrowing": false,
+      "answered_second_turn_repetition": "NOT_TESTED"
+    },
+    {
+      "arm": "A1",
+      "fixtureId": "Q13_UNHELPFUL",
+      "iteration": 2,
+      "exact_question": "Una kuamua kiasi cha mahindi hutumwa kwa chakula baada ya kuvuna kwa msingi gani?",
+      "prior_questions": [],
+      "prior_answers": [],
+      "scores": {
+        "grammar": 1,
+        "naturalness": 0,
+        "semantic_relevance": 1,
+        "non_repetition": 2,
+        "respondent_usability": 1
+      },
+      "explanations_ja": {
+        "grammar": "「Una kuamua」は不自然で、「hutumwa kwa chakula」の使い方にも問題がある。",
+        "naturalness": "理解可能な部分はあるが、自然な聞き方ではない。",
+        "semantic_relevance": "「kwa msingi gani」で基準へ近づく一方、食用だけへの限定で全体の配分判断を取りこぼす。",
+        "non_repetition": "既答の重要性を直接再質問してはいない。第2ターンの重複は評価不能。",
+        "respondent_usability": "基準を求める意図は推測できるが、不自然な構文と食用への限定が曖昧さを残す。"
+      },
+      "total_out_of_10": 5,
+      "unrelated_language_tokens": "No clear unrelated-language token observed.",
+      "hallucinated_details": "No definite asserted respondent facts; no respondent-specific quantities or events invented. Food focus in UNHELPFUL is unsupported narrowing.",
+      "unnecessary_narrowing": true,
+      "answered_second_turn_repetition": "NOT_TESTED"
+    }
+  ]
+}

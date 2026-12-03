@@ -1,0 +1,15 @@
+{
+  "app": {
+    "package": "com.negi.survey.local.issue98",
+    "installed_apk_sha256": "e443afce369fa297bcbce3f1bb691290f1d981d2f8ccbdc720159d0ee2dacefe",
+    "baseline_restored": true
+  },
+  "test": {
+    "package": "com.negi.survey.local.issue98.test",
+    "installed_apk_sha256": "b57809dd687acc977d775da19e68a72f0239aa916ef698110ca9e0099ce9635b",
+    "baseline_restored": true
+  },
+  "production_yaml_sha256": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+  "source_restored_to_HEAD": true,
+  "candidate_local_build_outputs": "Ignored app/build APKs remain candidate binaries; final installed APKs are baseline, confirmed above."
+}
