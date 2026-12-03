@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "final_isolated_app": {
+      "bytes": 259425124,
+      "sha256": "15e12bc02b44a92ce2c19b485902a317eb2f2d00eb88339b903e23a3372a90d1",
+      "dex_class_markers": {
+        "ConstrainedEvalContract": false,
+        "FollowupSemanticFixtures": false,
+        "StrictHarnessSession": false,
+        "ExperimentalEvalFormat": true
+      }
+    },
+    "final_isolated_test": {
+      "bytes": 9864956,
+      "sha256": "026ab68523f4b56b7e9bcdf237367867a05e0682f4eb5fa6ad623d8ec362574c",
+      "dex_class_markers": {
+        "ConstrainedEvalContract": true,
+        "FollowupSemanticFixtures": true,
+        "StrictHarnessSession": true,
+        "ExperimentalEvalFormat": true
+      }
+    },
+    "production_debug": {
+      "bytes": 259064036,
+      "sha256": "361581fa7adf146e4a906a02b07bb63a4ecf551472038ec119738d3d7ada19e3",
+      "dex_class_markers": {
+        "ConstrainedEvalContract": false,
+        "FollowupSemanticFixtures": false,
+        "StrictHarnessSession": false,
+        "ExperimentalEvalFormat": true
+      }
+    }
+  },
+  "source_unchanged_since_experiment": true,
+  "installed_final": {
+    "com.negi.survey.local.issue98": "15e12bc02b44a92ce2c19b485902a317eb2f2d00eb88339b903e23a3372a90d1",
+    "com.negi.survey.local.issue98.test": "026ab68523f4b56b7e9bcdf237367867a05e0682f4eb5fa6ad623d8ec362574c"
+  },
+  "model_sha256_after": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4"
+}

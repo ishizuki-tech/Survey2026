@@ -1,0 +1,38 @@
+INSTRUMENTATION_STATUS: class=com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest:
+INSTRUMENTATION_STATUS: test=q7_q16_real_model_fixture_runner
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalArgumentException: Unknown fixture selection: [Q14b_PARTIAL]
+	at com.negi.survey.FixtureSelectionKt.selectFixtures(FixtureSelection.kt:15)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest.q7_q16_real_model_fixture_runner(RealLiteRtAiFollowupFlowInstrumentationTest.kt:139)
+
+INSTRUMENTATION_STATUS: stream=
+Error in q7_q16_real_model_fixture_runner(com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest):
+java.lang.IllegalArgumentException: Unknown fixture selection: [Q14b_PARTIAL]
+	at com.negi.survey.FixtureSelectionKt.selectFixtures(FixtureSelection.kt:15)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest.q7_q16_real_model_fixture_runner(RealLiteRtAiFollowupFlowInstrumentationTest.kt:139)
+
+INSTRUMENTATION_STATUS: test=q7_q16_real_model_fixture_runner
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 11.098
+There was 1 failure:
+1) q7_q16_real_model_fixture_runner(com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest)
+java.lang.IllegalArgumentException: Unknown fixture selection: [Q14b_PARTIAL]
+	at com.negi.survey.FixtureSelectionKt.selectFixtures(FixtureSelection.kt:15)
+	at com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest.q7_q16_real_model_fixture_runner(RealLiteRtAiFollowupFlowInstrumentationTest.kt:139)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

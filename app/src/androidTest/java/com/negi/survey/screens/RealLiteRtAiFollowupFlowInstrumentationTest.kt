@@ -15,6 +15,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
+import com.negi.survey.ConstrainedEvalContract
 import com.negi.survey.FollowupSemanticFixtures
 import com.negi.survey.FixtureCategory
 import com.negi.survey.SemanticFixture
@@ -80,7 +81,11 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
         methodName == "q7_q16_real_model_fixture_runner"
 
     override fun repositoryForViewModel(): Repository {
+        val constrained = InstrumentationRegistry.getArguments().getString("PHASE2_CONSTRAINED_EVAL")
+        require(constrained == null || constrained in setOf("true", "false")) { "Invalid constrained EVAL selection" }
+        require(constrained != "true" || strictRuntime) { "Constrained experiment requires strict GPU runtime" }
         if (!strictRuntime) return repo
+        val catalogs = config.graph.nodes.associate { node -> node.id to node.requiredComponentCatalog.map { it.id } }
         return object : Repository by repo {
             override suspend fun request(prompt: String, traceContext: RepositoryTraceContext?): Flow<String> =
                 request(prompt, traceContext, null)
@@ -99,7 +104,10 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
                         if (event is RepositoryTraceEvent.Finished) terminal.complete(event)
                         traceContext?.emit(event)
                     }
-                    repo.request(prompt, trace, samplingProfile).collect { emit(it) }
+                    val ids = catalogs[trace.questionId].orEmpty()
+                    val format = if (constrained == "true") ConstrainedEvalContract.format(trace.phase, ids) else null
+                    Log.i(TAG, "PHASE2_REQUEST phase=${trace.phase} node=${trace.questionId} schema=${format?.schema ?: "none"}")
+                    repo.request(prompt, trace, samplingProfile, format).collect { emit(it) }
                     // Flow completion is logical; the existing Finished event follows native repair.
                     val finished = withTimeout(60_000L) { terminal.await() }
                     strictSession.confirmTerminal(finished.terminalStatus, finished.error) {
@@ -120,7 +128,10 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
         if (issue98) {
             check(strictRuntime && iterations == 1) { "Issue #98 requires strict mode and one iteration" }
         }
-        val matrix = FollowupSemanticFixtures.forLanguage(fixtureLanguage(), issue98)
+        val phase2Matrix = instrumentationString("PHASE2_MATRIX") == "true"
+        check(!phase2Matrix || (strictRuntime && iterations == 1 && !issue98))
+        val matrix = if (phase2Matrix) ConstrainedEvalContract.fixtures(fixtureLanguage())
+            else FollowupSemanticFixtures.forLanguage(fixtureLanguage(), issue98)
         val args = InstrumentationRegistry.getArguments()
         val legacyIds = args.getString("ISSUE98_FIXTURES")
         check(legacyIds == null || issue98) { "ISSUE98_FIXTURES requires ISSUE98_MATRIX" }
@@ -138,6 +149,11 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
             runtimeMetadata = { nodeId ->
                 JSONObject().apply {
                     put("strictRuntime", strictRuntime)
+                    put("constrainedEval", instrumentationString("PHASE2_CONSTRAINED_EVAL") == "true")
+                    val ids = config.graph.nodes.first { it.id == nodeId }.requiredComponentCatalog.map { it.id }
+                    if (instrumentationString("PHASE2_CONSTRAINED_EVAL") == "true") {
+                        put("evalSchema", ConstrainedEvalContract.schema(ids).toString())
+                    }
                     put("configAsset", configAssetName())
                     put("top_k", model.getIntConfigValue(ConfigKey.TOP_K, -1))
                     put("top_p", model.getFloatConfigValue(ConfigKey.TOP_P, -1f))

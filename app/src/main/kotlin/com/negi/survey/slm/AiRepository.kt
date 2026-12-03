@@ -101,6 +101,17 @@ interface Repository {
         samplingProfile: SamplingProfile?,
     ): Flow<String> = request(prompt, traceContext)
 
+    /** Explicit experimental request; implementations must never silently ignore a format. */
+    suspend fun request(
+        prompt: String,
+        traceContext: RepositoryTraceContext?,
+        samplingProfile: SamplingProfile?,
+        evalFormat: ExperimentalEvalFormat?,
+    ): Flow<String> {
+        require(evalFormat == null) { "Experimental EVAL format is unsupported by this repository." }
+        return request(prompt, traceContext, samplingProfile)
+    }
+
     /** Build the full model-ready prompt string from a user-level [userPrompt]. */
     fun buildPrompt(userPrompt: String): String
 
@@ -434,8 +445,9 @@ class LiteRtRepository(
     private val supportImage: Boolean = false,
     private val supportAudio: Boolean = false,
     private val systemMessage: Message? = null,
-    private val tools: List<Any> = emptyList(),
+    tools: List<Any> = emptyList(),
 ) : Repository {
+    private val tools = tools.toList()
     private val sessionBoundary = RepositorySessionBoundary(AI_INFERENCE_GATE)
 
     /** This repository's exact published engine claim; never use the model path as a lease. */
@@ -1355,7 +1367,16 @@ class LiteRtRepository(
         prompt: String,
         traceContext: RepositoryTraceContext?,
         samplingProfile: SamplingProfile?,
+    ): Flow<String> = request(prompt, traceContext, samplingProfile, null)
+
+    override suspend fun request(
+        prompt: String,
+        traceContext: RepositoryTraceContext?,
+        samplingProfile: SamplingProfile?,
+        evalFormat: ExperimentalEvalFormat?,
     ): Flow<String> {
+        evalFormat?.requireEval(traceContext?.phase)
+        requireResponseFormatToolsAllowed(evalFormat != null, tools)
         return callbackFlow {
             val collectorJob = currentCoroutineContext().job
             sessionBoundary.register(collectorJob)
@@ -1940,6 +1961,7 @@ class LiteRtRepository(
                                                             systemMessage = systemMessage,
                                                             tools = tools,
                                                             samplingProfile = samplingProfile,
+                                                            enableResponseFormat = evalFormat != null,
                                                             publicationHandoff = handoff,
                                                         )
                                                     }
@@ -2082,6 +2104,7 @@ class LiteRtRepository(
                                         SLM.runInference(
                                         model = model,
                                         input = cappedPrompt,
+                                        evalFormat = evalFormat,
                                         resultListener = channelDelivery.listener { partial, done ->
                                             lastEventAt.set(SystemClock.elapsedRealtime())
                                             messageCount++

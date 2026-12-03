@@ -1,0 +1,225 @@
+[
+  {
+    "url": "https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/kotlin/java/com/google/ai/edge/litertlm/Config.kt",
+    "excerpts": [
+      {
+        "line": 256,
+        "text": " * @property thinkingConfig Configuration for thinking/reasoning generation.\n * @property enableResponseFormat Whether to enable response format (constrained decoding). If true,\n *   initializes the constraint provider LLGuidance.\n * @property enableSpeculativeDecoding Deprecated. Use [speculativeDecodingConfig] instead (`true`\n *   is mode [SpeculativeDecodingMode.ON]; `false` is mode [SpeculativeDecodingMode.OFF]). Whether"
+      },
+      {
+        "line": 289,
+        "text": "  val thinkingConfig: ThinkingConfig? = null,\n  val enableResponseFormat: Boolean = false,\n  @Deprecated(\"Use speculativeDecodingConfig (mode ON or OFF) instead.\")\n  val enableSpeculativeDecoding: Boolean? = null,\n  val chatTemplate: String? = null,"
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/kotlin/java/com/google/ai/edge/litertlm/Conversation.kt",
+    "excerpts": [
+      {
+        "line": 73,
+        "text": "  val automaticToolCalling: Boolean = true,\n  val enableResponseFormat: Boolean = false,\n) : AutoCloseable {\n  private val _isAlive = AtomicBoolean(true)\n"
+      },
+      {
+        "line": 83,
+        "text": "    currentMessageJson: JsonObject,\n    responseFormat: ResponseFormat?,\n  ): ResponseFormat? {\n    if (responseFormat == null) return null\n    val isToolResponse = currentMessageJson.get(\"role\")?.asString == \"tool\""
+      },
+      {
+        "line": 127,
+        "text": "    thinkingConfig: ThinkingConfig? = null,\n    responseFormat: ResponseFormat? = null,\n    toolChoice: ToolChoice? = null,\n  ): Message {\n    if (responseFormat != null && !enableResponseFormat) {"
+      },
+      {
+        "line": 130,
+        "text": "  ): Message {\n    if (responseFormat != null && !enableResponseFormat) {\n      throw IllegalArgumentException(\n        \"response_format cannot be used unless enableResponseFormat=True was passed to ConversationConfig.\"\n      )"
+      },
+      {
+        "line": 132,
+        "text": "      throw IllegalArgumentException(\n        \"response_format cannot be used unless enableResponseFormat=True was passed to ConversationConfig.\"\n      )\n    }\n    checkIsAlive()"
+      },
+      {
+        "line": 214,
+        "text": "    thinkingConfig: ThinkingConfig? = null,\n    responseFormat: ResponseFormat? = null,\n    toolChoice: ToolChoice? = null,\n  ): Message {\n    return sendMessage("
+      },
+      {
+        "line": 264,
+        "text": "    thinkingConfig: ThinkingConfig? = null,\n    responseFormat: ResponseFormat? = null,\n    toolChoice: ToolChoice? = null,\n  ): Message =\n    sendMessage("
+      },
+      {
+        "line": 313,
+        "text": "    thinkingConfig: ThinkingConfig? = null,\n    responseFormat: ResponseFormat? = null,\n    toolChoice: ToolChoice? = null,\n  ) {\n    if (responseFormat != null && !enableResponseFormat) {"
+      },
+      {
+        "line": 316,
+        "text": "  ) {\n    if (responseFormat != null && !enableResponseFormat) {\n      throw IllegalArgumentException(\n        \"response_format cannot be used unless enableResponseFormat=True was passed to ConversationConfig.\"\n      )"
+      },
+      {
+        "line": 318,
+        "text": "      throw IllegalArgumentException(\n        \"response_format cannot be used unless enableResponseFormat=True was passed to ConversationConfig.\"\n      )\n    }\n    checkIsAlive()"
+      },
+      {
+        "line": 391,
+        "text": "    thinkingConfig: ThinkingConfig? = null,\n    responseFormat: ResponseFormat? = null,\n    toolChoice: ToolChoice? = null,\n  ) {\n    sendMessageAsync("
+      },
+      {
+        "line": 442,
+        "text": "    thinkingConfig: ThinkingConfig? = null,\n    responseFormat: ResponseFormat? = null,\n    toolChoice: ToolChoice? = null,\n  ) {\n    sendMessageAsync("
+      },
+      {
+        "line": 491,
+        "text": "    thinkingConfig: ThinkingConfig? = null,\n    responseFormat: ResponseFormat? = null,\n    toolChoice: ToolChoice? = null,\n  ): Flow<Message> = callbackFlow {\n    sendMessageAsync("
+      },
+      {
+        "line": 553,
+        "text": "    thinkingConfig: ThinkingConfig? = null,\n    responseFormat: ResponseFormat? = null,\n    toolChoice: ToolChoice? = null,\n  ): Flow<Message> =\n    sendMessageAsync("
+      },
+      {
+        "line": 600,
+        "text": "    thinkingConfig: ThinkingConfig? = null,\n    responseFormat: ResponseFormat? = null,\n    toolChoice: ToolChoice? = null,\n  ): Flow<Message> =\n    sendMessageAsync("
+      },
+      {
+        "line": 649,
+        "text": "    private val maxOutputToken: Int? = null,\n    private val responseFormat: ResponseFormat? = null,\n    // Reused when sending tool responses, so the whole turn renders with the same context and\n    // thinking settings (e.g. enable_thinking) as the original message.\n    private val extraContextJsonString: String = \"{}\","
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/kotlin/java/com/google/ai/edge/litertlm/jni/litertlm.cc",
+    "excerpts": [
+      {
+        "line": 1367,
+        "text": "    jint max_output_token, jobject thinking_config_obj,\n    jboolean enable_response_format, jobject enable_speculative_decoding,\n    jobject speculative_decoding_mode, jobject speculative_lenience) {\n  Engine* engine = reinterpret_cast<Engine*>(engine_pointer);\n"
+      },
+      {
+        "line": 1470,
+        "text": "\n  if (enable_response_format) {\n    conversation_config_builder.SetConstraintProviderConfig(\n        litert::lm::LlGuidanceConfig());\n  }"
+      },
+      {
+        "line": 1617,
+        "text": "      constraint_arg.constraint_type =\n          litert::lm::LlgConstraintType::kJsonSchema;\n    }\n    if (constraint_string != nullptr) {\n      const char* constraint_chars ="
+      },
+      {
+        "line": 1776,
+        "text": "      constraint_arg.constraint_type =\n          litert::lm::LlgConstraintType::kJsonSchema;\n    }\n    if (constraint_string != nullptr) {\n      const char* constraint_chars ="
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/runtime/conversation/conversation.cc",
+    "excerpts": [
+      {
+        "line": 555,
+        "text": "    if (open_channel_name.has_value() &&\n        (decoding_constraint.has_value() ||\n         config_.constrained_decoding_enabled())) {\n      for (const Channel& channel : config_.GetChannels()) {\n        if (channel.channel_name == *open_channel_name) {"
+      },
+      {
+        "line": 575,
+        "text": "  }\n  if (decoding_constraint.has_value() && constraint_provider_ != nullptr) {\n    ABSL_ASSIGN_OR_RETURN(constraint_,\n                          constraint_provider_->CreateConstraint(\n                              std::move(decoding_constraint).value()));"
+      },
+      {
+        "line": 577,
+        "text": "    ABSL_ASSIGN_OR_RETURN(constraint_,\n                          constraint_provider_->CreateConstraint(\n                              std::move(decoding_constraint).value()));\n  } else if (config_.constrained_decoding_enabled() &&\n             std::holds_alternative<JsonPreface>(preface_)) {"
+      },
+      {
+        "line": 586,
+        "text": "      // replace the default one.\n      auto constraint = model_data_processor_->CreateConstraint(\n          tools, std::move(tool_choice));\n      if (constraint.ok()) {\n        tool_choice_constraint_ = std::move(constraint.value());"
+      },
+      {
+        "line": 597,
+        "text": "    } else if (!tools.is_null() && constraint_ == nullptr) {\n      auto constraint = model_data_processor_->CreateConstraint(tools);\n      if (constraint.ok()) {\n        constraint_ = std::move(constraint.value());\n      } else if (!absl::IsUnimplemented(constraint.status())) {"
+      },
+      {
+        "line": 627,
+        "text": "        constraint_provider,\n        CreateConstraintProvider(\n            config.constraint_provider_config().value(), engine.GetTokenizer(),\n            session->GetSessionConfig().GetStopTokenIds()));\n  }"
+      },
+      {
+        "line": 1180,
+        "text": "    ABSL_ASSIGN_OR_RETURN(constraint_provider,\n                          CreateConstraintProvider(\n                              config_.constraint_provider_config().value(),\n                              engine_.GetTokenizer(),\n                              session->GetSessionConfig().GetStopTokenIds()));"
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/runtime/components/constrained_decoding/llg_constraint_provider.cc",
+    "excerpts": [
+      {
+        "line": 104,
+        "text": "                                      constraint_string.data());\n    case LlgConstraintType::kJsonSchema:\n      return llg_new_constraint_json(llg_constraint_init,\n                                     constraint_string.data());\n    case LlgConstraintType::kLark:"
+      },
+      {
+        "line": 105,
+        "text": "    case LlgConstraintType::kJsonSchema:\n      return llg_new_constraint_json(llg_constraint_init,\n                                     constraint_string.data());\n    case LlgConstraintType::kLark:\n      return llg_new_constraint_lark(llg_constraint_init,"
+      },
+      {
+        "line": 239,
+        "text": "absl::StatusOr<std::unique_ptr<Constraint>>\nLlgConstraintProvider::CreateConstraint(ConstraintArg constraint_arg) const {\n  if (!std::holds_alternative<LlGuidanceConstraintArg>(constraint_arg)) {\n    return absl::InvalidArgumentError(\n        \"LlgConstraintProvider only supports LlGuidanceConstraintArg.\");"
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/runtime/components/constrained_decoding/llg_constraint.cc",
+    "excerpts": [
+      {
+        "line": 103,
+        "text": "    LlgMaskResult mask_res;\n    if (llg_compute_mask(llg_constraint, &mask_res) != 0) {\n      std::string error_message = llg_get_error(llg_constraint);\n      return absl::InternalError(\n          absl::StrCat(\"Failed to compute mask: \", error_message));"
+      },
+      {
+        "line": 128,
+        "text": "\nabsl::StatusOr<std::unique_ptr<LogitMask>> LlgConstraint::ComputeMask(\n    const Constraint::State& state) const {\n  const auto& llg_state = static_cast<const LlgConstraint::LlgState&>(state);\n"
+      },
+      {
+        "line": 139,
+        "text": "  LlgMaskResult mask_res;\n  if (llg_compute_mask(llg_state.llg_constraint(), &mask_res) != 0) {\n    std::string error_message = llg_get_error(llg_state.llg_constraint());\n    return absl::InternalError(\n        absl::StrCat(\"Failed to compute mask: \", error_message));"
+      },
+      {
+        "line": 172,
+        "text": "  LlgMaskResult mask_res;\n  if (llg_compute_mask(llg_state.llg_constraint(), &mask_res) != 0) {\n    std::string error_message = llg_get_error(llg_state.llg_constraint());\n    return absl::InternalError(\n        absl::StrCat(\"Failed to compute mask: \", error_message));"
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/runtime/components/constrained_decoding/constrained_decoder.cc",
+    "excerpts": [
+      {
+        "line": 94,
+        "text": "    ABSL_ASSIGN_OR_RETURN(auto mask,\n                          constraint_->ComputeMask(*constraint_states_[b]));\n    masks.push_back(std::move(mask));\n    raw_masks.push_back(masks.back().get());\n  }"
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/google-ai-edge/LiteRT-LM/blob/v0.20.0/runtime/components/constrained_decoding/BUILD",
+    "excerpts": [
+      {
+        "line": 328,
+        "text": "        \"@com_google_absl//absl/types:span\",\n        \"@crate_index__llguidance-1.9.1//:llguidance_cc\"\n    ] + select({\n        \"@platforms//os:windows\": [\n            \"//rust:alloc_defs\","
+      },
+      {
+        "line": 360,
+        "text": "        \"//support/tokenizer\",\n        \"@crate_index__llguidance-1.9.1//:llguidance_cc\"\n    ] + select({\n        \"@platforms//os:windows\": [\n            \"//rust:alloc_defs\","
+      },
+      {
+        "line": 524,
+        "text": "        \"//support/tokenizer:sentencepiece_tokenizer\",\n        \"@crate_index__llguidance-1.9.1//:llguidance_cc\"\n    ],\n)\n"
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/guidance-ai/llguidance/blob/v1.9.1/docs/json_schema.md",
+    "summary": {
+      "supported_documented": [
+        "properties",
+        "required",
+        "type including integer and boolean",
+        "minimum",
+        "maximum",
+        "items",
+        "enum",
+        "additionalProperties"
+      ],
+      "not_claimed": [
+        "uniqueItems is not listed as supported; excluded from experiment"
+      ],
+      "limits": [
+        "Property ordering follows schema order.",
+        "Unsupported features may fail grammar compilation; lenient mode can ignore unsupported features, and is not enabled here.",
+        "Source documentation and schema acceptance are not independent adversarial proof of every keyword on the installed runtime."
+      ]
+    }
+  }
+]

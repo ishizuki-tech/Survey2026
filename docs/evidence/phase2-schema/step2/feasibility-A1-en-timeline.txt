@@ -1,0 +1,10 @@
+12-03 13:25:21.135 25297 25297 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-03 13:25:21.145 25297 25297 I AndroidRuntime: Using default boot image
+12-03 13:25:21.145 25297 25297 I AndroidRuntime: Leaving lock profiling enabled
+12-03 13:25:21.444 25297 25297 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-03 13:25:24.148 25334 25349 I Issue98Runtime: ISSUE98_RUNTIME BEGIN gpu-initialization fallback=PROHIBITED
+12-03 13:25:32.247 25334 25349 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED gpu-initialization fallback=PROHIBITED
+12-03 13:25:32.287 25334 25349 I Issue98Runtime: ISSUE98_RUNTIME BEGIN terminal-cleanup
+12-03 13:25:33.282 25334 25349 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED terminal-cleanup
+12-03 13:25:34.310 25334 25349 I Issue98Runtime: ISSUE98_RUNTIME REUSED terminal-cleanup CONFIRMED
+12-03 13:25:34.370 25297 25297 I AndroidRuntime: VM exiting with result code 0.

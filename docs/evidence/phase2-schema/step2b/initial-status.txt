@@ -1,0 +1,9 @@
+## codex/ai-quality-phase2...origin/main
+ M app/src/androidTest/java/com/negi/survey/screens/RealLiteRtAiFollowupFlowInstrumentationTest.kt
+ M app/src/main/kotlin/com/negi/survey/slm/AiRepository.kt
+ M app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt
+ M app/src/main/kotlin/com/negi/survey/slm/SLM.kt
+?? app/src/main/kotlin/com/negi/survey/slm/ExperimentalEvalFormat.kt
+?? app/src/test/kotlin/com/negi/survey/ConstrainedEvalContractTest.kt
+?? app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt
+?? docs/evidence/phase2-schema/

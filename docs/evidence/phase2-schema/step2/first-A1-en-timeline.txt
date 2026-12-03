@@ -1,0 +1,24 @@
+12-03 13:27:01.503 26320 26320 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-03 13:27:01.518 26320 26320 I AndroidRuntime: Using default boot image
+12-03 13:27:01.518 26320 26320 I AndroidRuntime: Leaving lock profiling enabled
+12-03 13:27:01.847 26320 26320 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-03 13:27:04.566 26387 26406 I Issue98Runtime: ISSUE98_RUNTIME BEGIN gpu-initialization fallback=PROHIBITED
+12-03 13:27:12.286 26387 26406 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED gpu-initialization fallback=PROHIBITED
+12-03 13:27:13.783 26387 26408 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 13:27:13.787 26387 26408 I RealLiteRtAiFollowup: PHASE2_REQUEST phase=EVAL node=Q14b schema={"type":"object","properties":{"score":{"type":"integer","minimum":1,"maximum":100},"missing_points":{"type":"array","items":{"type":"string","enum":["animals","feeding_frequency"]}},"followup_needed":{"type":"boolean"}},"required":["score","missing_points","followup_needed"],"additionalProperties":false}
+12-03 13:27:15.377 26387 26409 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=1 dispatchMs=39
+12-03 13:27:24.825 26387 26760 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 13:27:24.829 26387 26760 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 13:27:24.830 26387 26760 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 13:27:24.850 26387 26760 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=FOLLOWUP temperature=0.0
+12-03 13:27:24.851 26387 26760 I RealLiteRtAiFollowup: PHASE2_REQUEST phase=FOLLOWUP node=Q14b schema=none
+12-03 13:27:24.860 26387 26760 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=2 dispatchMs=4
+12-03 13:27:28.883 26387 26759 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 13:27:28.886 26387 26759 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 13:27:28.886 26387 26759 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=FOLLOWUP temperature=0.0
+12-03 13:27:28.917 26387 26406 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q14b_PARTIAL
+12-03 13:27:28.918 26387 26406 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q14b_PARTIAL
+12-03 13:27:28.920 26387 26406 I Issue98Runtime: ISSUE98_RUNTIME BEGIN terminal-cleanup
+12-03 13:27:29.940 26387 26406 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED terminal-cleanup
+12-03 13:27:30.709 26387 26406 I Issue98Runtime: ISSUE98_RUNTIME REUSED terminal-cleanup CONFIRMED
+12-03 13:27:30.747 26320 26320 I AndroidRuntime: VM exiting with result code 0.

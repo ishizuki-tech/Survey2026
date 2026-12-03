@@ -1,0 +1,23 @@
+--------- beginning of crash
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-1
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: Process: com.negi.survey.local.issue98, PID: 31717
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: io.mockk.MockKException: can't find stub RuntimeLogStore(object RuntimeLogStore)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at io.mockk.impl.stub.StubRepository.stubFor(StubRepository.kt:17)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:15)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at io.mockk.proxy.android.advice.Advice.handle$lambda$0(Advice.kt:82)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at io.mockk.proxy.android.advice.Advice$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at com.negi.survey.net.RuntimeLogStore.w(RuntimeLogStore.kt:320)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at com.negi.survey.slm.AiTrace.dumpToFile(AiRepository.kt:383)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at com.negi.survey.slm.LiteRtRepository$request$4$driverJob$1$1$finalizeOnce$1.invokeSuspend(AiRepository.kt:1620)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+12-03 14:41:26.336 31717 31734 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@66c7690, Dispatchers.IO]

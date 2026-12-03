@@ -1,0 +1,17 @@
+{
+  "new_jvm_contract_tests": {
+    "tests": "8",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "timestamp": "2026-12-03T23:27:36.025Z"
+  },
+  "new_array_cases": 17,
+  "preserved_numeric_cases": 17,
+  "new_real_model_calls": 0,
+  "new_apk_builds": 0,
+  "new_android_tests": 0,
+  "new_integrated_suite_runs": 0,
+  "command": ":app:testDebugUnitTest --tests *ConstrainedEvalContractTest --no-daemon -PlocalBuild=true -Papp.applicationIdSuffix=.issue98 -PskipModelDownload=true -Pdebug.embedSecrets=false -Prelease.allowSecrets=false",
+  "reused_validation": "../step2b/validation.json; previous integrated 715/715 predates the newly expanded JVM test corpus"
+}
