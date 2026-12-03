@@ -1,0 +1,83 @@
+{
+  "head": "c3fe1dae605443f30f0feaa8882c46cd1e566172",
+  "remote_main_verified_same": true,
+  "confirmed_blocker_class": "device/environment condition",
+  "cause": "Secure keyguard plus sleeping display kept ComponentActivity stopped/non-visible; Compose semantics root was unavailable before answer submission.",
+  "chronology_device_local": [
+    [
+      "2026-12-03 09:19:42.996",
+      "wm_set_keyguard_shown: shown=1"
+    ],
+    [
+      "2026-12-03 09:22:20.359",
+      "target ComponentActivity created"
+    ],
+    [
+      "2026-12-03 09:22:20.364",
+      "Activity immediately paused, reason sleep"
+    ],
+    [
+      "2026-12-03 09:22:20.461",
+      "Activity stopped"
+    ],
+    [
+      "2026-12-03 09:23:02.090",
+      "Step1 UI_UNAVAILABLE: No compose hierarchies"
+    ],
+    [
+      "2026-12-03 09:23:04.648",
+      "Step1 target process force-stopped due to finished instrumentation, not crash"
+    ],
+    [
+      "Step2 before new inference",
+      "No active experiment; isolated cached PID 17357 was a later WorkManager service, not prior model session"
+    ],
+    [
+      "Step2 user action",
+      "User authenticated/unlocked device; keyguard showing=false and awake confirmed"
+    ],
+    [
+      "Step2 after unlock",
+      "Existing VoiceFirstComposerTest and AiScreen typed-input focus/restoration test each passed; no real inference or ASR"
+    ],
+    [
+      "2026-12-03 11:49:51.639",
+      "Same APK Q11 UI_READY inputNodePresent"
+    ],
+    [
+      "2026-12-03 11:49:52.200",
+      "Q11 submitted, then first EVAL began"
+    ],
+    [
+      "2026-12-03 11:50:06.947",
+      "First fixture cleanup confirmed"
+    ],
+    [
+      "2026-12-03 11:50:07.680",
+      "Cleanup result reused"
+    ]
+  ],
+  "correction": {
+    "source_code_changes": false,
+    "production_changes": false,
+    "timeouts_changed": false,
+    "test_runtime_lifecycle_changed": false,
+    "activity_or_navigation_changed": false,
+    "device_action": "User unlock + temporary USB stay-awake, original setting preserved for restoration"
+  },
+  "pairing": "Same verified English fixture/config, source/APK/model bytes as Step1. No language-dependent selector problem or navigation prerequisite was found.",
+  "new_noninference_validation": [
+    {
+      "class": "com.negi.survey.screens.VoiceFirstComposerTest#processingDisablesRecording",
+      "tests": 1,
+      "result": "PASS"
+    },
+    {
+      "class": "com.negi.survey.screens.AiScreenInteractionTest#textOnlyFallbackFocusesOnEntryWithoutReopeningTheDismissedKeyboard",
+      "tests": 1,
+      "result": "PASS",
+      "dependencies": "fake speech/repository; no ASR or model requests"
+    }
+  ],
+  "limitations": "The device being locked is confirmed for the recorded failure; this is not a claim that every possible Compose hierarchy failure has this cause."
+}

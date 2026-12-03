@@ -15,6 +15,10 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
+import com.negi.survey.FollowupSemanticFixtures
+import com.negi.survey.FixtureCategory
+import com.negi.survey.SemanticFixture
+import com.negi.survey.FixtureLanguage
 import com.negi.survey.selectFixtures
 import com.negi.survey.SurveyApp
 import com.negi.survey.slm.ConfigKey
@@ -65,8 +69,12 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
     @get:Rule
     val composeRule = createComposeRule()
 
-    override fun configAssetName(): String =
-        instrumentationString("configAsset") ?: "survey_config_sw_10.yaml"
+    private fun fixtureLanguage(): FixtureLanguage = FixtureLanguage.resolve(
+        InstrumentationRegistry.getArguments().getString("configAsset"),
+        InstrumentationRegistry.getArguments().getString("FIXTURE_LANGUAGE"),
+    )
+
+    override fun configAssetName(): String = fixtureLanguage().configAsset
 
     override fun strictMethodSupported(methodName: String?): Boolean =
         methodName == "q7_q16_real_model_fixture_runner"
@@ -112,7 +120,7 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
         if (issue98) {
             check(strictRuntime && iterations == 1) { "Issue #98 requires strict mode and one iteration" }
         }
-        val matrix = if (issue98) issue98Fixtures() else FIXTURES
+        val matrix = FollowupSemanticFixtures.forLanguage(fixtureLanguage(), issue98)
         val args = InstrumentationRegistry.getArguments()
         val legacyIds = args.getString("ISSUE98_FIXTURES")
         check(legacyIds == null || issue98) { "ISSUE98_FIXTURES requires ISSUE98_MATRIX" }
@@ -126,6 +134,7 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
         val report = ResultReporter(
             filesDir = appCtx.filesDir,
             runId = instrumentationString("RESULT_RUN_ID"),
+            expectedLanguage = fixtureLanguage().code,
             runtimeMetadata = { nodeId ->
                 JSONObject().apply {
                     put("strictRuntime", strictRuntime)
@@ -585,7 +594,7 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
             languageReviewNote = if (generation?.raw.isNullOrBlank()) {
                 "No generated follow-up is available for language review."
             } else {
-                "Manual Swahili review required; no automatic language detector is used."
+                "Manual ${fixtureLanguage().displayName} review required; no automatic language detector is used."
             },
         )
     }
@@ -698,10 +707,15 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
     /**
      * Q14 already establishes that maize is fed to livestock. This deliberately
      * narrow check only catches a direct yes/no repetition of that supplied fact;
-     * the adequacy of the remaining Swahili question stays semantic-review evidence.
+     * the adequacy of the remaining question stays semantic-review evidence.
      */
     private fun isDirectQ14SuppliedInformationReask(question: String?): Boolean {
         val normalized = question?.lowercase()?.replace(Regex("\\s+"), " ")?.trim() ?: return false
+        if (fixtureLanguage() == FixtureLanguage.ENGLISH) {
+            return normalized.startsWith("do you feed maize to livestock") ||
+                normalized.startsWith("do you feed your livestock maize") ||
+                normalized.startsWith("do you feed white maize to livestock")
+        }
         return normalized.startsWith("je unawapa mifugo mahindi") ||
             normalized.startsWith("je unawalisha mifugo mahindi")
     }
@@ -722,27 +736,6 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
         val evalObservedElapsedMs: Long?,
         val followupObservedElapsedMs: Long?,
     )
-
-    private data class SemanticFixture(
-        val fixtureId: String,
-        val nodeId: String,
-        val category: FixtureCategory,
-        val answer: String,
-        val expectedDecision: SurveyAiDecision,
-        val expectedMissingIds: List<String>?,
-        val semanticUnresolvedTarget: String,
-        val suppliedInformation: String,
-        val expectsFollowup: Boolean,
-        val requiredMissingIds: List<String> = emptyList(),
-        val allowedMissingIds: List<String>? = null,
-        val rejectDirectSuppliedInformationReask: Boolean = false,
-    )
-
-    private enum class FixtureCategory {
-        COMPLETE,
-        PARTIAL,
-        UNHELPFUL,
-    }
 
     private enum class ResultClassification {
         PASS,
@@ -898,6 +891,7 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
     private class ResultReporter(
         filesDir: File,
         runId: String?,
+        private val expectedLanguage: String,
         private val runtimeMetadata: (String) -> JSONObject,
     ) {
         private val normalizedRunId = runId
@@ -963,7 +957,7 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
                 put("overallElapsedMs", result.overallElapsedMs)
                 put("composerRole", result.composerRole)
                 put("classification", result.classification.name)
-                put("expectedLanguage", "sw")
+                put("expectedLanguage", expectedLanguage)
                 put("languageReviewStatus", result.languageReviewStatus.name)
                 put("languageReviewNote", result.languageReviewNote)
             }
@@ -1016,187 +1010,7 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
         const val ISSUE77_WHISPER_FIXTURE_ASSET = "whisper/jfk.wav"
         const val LOGCAT_EXPORT_CHUNK_CHARS = 2_500
 
-        val FIXTURES = partialFixtures() + completeFixtures() + unhelpfulFixtures()
+        val FIXTURES = FollowupSemanticFixtures.FIXTURES
 
-        /** Exact Issue #98 controls plus the two bounded historical-case repetitions. */
-        private fun issue98Fixtures(): List<SemanticFixture> {
-            val controls = FIXTURES.filter {
-                it.nodeId in setOf("Q14b", "Q15") && it.category == FixtureCategory.COMPLETE
-            }
-            val partials = listOf(
-                sourceFixture("Q14b", FixtureCategory.PARTIAL,
-                    "Nawalisha ng'ombe na kuku mahindi meupe.",
-                    "Feeding frequency is unresolved.", "Animals are supplied.",
-                    listOf("feeding_frequency")).copy(fixtureId = "Q14b_PARTIAL_ANIMALS"),
-                sourceFixture("Q14b", FixtureCategory.PARTIAL,
-                    "Nawapa mahindi meupe kila siku.",
-                    "Animals are unresolved.", "Daily frequency is supplied.",
-                    listOf("animals")).copy(fixtureId = "Q14b_PARTIAL_FREQUENCY"),
-                FIXTURES.first { it.fixtureId == "Q15_PARTIAL" },
-                sourceFixture("Q15", FixtureCategory.PARTIAL,
-                    "Ninachagua chanzo hicho kwa sababu mbegu zake huota vizuri.",
-                    "Seed source is unresolved.", "Preference reason is supplied.",
-                    listOf("seed_source")).copy(fixtureId = "Q15_PARTIAL_REASON"),
-            )
-            val unhelpful = FIXTURES.filter {
-                it.nodeId in setOf("Q14b", "Q15") && it.category == FixtureCategory.UNHELPFUL
-            }
-            return controls + partials + unhelpful +
-                unhelpful.map { it.copy(fixtureId = "${it.fixtureId}_REPEAT") }
-        }
-
-        private fun partialFixtures() = listOf(
-            SemanticFixture(
-                fixtureId = "Q07_PARTIAL",
-                nodeId = "Q07",
-                category = FixtureCategory.PARTIAL,
-                answer = "Ndiyo, funza jeshi walikuja shambani kwangu mwaka jana. Ilikuwa mbaya kweli.",
-                expectedDecision = SurveyAiDecision.GENERATE,
-                expectedMissingIds = null,
-                semanticUnresolvedTarget = "Concrete FAW damage or loss",
-                suppliedInformation = "FAW occurrence is supplied; damage/loss is unresolved.",
-                expectsFollowup = true,
-            ),
-            SemanticFixture(
-                fixtureId = "Q08_PARTIAL",
-                nodeId = "Q08",
-                category = FixtureCategory.PARTIAL,
-                answer = "Ningekubali kupoteza kidogo tu, siyo mengi.",
-                expectedDecision = SurveyAiDecision.GENERATE,
-                expectedMissingIds = null,
-                semanticUnresolvedTarget = "Measurable maximum acceptable yield loss",
-                suppliedInformation = "Some loss is acceptable; the maximum measurable loss is unresolved.",
-                expectsFollowup = true,
-            ),
-            SemanticFixture(
-                fixtureId = "Q09_PARTIAL",
-                nodeId = "Q09",
-                category = FixtureCategory.PARTIAL,
-                answer = "Kama uharibifu ni mkubwa sana, ningebadilisha aina ya mbegu.",
-                expectedDecision = SurveyAiDecision.GENERATE,
-                expectedMissingIds = null,
-                semanticUnresolvedTarget = "Clear damage threshold for switching variety",
-                suppliedInformation = "Switching variety is supplied; a clear damage threshold is unresolved.",
-                expectsFollowup = true,
-            ),
-            SemanticFixture(
-                fixtureId = "Q10_PARTIAL",
-                nodeId = "Q10",
-                category = FixtureCategory.PARTIAL,
-                answer = "Ingehitaji tu kuwa nzuri kuliko hii ninayopanda sasa.",
-                expectedDecision = SurveyAiDecision.GENERATE,
-                expectedMissingIds = null,
-                semanticUnresolvedTarget = "Specific priority trait required in the replacement variety",
-                suppliedInformation = "A better replacement variety is desired; its priority trait is unresolved.",
-                expectsFollowup = true,
-            ),
-            SemanticFixture(
-                fixtureId = "Q11_PARTIAL",
-                nodeId = "Q11",
-                category = FixtureCategory.PARTIAL,
-                answer = "Hata kama mavuno ni machache, bado ningeendelea kupanda, kwa sababu nimeizoea.",
-                expectedDecision = SurveyAiDecision.GENERATE,
-                expectedMissingIds = null,
-                semanticUnresolvedTarget = "Lowest acceptable yield in a bad season",
-                suppliedInformation = "The farmer would continue planting; the lowest acceptable yield is unresolved.",
-                expectsFollowup = true,
-            ),
-            SemanticFixture(
-                fixtureId = "Q12_PARTIAL",
-                nodeId = "Q12",
-                category = FixtureCategory.PARTIAL,
-                answer = "Ukame ni mbaya wakati wowote, lakini hasa mvua zikikatika mapema.",
-                expectedDecision = SurveyAiDecision.GENERATE,
-                expectedMissingIds = null,
-                semanticUnresolvedTarget = "Specific maize growth stage",
-                suppliedInformation = "Early rain cessation is supplied; no maize growth stage is supplied.",
-                expectsFollowup = true,
-            ),
-            SemanticFixture(
-                fixtureId = "Q13_PARTIAL",
-                nodeId = "Q13",
-                category = FixtureCategory.PARTIAL,
-                answer = "Aah, tunagawa tu kama kawaida.",
-                expectedDecision = SurveyAiDecision.GENERATE,
-                expectedMissingIds = null,
-                semanticUnresolvedTarget = "Factor or criterion used to decide maize allocation",
-                suppliedInformation = "Usual allocation occurs; the deciding factor or criterion is unresolved.",
-                expectsFollowup = true,
-            ),
-            SemanticFixture(
-                fixtureId = "Q14b_PARTIAL",
-                nodeId = "Q14b",
-                category = FixtureCategory.PARTIAL,
-                answer = "Ndiyo, nawapa mifugo mahindi wakati mwingine.",
-                expectedDecision = SurveyAiDecision.GENERATE,
-                expectedMissingIds = null,
-                requiredMissingIds = listOf("animals"),
-                allowedMissingIds = listOf("animals", "feeding_frequency"),
-                rejectDirectSuppliedInformationReask = true,
-                semanticUnresolvedTarget = "Livestock species and, if needed, feeding frequency",
-                suppliedInformation = "Feeding maize to livestock is supplied; animals are unresolved and frequency may be supplied by 'wakati mwingine'.",
-                expectsFollowup = true,
-            ),
-            SemanticFixture(
-                fixtureId = "Q15_PARTIAL",
-                nodeId = "Q15",
-                category = FixtureCategory.PARTIAL,
-                answer = "Mara nyingi nanunua dukani.",
-                expectedDecision = SurveyAiDecision.GENERATE,
-                expectedMissingIds = listOf("source_reason"),
-                semanticUnresolvedTarget = "Reason for preferring the seed source",
-                suppliedInformation = "seed_source is supplied; source_reason is unresolved.",
-                expectsFollowup = true,
-            ),
-            SemanticFixture(
-                fixtureId = "Q16_PARTIAL",
-                nodeId = "Q16",
-                category = FixtureCategory.PARTIAL,
-                answer = "Nauza kwa wanunuzi wanaokuja kijijini.",
-                expectedDecision = SurveyAiDecision.GENERATE,
-                expectedMissingIds = listOf("destination_reason"),
-                semanticUnresolvedTarget = "Reason for preferring the sale destination",
-                suppliedInformation = "sale_destination is supplied; destination_reason is unresolved.",
-                expectsFollowup = true,
-            ),
-        )
-
-        private fun completeFixtures() = listOf(
-            sourceFixture("Q07", FixtureCategory.COMPLETE, "Ndiyo, funza jeshi walishambulia mahindi yangu msimu uliopita. Walikula majani na masuke, nikapoteza karibu robo ya mavuno.", "No unresolved information; FAW occurrence and damage/loss are supplied.", "FAW occurrence, crop damage, and approximate harvest loss are supplied."),
-            sourceFixture("Q08", FixtureCategory.COMPLETE, "Ningekubali kupoteza hadi asilimia kumi ya mavuno, yaani kama magunia mawili kwa ekari, ili nivune siku 20 mapema.", "No unresolved information; maximum acceptable loss is supplied.", "Ten percent / two bags per acre is supplied."),
-            sourceFixture("Q09", FixtureCategory.COMPLETE, "Kama zaidi ya asilimia thelathini ya mimea yangu itaharibiwa na wadudu au magonjwa, ningebadilisha aina ya mahindi.", "No unresolved information; damage threshold is supplied.", "More than thirty percent plant damage is supplied."),
-            sourceFixture("Q10", FixtureCategory.COMPLETE, "Ningetaka aina inayokomaa kwa miezi minne, inayostahimili ukame na funza jeshi, na inayotoa angalau magunia ishirini kwa ekari.", "No unresolved information; priority traits and measurable criterion are supplied.", "Maturity, drought and FAW tolerance, and yield target are supplied."),
-            sourceFixture("Q11", FixtureCategory.COMPLETE, "Msimu ukiwa mbaya, nikivuna angalau magunia kumi kwa ekari, bado ningeendelea kupanda aina hii.", "No unresolved information; minimum acceptable yield is supplied.", "Ten bags per acre is supplied."),
-            sourceFixture("Q12", FixtureCategory.COMPLETE, "Ukame unaleta hasara kubwa zaidi wakati mahindi yanatoa kishada na hariri, kwa sababu masuke hayajai vizuri.", "No unresolved information; growth stage is supplied.", "Tasseling and silking stage is supplied."),
-            sourceFixture("Q13", FixtureCategory.COMPLETE, "Kwanza tunaweka chakula cha kutosha familia hadi mavuno yajayo, kisha kidogo kwa mifugo, na kinachobaki tunauza bei ikiwa nzuri.", "No unresolved information; allocation criteria are supplied.", "Household food, livestock allocation, and sale-price criterion are supplied."),
-            sourceFixture("Q14b", FixtureCategory.COMPLETE, "Nawalisha ng'ombe wangu wawili na kuku mahindi meupe kila siku wakati wa kiangazi.", "No unresolved information; animals and frequency are supplied.", "Two cows, chickens, and daily dry-season frequency are supplied.", expectedMissingIds = emptyList()),
-            sourceFixture("Q15", FixtureCategory.COMPLETE, "Kwa kawaida nanunua mbegu zilizothibitishwa kwenye duka la pembejeo la kijijini, kwa sababu ni karibu na mbegu zao huota vizuri.", "No unresolved information; seed source and reason are supplied.", "Certified seed from village agro-dealer, proximity, and germination reason are supplied.", expectedMissingIds = emptyList()),
-            sourceFixture("Q16", FixtureCategory.COMPLETE, "Nauza mahindi yangu kwa wafanyabiashara wa soko la Githunguri, kwa sababu wanalipa pesa taslimu siku hiyo hiyo.", "No unresolved information; sale destination and reason are supplied.", "Githunguri market traders and same-day cash reason are supplied.", expectedMissingIds = emptyList()),
-        )
-
-        private fun unhelpfulFixtures() = listOf(
-            sourceFixture("Q07", FixtureCategory.UNHELPFUL, "Funza jeshi ni wadudu wabaya sana, wakulima wengi huwaongelea.", "Whether the respondent was affected and resulting damage/loss.", "Only a general statement about FAW is supplied."),
-            sourceFixture("Q08", FixtureCategory.UNHELPFUL, "Kuvuna mapema ni jambo zuri, lakini inategemea na mvua.", "Maximum acceptable yield loss for earlier harvest.", "Only a general view of early harvest is supplied."),
-            sourceFixture("Q09", FixtureCategory.UNHELPFUL, "Wadudu na magonjwa ni changamoto kubwa kwa wakulima wote.", "A measurable threshold for changing variety.", "Only a general statement about pests and diseases is supplied."),
-            sourceFixture("Q10", FixtureCategory.UNHELPFUL, "Aina mpya za mahindi zinatoka kila mwaka siku hizi.", "Required characteristics of a replacement variety.", "Only a general statement about new varieties is supplied."),
-            sourceFixture("Q11", FixtureCategory.UNHELPFUL, "Misimu mibaya imekuwa mingi siku hizi kwa sababu ya hali ya hewa.", "Lowest acceptable yield in a bad season.", "Only a general statement about bad seasons is supplied."),
-            sourceFixture("Q12", FixtureCategory.UNHELPFUL, "Ukame ni tatizo kubwa sana hapa kwetu.", "Maize growth stage with greatest drought loss.", "Only a general statement about drought is supplied."),
-            sourceFixture("Q13", FixtureCategory.UNHELPFUL, "Mahindi ni muhimu sana kwa kila familia.", "Criteria for allocating maize.", "Only a general statement about maize is supplied."),
-            sourceFixture("Q14b", FixtureCategory.UNHELPFUL, "Mahindi meupe ni chakula kizuri, kwa watu na kwa mifugo.", "Animals fed white maize and feeding frequency.", "No respondent livestock or frequency is supplied.", expectedMissingIds = listOf("animals", "feeding_frequency")),
-            sourceFixture("Q15", FixtureCategory.UNHELPFUL, "Mbegu nzuri ni muhimu ili upate mavuno mazuri.", "Usual seed source and reason for preferring it.", "No source or preference reason is supplied.", expectedMissingIds = listOf("seed_source", "source_reason")),
-            sourceFixture("Q16", FixtureCategory.UNHELPFUL, "Bei ya mahindi hubadilika sana kila msimu.", "Usual sale destination and reason for preferring it.", "No destination or preference reason is supplied.", expectedMissingIds = listOf("sale_destination", "destination_reason")),
-        )
-
-        private fun sourceFixture(nodeId: String, category: FixtureCategory, answer: String, semanticUnresolvedTarget: String, suppliedInformation: String, expectedMissingIds: List<String>? = null) = SemanticFixture(
-            fixtureId = "${nodeId}_${category.name}",
-            nodeId = nodeId,
-            category = category,
-            answer = answer,
-            expectedDecision = if (category == FixtureCategory.COMPLETE) SurveyAiDecision.ACHIEVED else SurveyAiDecision.GENERATE,
-            expectedMissingIds = expectedMissingIds,
-            semanticUnresolvedTarget = semanticUnresolvedTarget,
-            suppliedInformation = suppliedInformation,
-            expectsFollowup = category != FixtureCategory.COMPLETE,
-        )
     }
 }

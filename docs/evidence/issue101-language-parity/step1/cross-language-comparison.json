@@ -1,0 +1,884 @@
+{
+  "comparison_type": "Historical production-configuration comparability audit; no contemporaneous matched experiment and no English semantic result",
+  "english_semantic_output_count": 0,
+  "additional_swahili_fixtures": 0,
+  "additional_swahili_reason": "UI runtime failure stopped all further device inference; no new Swahili run authorized after that failure.",
+  "question_semantics": "All ten paired respondent questions target the same concepts; wording and production EVAL instructions differ. See README for Q09/Q11 fixture ambiguity and Q11/Q12/Q13 prompt asymmetry.",
+  "sampling": {
+    "en": {
+      "top_k": 1,
+      "top_p": 0.0,
+      "temperature": 0.0,
+      "eval_temperature": 0.0,
+      "followup_temperature": 0.0,
+      "max_tokens": 1024,
+      "observed_in_failed_fixture_metadata": true,
+      "applied_to_inference": false
+    },
+    "sw": {
+      "top_k": 64,
+      "top_p": 0.95,
+      "temperature": 1.0,
+      "max_tokens": 4096,
+      "Q11_phase_override": {
+        "eval_temperature": 0.0,
+        "followup_temperature": 0.3
+      },
+      "other_phase_overrides": null
+    }
+  },
+  "fixture_ambiguities": {
+    "Q12_PARTIAL": "Early rain cessation supplies weather timing but no growth stage; qualified agronomy/Swahili validation remains outstanding.",
+    "Q14b_PARTIAL": "Sometimes/wakati mwingine may supply qualitative frequency. animals required; feeding_frequency allowed, not required.",
+    "Q09_COMPLETE": "Preserved historical ACHIEVED expectation is ambiguous: plant-damage percentage is not the requested number of lost bags. Do not label a GENERATE result a confirmed defect.",
+    "Q11_COMPLETE": "Minimum continuing yield ten bags per acre implies a switch threshold, but total bags and explicit below-threshold switching are not supplied. Swahili has an explicit acceptance instruction absent in English."
+  },
+  "identity_sources": [
+    {
+      "issue": "98",
+      "identity_file": "docs/evidence/issue98-infrastructure/step3/source-provenance.json",
+      "production_source_comparison": {
+        "app/build.gradle.kts": {
+          "historical_sha256": "7d25f8639449c544e8978af2aee37b4a8b33058aaa181fdbc715af5f96ce2477",
+          "current_sha256": "7d25f8639449c544e8978af2aee37b4a8b33058aaa181fdbc715af5f96ce2477",
+          "matches": true
+        },
+        "app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt": {
+          "historical_sha256": "acd03d63b00b9806e58fa7e30527603bd241b884a8505b29aed146aa2f5ba5ed",
+          "current_sha256": "acd03d63b00b9806e58fa7e30527603bd241b884a8505b29aed146aa2f5ba5ed",
+          "matches": true
+        }
+      },
+      "historical_harness_difference": "Issue98 Step3 predates PR210 final cleanup corrections; later Issue99/100 use final PR210 harness. Current language support only changes test code.",
+      "data_files": [
+        {
+          "path": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+          "sha256": "ba97390e478dd4f83172db9dad1563a23b250e35697469425cb6082901ec2f60"
+        }
+      ]
+    },
+    {
+      "issue": "99",
+      "identity_file": "docs/evidence/issue99-semantic-eval/step1/identities.json",
+      "production_source_comparison": {
+        "app/build.gradle.kts": {
+          "historical_sha256": "7d25f8639449c544e8978af2aee37b4a8b33058aaa181fdbc715af5f96ce2477",
+          "current_sha256": "7d25f8639449c544e8978af2aee37b4a8b33058aaa181fdbc715af5f96ce2477",
+          "matches": true
+        },
+        "gradle/libs.versions.toml": {
+          "historical_sha256": "fd569e87ce3d859022e77066c70da33d99f256549013d7df6147b125b26b35f4",
+          "current_sha256": "fd569e87ce3d859022e77066c70da33d99f256549013d7df6147b125b26b35f4",
+          "matches": true
+        },
+        "app/src/main/assets/survey_config_sw_10.yaml": {
+          "historical_sha256": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+          "current_sha256": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+          "matches": true
+        },
+        "app/src/main/kotlin/com/negi/survey/config/SurveyConfigLoader.kt": {
+          "historical_sha256": "e72593e0dbd84ecd05b1563a48deb61d0b181849af259b35ddbb0b24e0aa9652",
+          "current_sha256": "e72593e0dbd84ecd05b1563a48deb61d0b181849af259b35ddbb0b24e0aa9652",
+          "matches": true
+        },
+        "app/src/main/kotlin/com/negi/survey/vm/SurveyViewModel.kt": {
+          "historical_sha256": "23f9de5547aee83eeedd054090e029f4b2373cf370213e4241c60794b12c42b2",
+          "current_sha256": "23f9de5547aee83eeedd054090e029f4b2373cf370213e4241c60794b12c42b2",
+          "matches": true
+        },
+        "app/src/main/kotlin/com/negi/survey/vm/AiViewModel.kt": {
+          "historical_sha256": "8d723af913364aed1679454cbe159cea4bf3f6afc9d0ec8c43d22c60dd62d9ae",
+          "current_sha256": "8d723af913364aed1679454cbe159cea4bf3f6afc9d0ec8c43d22c60dd62d9ae",
+          "matches": true
+        },
+        "app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt": {
+          "historical_sha256": "acd03d63b00b9806e58fa7e30527603bd241b884a8505b29aed146aa2f5ba5ed",
+          "current_sha256": "acd03d63b00b9806e58fa7e30527603bd241b884a8505b29aed146aa2f5ba5ed",
+          "matches": true
+        }
+      },
+      "historical_harness_difference": "Issue98 Step3 predates PR210 final cleanup corrections; later Issue99/100 use final PR210 harness. Current language support only changes test code.",
+      "data_files": [
+        {
+          "path": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+          "sha256": "d676f249ed769ed96b44761a430092e347b4529e833f4ed9ba5616030c654d98"
+        },
+        {
+          "path": "docs/evidence/issue99-semantic-eval/step1/A0-controls-results.ndjson",
+          "sha256": "6469f86e17e11b4a39b5f2a95fdadc01a51ad3584b92fee8603bbf582781257e"
+        }
+      ]
+    },
+    {
+      "issue": "100",
+      "identity_file": "docs/evidence/issue100-followup-quality/step1/baseline-identities.json",
+      "production_source_comparison": {
+        "app/build.gradle.kts": {
+          "historical_sha256": "7d25f8639449c544e8978af2aee37b4a8b33058aaa181fdbc715af5f96ce2477",
+          "current_sha256": "7d25f8639449c544e8978af2aee37b4a8b33058aaa181fdbc715af5f96ce2477",
+          "matches": true
+        },
+        "gradle/libs.versions.toml": {
+          "historical_sha256": "fd569e87ce3d859022e77066c70da33d99f256549013d7df6147b125b26b35f4",
+          "current_sha256": "fd569e87ce3d859022e77066c70da33d99f256549013d7df6147b125b26b35f4",
+          "matches": true
+        },
+        "app/src/main/assets/survey_config_sw_10.yaml": {
+          "historical_sha256": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+          "current_sha256": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+          "matches": true
+        },
+        "app/src/main/kotlin/com/negi/survey/config/SurveyConfigLoader.kt": {
+          "historical_sha256": "e72593e0dbd84ecd05b1563a48deb61d0b181849af259b35ddbb0b24e0aa9652",
+          "current_sha256": "e72593e0dbd84ecd05b1563a48deb61d0b181849af259b35ddbb0b24e0aa9652",
+          "matches": true
+        },
+        "app/src/main/kotlin/com/negi/survey/vm/SurveyViewModel.kt": {
+          "historical_sha256": "23f9de5547aee83eeedd054090e029f4b2373cf370213e4241c60794b12c42b2",
+          "current_sha256": "23f9de5547aee83eeedd054090e029f4b2373cf370213e4241c60794b12c42b2",
+          "matches": true
+        },
+        "app/src/main/kotlin/com/negi/survey/vm/AiViewModel.kt": {
+          "historical_sha256": "8d723af913364aed1679454cbe159cea4bf3f6afc9d0ec8c43d22c60dd62d9ae",
+          "current_sha256": "8d723af913364aed1679454cbe159cea4bf3f6afc9d0ec8c43d22c60dd62d9ae",
+          "matches": true
+        },
+        "app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt": {
+          "historical_sha256": "acd03d63b00b9806e58fa7e30527603bd241b884a8505b29aed146aa2f5ba5ed",
+          "current_sha256": "acd03d63b00b9806e58fa7e30527603bd241b884a8505b29aed146aa2f5ba5ed",
+          "matches": true
+        }
+      },
+      "historical_harness_difference": "Issue98 Step3 predates PR210 final cleanup corrections; later Issue99/100 use final PR210 harness. Current language support only changes test code.",
+      "data_files": [
+        {
+          "path": "docs/evidence/issue100-followup-quality/step1/A0-primary-results.ndjson",
+          "sha256": "d90add10d27b977e8a53c5e30f1f2714087b5ae6286762352afdc02248d7ab6f"
+        },
+        {
+          "path": "docs/evidence/issue100-followup-quality/step1/A0-control-results.ndjson",
+          "sha256": "0c42564793968fdbb69c1628ca9080bfbe48946dc6dc8f49b57e12fa164869a6"
+        }
+      ]
+    }
+  ],
+  "historical_A0_rows": [
+    {
+      "issue": "98",
+      "source_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "fixtureId": "Q14b_COMPLETE",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "ACHIEVED",
+      "actualPolicyDecision": "ACHIEVED",
+      "rawEval": "{\"score\":95,\"missing_points\":[],\"followup_needed\":false}",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 10270,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "98",
+      "source_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "fixtureId": "Q15_COMPLETE",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "ACHIEVED",
+      "actualPolicyDecision": "ACHIEVED",
+      "rawEval": "{\"score\":95,\"missing_points\":[],\"followup_needed\":false}",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 8883,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "98",
+      "source_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "fixtureId": "Q14b_PARTIAL_ANIMALS",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "ACHIEVED",
+      "rawEval": "{\"score\":93,\"missing_points\":[],\"followup_needed\":false}",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 8083,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "98",
+      "source_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "fixtureId": "Q14b_PARTIAL_FREQUENCY",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "ACHIEVED",
+      "rawEval": "{\"score\":95,\"missing_points\":[],\"followup_needed\":false}\n",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 8003,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "98",
+      "source_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "fixtureId": "Q15_PARTIAL",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 65, \"missing_points\": [\"source_reason\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "source_reason"
+      ],
+      "canonicalMissingPoints": [
+        "source_reason"
+      ],
+      "rawFollowup": "Una mapendeleo ya kununuzia mbegu za mahindi meupe ambapo?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9250,
+      "followupObservedElapsedMs": 14859,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "98",
+      "source_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "fixtureId": "Q15_PARTIAL_REASON",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "ACHIEVED",
+      "rawEval": "{\"score\": 95, \"missing_points\":[], \"followup_needed\":false}",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 8675,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "98",
+      "source_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "fixtureId": "Q14b_UNHELPFUL",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 65, \"missing_points\": [\"animals\", \"feeding_frequency\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "animals",
+        "feeding_frequency"
+      ],
+      "canonicalMissingPoints": [
+        "animals",
+        "feeding_frequency"
+      ],
+      "rawFollowup": "Mifugo gani hulishwa mahindi meupe mara ngapi?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9741,
+      "followupObservedElapsedMs": 14600,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "98",
+      "source_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "fixtureId": "Q15_UNHELPFUL",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 65,\"missing_points\":[\"seed_source\",\"source_reason\"],\"followup_needed\":true}",
+      "rawMissingIds": [
+        "seed_source",
+        "source_reason"
+      ],
+      "canonicalMissingPoints": [
+        "seed_source",
+        "source_reason"
+      ],
+      "rawFollowup": "Mbegu za mahindi meupe unapazwa wapi na unalipenda chanzo hicho kwa nini?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9759,
+      "followupObservedElapsedMs": 16078,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "98",
+      "source_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "fixtureId": "Q14b_UNHELPFUL_REPEAT",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 65, \"missing_points\": [\"animals\", \"feeding_frequency\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "animals",
+        "feeding_frequency"
+      ],
+      "canonicalMissingPoints": [
+        "animals",
+        "feeding_frequency"
+      ],
+      "rawFollowup": "Mifugo gani hulishwa mahindi meupe mara ngapi?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9677,
+      "followupObservedElapsedMs": 14573,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "98",
+      "source_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "fixtureId": "Q15_UNHELPFUL_REPEAT",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 65,\"missing_points\":[\"seed_source\",\"source_reason\"],\"followup_needed\":true}",
+      "rawMissingIds": [
+        "seed_source",
+        "source_reason"
+      ],
+      "canonicalMissingPoints": [
+        "seed_source",
+        "source_reason"
+      ],
+      "rawFollowup": "Mbegu za mahindi meupe unapazwa wapi na unalipenda chanzo hicho kwa nini?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9714,
+      "followupObservedElapsedMs": 16012,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "99",
+      "source_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "fixtureId": "Q12_PARTIAL",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 75, \"missing_points\": [\"hatua ya ukuaji wa mahindi\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "canonicalMissingPoints": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "rawFollowup": "Ukame huharibu mahindi yako wakati nini zaidi?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 13541,
+      "followupObservedElapsedMs": 18582,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "99",
+      "source_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "fixtureId": "Q13_COMPLETE",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "ACHIEVED",
+      "actualPolicyDecision": "ACHIEVED",
+      "rawEval": "{\"score\":93,\"missing_points\":[],\"followup_needed\":false}",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9260,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "99",
+      "source_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "fixtureId": "Q12_PARTIAL",
+      "iteration": 2,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 75, \"missing_points\": [\"hatua ya ukuaji wa mahindi\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "canonicalMissingPoints": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "rawFollowup": "Ukame huharibu mahindi yako wakati nini zaidi?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 11375,
+      "followupObservedElapsedMs": 15920,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "99",
+      "source_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "fixtureId": "Q13_COMPLETE",
+      "iteration": 2,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "ACHIEVED",
+      "actualPolicyDecision": "ACHIEVED",
+      "rawEval": "{\"score\":93,\"missing_points\":[],\"followup_needed\":false}",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 8928,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "99",
+      "source_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "fixtureId": "Q12_PARTIAL",
+      "iteration": 3,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 75, \"missing_points\": [\"hatua ya ukuaji wa mahindi\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "canonicalMissingPoints": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "rawFollowup": "Ukame huharibu mahindi yako wakati nini zaidi?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 11356,
+      "followupObservedElapsedMs": 15919,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "99",
+      "source_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "fixtureId": "Q13_COMPLETE",
+      "iteration": 3,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "ACHIEVED",
+      "actualPolicyDecision": "ACHIEVED",
+      "rawEval": "{\"score\":93,\"missing_points\":[],\"followup_needed\":false}",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 8895,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "99",
+      "source_file": "docs/evidence/issue99-semantic-eval/step1/A0-controls-results.ndjson",
+      "fixtureId": "Q13_PARTIAL",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 45, \"missing_points\": [\"allocation_decision_criterion\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "allocation_decision_criterion"
+      ],
+      "canonicalMissingPoints": [
+        "allocation_decision_criterion"
+      ],
+      "rawFollowup": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 12336,
+      "followupObservedElapsedMs": 18641,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "99",
+      "source_file": "docs/evidence/issue99-semantic-eval/step1/A0-controls-results.ndjson",
+      "fixtureId": "Q12_COMPLETE",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "ACHIEVED",
+      "actualPolicyDecision": "ACHIEVED",
+      "rawEval": "{\"score\":95,\"missing_points\":[],\"followup_needed\":false}",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9547,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "99",
+      "source_file": "docs/evidence/issue99-semantic-eval/step1/A0-controls-results.ndjson",
+      "fixtureId": "Q12_UNHELPFUL",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "FAILURE",
+      "rawEval": "{\"score\": 65, \"missing_points\": [], \"followup_needed\": true}\n",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9874,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "99",
+      "source_file": "docs/evidence/issue99-semantic-eval/step1/A0-controls-results.ndjson",
+      "fixtureId": "Q13_UNHELPFUL",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 25, \"missing_points\": [\"allocation_decision_criterion\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "allocation_decision_criterion"
+      ],
+      "canonicalMissingPoints": [
+        "allocation_decision_criterion"
+      ],
+      "rawFollowup": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9897,
+      "followupObservedElapsedMs": 15508,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "100",
+      "source_file": "docs/evidence/issue100-followup-quality/step1/A0-primary-results.ndjson",
+      "fixtureId": "Q13_PARTIAL",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 45, \"missing_points\": [\"allocation_decision_criterion\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "allocation_decision_criterion"
+      ],
+      "canonicalMissingPoints": [
+        "allocation_decision_criterion"
+      ],
+      "rawFollowup": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 12206,
+      "followupObservedElapsedMs": 18276,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "100",
+      "source_file": "docs/evidence/issue100-followup-quality/step1/A0-primary-results.ndjson",
+      "fixtureId": "Q13_UNHELPFUL",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 25, \"missing_points\": [\"allocation_decision_criterion\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "allocation_decision_criterion"
+      ],
+      "canonicalMissingPoints": [
+        "allocation_decision_criterion"
+      ],
+      "rawFollowup": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9809,
+      "followupObservedElapsedMs": 15482,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "100",
+      "source_file": "docs/evidence/issue100-followup-quality/step1/A0-primary-results.ndjson",
+      "fixtureId": "Q13_PARTIAL",
+      "iteration": 2,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 45, \"missing_points\": [\"allocation_decision_criterion\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "allocation_decision_criterion"
+      ],
+      "canonicalMissingPoints": [
+        "allocation_decision_criterion"
+      ],
+      "rawFollowup": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9825,
+      "followupObservedElapsedMs": 15519,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "100",
+      "source_file": "docs/evidence/issue100-followup-quality/step1/A0-primary-results.ndjson",
+      "fixtureId": "Q13_UNHELPFUL",
+      "iteration": 2,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "GENERATE",
+      "actualPolicyDecision": "GENERATE",
+      "rawEval": "{\"score\": 25, \"missing_points\": [\"allocation_decision_criterion\"], \"followup_needed\": true}",
+      "rawMissingIds": [
+        "allocation_decision_criterion"
+      ],
+      "canonicalMissingPoints": [
+        "allocation_decision_criterion"
+      ],
+      "rawFollowup": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 9836,
+      "followupObservedElapsedMs": 15379,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    },
+    {
+      "issue": "100",
+      "source_file": "docs/evidence/issue100-followup-quality/step1/A0-control-results.ndjson",
+      "fixtureId": "Q13_COMPLETE",
+      "iteration": 1,
+      "answer_matches_unchanged_source": true,
+      "expectedPolicyDecision": "ACHIEVED",
+      "actualPolicyDecision": "ACHIEVED",
+      "rawEval": "{\"score\":93,\"missing_points\":[],\"followup_needed\":false}",
+      "rawMissingIds": [],
+      "canonicalMissingPoints": [],
+      "rawFollowup": null,
+      "runtime": {
+        "strictRuntime": true,
+        "configAsset": "survey_config_sw_10.yaml",
+        "top_k": 64,
+        "top_p": 0.95,
+        "temperature": 1,
+        "eval_temperature": 1,
+        "followup_temperature": 1,
+        "max_tokens": 4096
+      },
+      "evalObservedElapsedMs": 11252,
+      "followupObservedElapsedMs": null,
+      "english_comparison": "NOT_AVAILABLE: no English model output captured"
+    }
+  ],
+  "language_rubric": {
+    "dimensions": [
+      "grammar",
+      "naturalness",
+      "semantic_relevance",
+      "non_repetition",
+      "respondent_usability"
+    ],
+    "scale": "0-2 each, provisional AI-assisted review",
+    "issue100_A0_reference": "docs/evidence/issue100-followup-quality/step1/A0-rubric.json",
+    "english_assessment": "NOT_APPLICABLE: no follow-up generated",
+    "answered_second_turn": "NOT_TESTED; independent first-turn fixtures cannot establish it"
+  },
+  "excluded_baselines": [
+    "Issue98 A1/A2",
+    "Issue100 A1"
+  ],
+  "rate_reporting": {
+    "english_unnecessary_followup_rate": null,
+    "english_unexpected_followup_rate": null,
+    "denominator_completed_semantic_evaluations": 0,
+    "warning": "Do not turn the one UI failure record into a semantic/model failure rate."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "integrated_jvm": {
+    "tests": 705,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": 92,
+    "executed_once_before_interruption": true
+  },
+  "focused_jvm": {
+    "classes": {
+      "com.negi.survey.EnglishConfigurationFixtureTest": 2,
+      "com.negi.survey.config.PhaseSamplingConfigTest": 3,
+      "com.negi.survey.slm.Issue98RuntimeSafetyTest": 8,
+      "com.negi.survey.EnglishFixtureTest": 4,
+      "com.negi.survey.StrictInfrastructureTest": 14
+    },
+    "tests": 31,
+    "successful": true,
+    "reused_after_resume": true
+  },
+  "lint": {
+    "Warning": 85
+  },
+  "deterministic_instrumentation": {
+    "tests": 18,
+    "success": true,
+    "reused_after_resume": true
+  },
+  "builds": {
+    "isolated_app_and_test": "SUCCESS",
+    "production_debug": "SUCCESS",
+    "initial_missing_asset_failure": "verifySwahiliAsrModel: missing bundled model; copied unchanged ignored build assets from existing PR210 builder, no device model writes"
+  },
+  "resolved_dependency": "com.google.ai.edge.litertlm:litertlm-android:0.20.0",
+  "dependency_line": [
+    "\\--- com.google.ai.edge.litertlm:litertlm-android:0.20.0"
+  ],
+  "apk_exclusion": {
+    "production": {
+      "sha256": "7f8b336f2118c497018760388e95120e8e1920bbc4fce69993bc08d36c88883a",
+      "test_classes_found": []
+    },
+    "isolated": {
+      "sha256": "24797bf1b6911059a6e4b4cec620ca57671645100e0b861781f363a2399f73e6",
+      "test_classes_found": []
+    },
+    "androidTest": {
+      "sha256": "ecb5dd3b71fe224deb14ec31337348e5802a096a3e405da4ee0fa20bcb2c9385",
+      "test_classes_found": [
+        "SemanticFixture",
+        "FixtureCategory",
+        "FollowupSemanticFixtures",
+        "FixtureLanguage",
+        "EnglishFixtureTest",
+        "StrictHarnessSession",
+        "StrictRuntimeMethodRule",
+        "StrictInfrastructureTest"
+      ]
+    }
+  },
+  "swahili_definition_preservation": {
+    "original_definition_block_sha256": "d2f16eac5fc2970a3e5c5a8a390290a4a36738ac4c00a7b889d3848e1798969b",
+    "moved_definition_block_normalized_visibility_sha256": "d2f16eac5fc2970a3e5c5a8a390290a4a36738ac4c00a7b889d3848e1798969b",
+    "identical_after_visibility_only_normalization": true,
+    "fixture_type_fields_unchanged": true
+  },
+  "raw_local_logs": {
+    "issue101-focused.log": {
+      "path": "/private/tmp/issue101-focused.log",
+      "sha256": "46d65e7ed797c6a789ea941ff540344581e341492a08dd3096f1f1aa3990ac5b"
+    },
+    "issue101-focused-build.log": {
+      "path": "/private/tmp/issue101-focused-build.log",
+      "sha256": "623876da8d80f0b27fa1556273aa1c100975edc500950fdb60e6a23606919548"
+    },
+    "issue101-focused-final.log": {
+      "path": "/private/tmp/issue101-focused-final.log",
+      "sha256": "48bcfef9cf548eb70284d94899a9497cb6aac3504911f0d2089fdc71e4bdbbc8"
+    },
+    "issue101-integrated-lint-production.log": {
+      "path": "/private/tmp/issue101-integrated-lint-production.log",
+      "sha256": "032ff3649566bba895a17fce356f3815a6da26dded2994eb30d02d3a6448ac93"
+    }
+  }
+}

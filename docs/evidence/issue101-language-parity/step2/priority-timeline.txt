@@ -1,0 +1,156 @@
+12-03 11:50:39.687 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN gpu-initialization fallback=PROHIBITED
+12-03 11:50:48.005 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED gpu-initialization fallback=PROHIBITED
+12-03 11:50:48.758 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_HOST_READY
+12-03 11:50:49.176 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q12 state=inputNodePresent elapsedMs=197
+12-03 11:50:49.772 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:50:49.772 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q12 context=sid=1|nid=Q12
+12-03 11:51:01.450 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:51:01.453 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:51:01.453 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:51:01.476 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=FOLLOWUP temperature=0.0
+12-03 11:51:07.279 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:51:07.280 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:51:07.281 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=FOLLOWUP temperature=0.0
+12-03 11:51:07.308 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q12_PARTIAL node=Q12 category=PARTIAL iter=1 classification=SEMANTIC_REVIEW decision=GENERATE missing=[when they are flowering, when they have started producing cobs] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:51:07.308 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q12_PARTIAL
+12-03 11:51:07.310 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q12_PARTIAL
+12-03 11:51:08.011 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q13 state=inputNodePresent elapsedMs=410
+12-03 11:51:08.255 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q13 context=sid=2|nid=Q13
+12-03 11:51:08.256 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:51:16.912 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:51:16.916 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:51:16.916 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:51:16.922 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=FOLLOWUP temperature=0.0
+12-03 11:51:23.464 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:51:23.467 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:51:23.468 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=FOLLOWUP temperature=0.0
+12-03 11:51:23.490 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q13_PARTIAL node=Q13 category=PARTIAL iter=1 classification=SEMANTIC_REVIEW decision=GENERATE missing=[food allocation, livestock feed allocation, sale allocation, other uses allocation] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:51:23.490 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q13_PARTIAL
+12-03 11:51:23.491 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q13_PARTIAL
+12-03 11:51:24.171 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q14b state=inputNodePresent elapsedMs=400
+12-03 11:51:24.407 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q14b context=sid=3|nid=Q14b
+12-03 11:51:24.412 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:51:33.798 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:51:33.801 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:51:33.801 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:51:33.896 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q14b_PARTIAL node=Q14b category=PARTIAL iter=1 classification=MALFORMED_EVAL decision=FAILURE missing=[] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:51:33.897 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q14b_PARTIAL
+12-03 11:51:33.898 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q14b_PARTIAL
+12-03 11:51:34.492 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q15 state=inputNodePresent elapsedMs=400
+12-03 11:51:34.680 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q15 context=sid=4|nid=Q15
+12-03 11:51:34.682 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:51:43.067 21228 21520 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:51:43.071 21228 21520 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:51:43.072 21228 21520 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:51:43.092 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q15_PARTIAL node=Q15 category=PARTIAL iter=1 classification=MALFORMED_EVAL decision=FAILURE missing=[] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:51:43.093 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q15_PARTIAL
+12-03 11:51:43.094 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q15_PARTIAL
+12-03 11:51:43.747 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q11 state=inputNodePresent elapsedMs=382
+12-03 11:51:43.970 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q11 context=sid=5|nid=Q11
+12-03 11:51:43.970 21228 21520 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:51:54.651 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:51:54.654 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:51:54.654 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:51:54.669 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=FOLLOWUP temperature=0.0
+12-03 11:52:00.209 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:52:00.213 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:52:00.214 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=FOLLOWUP temperature=0.0
+12-03 11:52:00.287 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q11_COMPLETE node=Q11 category=COMPLETE iter=1 classification=EXPECTATION_MISMATCH decision=GENERATE missing=[harvest threshold in bags below which respondent and other farmers would decide to change seed] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:52:00.287 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q11_COMPLETE
+12-03 11:52:00.288 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q11_COMPLETE
+12-03 11:52:00.872 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q12 state=inputNodePresent elapsedMs=386
+12-03 11:52:01.079 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q12 context=sid=6|nid=Q12
+12-03 11:52:01.080 21228 21245 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:52:08.957 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:52:08.960 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:52:08.961 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:52:08.994 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q12_COMPLETE node=Q12 category=COMPLETE iter=1 classification=SEMANTIC_REVIEW decision=ACHIEVED missing=[] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:52:08.995 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q12_COMPLETE
+12-03 11:52:08.996 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q12_COMPLETE
+12-03 11:52:09.591 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q13 state=inputNodePresent elapsedMs=369
+12-03 11:52:09.800 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q13 context=sid=7|nid=Q13
+12-03 11:52:09.801 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:52:17.354 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:52:17.357 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:52:17.357 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:52:17.369 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=FOLLOWUP temperature=0.0
+12-03 11:52:22.473 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:52:22.475 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:52:22.476 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=FOLLOWUP temperature=0.0
+12-03 11:52:22.495 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q13_COMPLETE node=Q13 category=COMPLETE iter=1 classification=EXPECTATION_MISMATCH decision=GENERATE missing=[amount allocated for each use] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:52:22.496 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q13_COMPLETE
+12-03 11:52:22.497 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q13_COMPLETE
+12-03 11:52:23.114 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q14b state=inputNodePresent elapsedMs=374
+12-03 11:52:23.357 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q14b context=sid=8|nid=Q14b
+12-03 11:52:23.361 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:52:30.611 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:52:30.614 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:52:30.615 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:52:30.647 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q14b_COMPLETE node=Q14b category=COMPLETE iter=1 classification=PASS decision=ACHIEVED missing=[] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:52:30.648 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q14b_COMPLETE
+12-03 11:52:30.649 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q14b_COMPLETE
+12-03 11:52:31.251 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q15 state=inputNodePresent elapsedMs=376
+12-03 11:52:31.475 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q15 context=sid=9|nid=Q15
+12-03 11:52:31.476 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:52:39.360 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:52:39.363 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:52:39.364 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:52:39.418 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q15_COMPLETE node=Q15 category=COMPLETE iter=1 classification=PASS decision=ACHIEVED missing=[] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:52:39.419 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q15_COMPLETE
+12-03 11:52:39.420 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q15_COMPLETE
+12-03 11:52:40.007 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q11 state=inputNodePresent elapsedMs=376
+12-03 11:52:40.230 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q11 context=sid=10|nid=Q11
+12-03 11:52:40.232 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:52:54.905 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:52:54.908 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:52:54.908 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:52:54.954 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q11_UNHELPFUL node=Q11 category=UNHELPFUL iter=1 classification=MALFORMED_EVAL decision=FAILURE missing=[] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:52:54.955 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q11_UNHELPFUL
+12-03 11:52:54.955 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q11_UNHELPFUL
+12-03 11:52:55.546 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q12 state=inputNodePresent elapsedMs=376
+12-03 11:52:55.769 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q12 context=sid=11|nid=Q12
+12-03 11:52:55.771 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:53:07.292 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:53:07.295 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:53:07.296 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:53:07.308 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=FOLLOWUP temperature=0.0
+12-03 11:53:12.396 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:53:12.399 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:53:12.400 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=FOLLOWUP temperature=0.0
+12-03 11:53:12.424 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q12_UNHELPFUL node=Q12 category=UNHELPFUL iter=1 classification=SEMANTIC_REVIEW decision=GENERATE missing=[when the plants are young, when they are flowering, when they have started producing cobs] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:53:12.425 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q12_UNHELPFUL
+12-03 11:53:12.426 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q12_UNHELPFUL
+12-03 11:53:12.991 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q13 state=inputNodePresent elapsedMs=356
+12-03 11:53:13.213 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q13 context=sid=12|nid=Q13
+12-03 11:53:13.214 21228 21244 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:53:22.973 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:53:22.977 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:53:22.979 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:53:22.986 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=FOLLOWUP temperature=0.0
+12-03 11:53:29.200 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:53:29.204 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:53:29.205 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=FOLLOWUP temperature=0.0
+12-03 11:53:29.223 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q13_UNHELPFUL node=Q13 category=UNHELPFUL iter=1 classification=SEMANTIC_REVIEW decision=GENERATE missing=[factors/criteria used to decide how maize is allocated across food, livestock feed, sale, and other uses] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:53:29.223 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q13_UNHELPFUL
+12-03 11:53:29.225 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q13_UNHELPFUL
+12-03 11:53:29.818 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q14b state=inputNodePresent elapsedMs=377
+12-03 11:53:30.064 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q14b context=sid=13|nid=Q14b
+12-03 11:53:30.066 21228 21522 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:53:39.440 21228 21520 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:53:39.444 21228 21520 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:53:39.445 21228 21520 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:53:39.457 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q14b_UNHELPFUL node=Q14b category=UNHELPFUL iter=1 classification=MALFORMED_EVAL decision=FAILURE missing=[] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:53:39.457 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q14b_UNHELPFUL
+12-03 11:53:39.458 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q14b_UNHELPFUL
+12-03 11:53:40.059 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_UI_READY label=Q15 state=inputNodePresent elapsedMs=387
+12-03 11:53:40.251 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_SUBMITTED node=Q15 context=sid=14|nid=Q15
+12-03 11:53:40.254 21228 21520 I Issue98Runtime: ISSUE98_RUNTIME BEGIN request phase=EVAL temperature=0.0
+12-03 11:53:50.132 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 11:53:50.134 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 11:53:50.135 21228 21246 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED request phase=EVAL temperature=0.0
+12-03 11:53:50.165 21228 21243 I RealLiteRtAiFollowup: REAL_AI_FIXTURE_RESULT fixture=Q15_UNHELPFUL node=Q15 category=UNHELPFUL iter=1 classification=MALFORMED_EVAL decision=FAILURE missing=[] report=/data/user/0/com.negi.survey.local.issue98/files/real_model_test_results/issue101_step2_A0_en_priority_20261203.ndjson
+12-03 11:53:50.166 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN fixture Q15_UNHELPFUL
+12-03 11:53:50.167 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED fixture Q15_UNHELPFUL
+12-03 11:53:50.170 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME BEGIN terminal-cleanup
+12-03 11:53:51.247 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED terminal-cleanup
+12-03 11:53:52.063 21228 21243 I Issue98Runtime: ISSUE98_RUNTIME REUSED terminal-cleanup CONFIRMED

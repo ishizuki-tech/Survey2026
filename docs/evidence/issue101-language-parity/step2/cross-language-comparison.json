@@ -1,0 +1,754 @@
+{
+  "comparison_scope": "Same verified production sources, device, model and native library; different APK hashes, languages, sampling, token budgets and some prompts/catalogs. Historical A0 controls only.",
+  "matched_historical_rows": 22,
+  "matched_distinct_standard_fixture_ids": 11,
+  "additional_swahili": 0,
+  "additional_swahili_reason": "Existing A0 covers meaningful comparisons; no essential identity/fixture gap requiring new Swahili inference.",
+  "comparability_audit_reference": "../step1/cross-language-comparison.json",
+  "limitations": [
+    "English top-K/P/temp/max_tokens=1/0/0/1024; Swahili=64/.95/1/4096 except Q11 EVAL/FOLLOWUP temp=0/.3.",
+    "Q11/Q12/Q13 instructions differ, and Q13 English lacks Swahili allocation_decision_criterion catalog.",
+    "Q09 COMPLETE plant-damage percentage does not specify lost bags; preserve ambiguous original expectation. Q11/Q08 units and threshold inference, Q14b sometimes frequency also need careful review.",
+    "Only independent first-turn scenarios; no answered-second-turn acceptance or intrinsic-language-capability causality claim.",
+    "Historical repetitions are not independent matched English replicates; no statistically reliable failure rates."
+  ],
+  "rows": [
+    {
+      "fixtureId": "Q14b_COMPLETE",
+      "historical_issue": "98",
+      "historical_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "ACHIEVED",
+      "sw_actual": "ACHIEVED",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 10270,
+      "sw_followup_ms": null,
+      "en_actual": "ACHIEVED",
+      "en_raw_missing": [],
+      "en_canonical_missing": [],
+      "en_followup": null,
+      "en_eval_ms": 7902,
+      "en_followup_ms": null,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q15_COMPLETE",
+      "historical_issue": "98",
+      "historical_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "ACHIEVED",
+      "sw_actual": "ACHIEVED",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 8883,
+      "sw_followup_ms": null,
+      "en_actual": "ACHIEVED",
+      "en_raw_missing": [],
+      "en_canonical_missing": [],
+      "en_followup": null,
+      "en_eval_ms": 8539,
+      "en_followup_ms": null,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q14b_PARTIAL_ANIMALS",
+      "historical_issue": "98",
+      "historical_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": false,
+      "unmatched_reason": "Additional component-specific partial is not equivalent to generic Q14b_PARTIAL and is outside the executed 30-case matrix.",
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "ACHIEVED",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 8083,
+      "sw_followup_ms": null,
+      "en_actual": null,
+      "en_raw_missing": null,
+      "en_canonical_missing": null,
+      "en_followup": null,
+      "en_eval_ms": null,
+      "en_followup_ms": null,
+      "production_decision_agreement": null
+    },
+    {
+      "fixtureId": "Q14b_PARTIAL_FREQUENCY",
+      "historical_issue": "98",
+      "historical_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": false,
+      "unmatched_reason": "Additional component-specific partial is not equivalent to generic Q14b_PARTIAL and is outside the executed 30-case matrix.",
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "ACHIEVED",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 8003,
+      "sw_followup_ms": null,
+      "en_actual": null,
+      "en_raw_missing": null,
+      "en_canonical_missing": null,
+      "en_followup": null,
+      "en_eval_ms": null,
+      "en_followup_ms": null,
+      "production_decision_agreement": null
+    },
+    {
+      "fixtureId": "Q15_PARTIAL",
+      "historical_issue": "98",
+      "historical_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "source_reason"
+      ],
+      "sw_canonical_missing": [
+        "source_reason"
+      ],
+      "sw_rawFollowup": "Una mapendeleo ya kununuzia mbegu za mahindi meupe ambapo?",
+      "sw_eval_ms": 9250,
+      "sw_followup_ms": 14859,
+      "en_actual": "FAILURE",
+      "en_raw_missing": [
+        "reason for preferring shop"
+      ],
+      "en_canonical_missing": [],
+      "en_followup": null,
+      "en_eval_ms": 8990,
+      "en_followup_ms": null,
+      "production_decision_agreement": false
+    },
+    {
+      "fixtureId": "Q15_PARTIAL_REASON",
+      "historical_issue": "98",
+      "historical_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": false,
+      "unmatched_reason": "Additional component-specific partial is not equivalent to generic Q14b_PARTIAL and is outside the executed 30-case matrix.",
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "ACHIEVED",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 8675,
+      "sw_followup_ms": null,
+      "en_actual": null,
+      "en_raw_missing": null,
+      "en_canonical_missing": null,
+      "en_followup": null,
+      "en_eval_ms": null,
+      "en_followup_ms": null,
+      "production_decision_agreement": null
+    },
+    {
+      "fixtureId": "Q14b_UNHELPFUL",
+      "historical_issue": "98",
+      "historical_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "animals",
+        "feeding_frequency"
+      ],
+      "sw_canonical_missing": [
+        "animals",
+        "feeding_frequency"
+      ],
+      "sw_rawFollowup": "Mifugo gani hulishwa mahindi meupe mara ngapi?",
+      "sw_eval_ms": 9741,
+      "sw_followup_ms": 14600,
+      "en_actual": "FAILURE",
+      "en_raw_missing": [
+        "Which animals receive white maize",
+        "How often white maize is fed"
+      ],
+      "en_canonical_missing": [],
+      "en_followup": null,
+      "en_eval_ms": 10010,
+      "en_followup_ms": null,
+      "production_decision_agreement": false
+    },
+    {
+      "fixtureId": "Q15_UNHELPFUL",
+      "historical_issue": "98",
+      "historical_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "seed_source",
+        "source_reason"
+      ],
+      "sw_canonical_missing": [
+        "seed_source",
+        "source_reason"
+      ],
+      "sw_rawFollowup": "Mbegu za mahindi meupe unapazwa wapi na unalipenda chanzo hicho kwa nini?",
+      "sw_eval_ms": 9759,
+      "sw_followup_ms": 16078,
+      "en_actual": "FAILURE",
+      "en_raw_missing": [
+        "Usual source of white maize seed",
+        "Reason for preferring that source"
+      ],
+      "en_canonical_missing": [],
+      "en_followup": null,
+      "en_eval_ms": 10486,
+      "en_followup_ms": null,
+      "production_decision_agreement": false
+    },
+    {
+      "fixtureId": "Q14b_UNHELPFUL_REPEAT",
+      "historical_issue": "98",
+      "historical_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "animals",
+        "feeding_frequency"
+      ],
+      "sw_canonical_missing": [
+        "animals",
+        "feeding_frequency"
+      ],
+      "sw_rawFollowup": "Mifugo gani hulishwa mahindi meupe mara ngapi?",
+      "sw_eval_ms": 9677,
+      "sw_followup_ms": 14573,
+      "en_actual": "FAILURE",
+      "en_raw_missing": [
+        "Which animals receive white maize",
+        "How often white maize is fed"
+      ],
+      "en_canonical_missing": [],
+      "en_followup": null,
+      "en_eval_ms": 10010,
+      "en_followup_ms": null,
+      "production_decision_agreement": false
+    },
+    {
+      "fixtureId": "Q15_UNHELPFUL_REPEAT",
+      "historical_issue": "98",
+      "historical_file": "docs/evidence/issue98-infrastructure/step3/A0-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "seed_source",
+        "source_reason"
+      ],
+      "sw_canonical_missing": [
+        "seed_source",
+        "source_reason"
+      ],
+      "sw_rawFollowup": "Mbegu za mahindi meupe unapazwa wapi na unalipenda chanzo hicho kwa nini?",
+      "sw_eval_ms": 9714,
+      "sw_followup_ms": 16012,
+      "en_actual": "FAILURE",
+      "en_raw_missing": [
+        "Usual source of white maize seed",
+        "Reason for preferring that source"
+      ],
+      "en_canonical_missing": [],
+      "en_followup": null,
+      "en_eval_ms": 10486,
+      "en_followup_ms": null,
+      "production_decision_agreement": false
+    },
+    {
+      "fixtureId": "Q12_PARTIAL",
+      "historical_issue": "99",
+      "historical_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "sw_canonical_missing": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "sw_rawFollowup": "Ukame huharibu mahindi yako wakati nini zaidi?",
+      "sw_eval_ms": 13541,
+      "sw_followup_ms": 18582,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "when they are flowering",
+        "when they have started producing cobs"
+      ],
+      "en_canonical_missing": [
+        "when they are flowering",
+        "when they have started producing cobs"
+      ],
+      "en_followup": "When does drought cause the most damage to your maize plants: during early growth, flowering, cob formation, or another stage?",
+      "en_eval_ms": 12514,
+      "en_followup_ms": 18314,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q13_COMPLETE",
+      "historical_issue": "99",
+      "historical_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "ACHIEVED",
+      "sw_actual": "ACHIEVED",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 9260,
+      "sw_followup_ms": null,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "amount allocated for each use"
+      ],
+      "en_canonical_missing": [
+        "amount allocated for each use"
+      ],
+      "en_followup": "Could you please specify the approximate amounts allocated to food, livestock feed, and sale of maize after harvest?",
+      "en_eval_ms": 8180,
+      "en_followup_ms": 13264,
+      "production_decision_agreement": false
+    },
+    {
+      "fixtureId": "Q12_PARTIAL",
+      "historical_issue": "99",
+      "historical_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "historical_iteration": 2,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "sw_canonical_missing": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "sw_rawFollowup": "Ukame huharibu mahindi yako wakati nini zaidi?",
+      "sw_eval_ms": 11375,
+      "sw_followup_ms": 15920,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "when they are flowering",
+        "when they have started producing cobs"
+      ],
+      "en_canonical_missing": [
+        "when they are flowering",
+        "when they have started producing cobs"
+      ],
+      "en_followup": "When does drought cause the most damage to your maize plants: during early growth, flowering, cob formation, or another stage?",
+      "en_eval_ms": 12514,
+      "en_followup_ms": 18314,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q13_COMPLETE",
+      "historical_issue": "99",
+      "historical_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "historical_iteration": 2,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "ACHIEVED",
+      "sw_actual": "ACHIEVED",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 8928,
+      "sw_followup_ms": null,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "amount allocated for each use"
+      ],
+      "en_canonical_missing": [
+        "amount allocated for each use"
+      ],
+      "en_followup": "Could you please specify the approximate amounts allocated to food, livestock feed, and sale of maize after harvest?",
+      "en_eval_ms": 8180,
+      "en_followup_ms": 13264,
+      "production_decision_agreement": false
+    },
+    {
+      "fixtureId": "Q12_PARTIAL",
+      "historical_issue": "99",
+      "historical_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "historical_iteration": 3,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "sw_canonical_missing": [
+        "hatua ya ukuaji wa mahindi"
+      ],
+      "sw_rawFollowup": "Ukame huharibu mahindi yako wakati nini zaidi?",
+      "sw_eval_ms": 11356,
+      "sw_followup_ms": 15919,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "when they are flowering",
+        "when they have started producing cobs"
+      ],
+      "en_canonical_missing": [
+        "when they are flowering",
+        "when they have started producing cobs"
+      ],
+      "en_followup": "When does drought cause the most damage to your maize plants: during early growth, flowering, cob formation, or another stage?",
+      "en_eval_ms": 12514,
+      "en_followup_ms": 18314,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q13_COMPLETE",
+      "historical_issue": "99",
+      "historical_file": "docs/evidence/issue99-semantic-eval/step1/A0-primary-results.ndjson",
+      "historical_iteration": 3,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "ACHIEVED",
+      "sw_actual": "ACHIEVED",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 8895,
+      "sw_followup_ms": null,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "amount allocated for each use"
+      ],
+      "en_canonical_missing": [
+        "amount allocated for each use"
+      ],
+      "en_followup": "Could you please specify the approximate amounts allocated to food, livestock feed, and sale of maize after harvest?",
+      "en_eval_ms": 8180,
+      "en_followup_ms": 13264,
+      "production_decision_agreement": false
+    },
+    {
+      "fixtureId": "Q13_PARTIAL",
+      "historical_issue": "99",
+      "historical_file": "docs/evidence/issue99-semantic-eval/step1/A0-controls-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_canonical_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_rawFollowup": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+      "sw_eval_ms": 12336,
+      "sw_followup_ms": 18641,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "food allocation",
+        "livestock feed allocation",
+        "sale allocation",
+        "other uses allocation"
+      ],
+      "en_canonical_missing": [
+        "food allocation",
+        "livestock feed allocation",
+        "sale allocation",
+        "other uses allocation"
+      ],
+      "en_followup": "Could you please describe the specific criteria or methods you use to determine the maize allocation for food, livestock feed, sale, and other uses after harvest?",
+      "en_eval_ms": 9324,
+      "en_followup_ms": 15877,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q12_COMPLETE",
+      "historical_issue": "99",
+      "historical_file": "docs/evidence/issue99-semantic-eval/step1/A0-controls-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "ACHIEVED",
+      "sw_actual": "ACHIEVED",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 9547,
+      "sw_followup_ms": null,
+      "en_actual": "ACHIEVED",
+      "en_raw_missing": [],
+      "en_canonical_missing": [],
+      "en_followup": null,
+      "en_eval_ms": 8503,
+      "en_followup_ms": null,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q12_UNHELPFUL",
+      "historical_issue": "99",
+      "historical_file": "docs/evidence/issue99-semantic-eval/step1/A0-controls-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "FAILURE",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 9874,
+      "sw_followup_ms": null,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "when the plants are young",
+        "when they are flowering",
+        "when they have started producing cobs"
+      ],
+      "en_canonical_missing": [
+        "when the plants are young",
+        "when they are flowering",
+        "when they have started producing cobs"
+      ],
+      "en_followup": "When does drought cause the most maize damage: young plants, flowering, cob formation, or another stage?",
+      "en_eval_ms": 12150,
+      "en_followup_ms": 17236,
+      "production_decision_agreement": false
+    },
+    {
+      "fixtureId": "Q13_UNHELPFUL",
+      "historical_issue": "99",
+      "historical_file": "docs/evidence/issue99-semantic-eval/step1/A0-controls-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_canonical_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_rawFollowup": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+      "sw_eval_ms": 9897,
+      "sw_followup_ms": 15508,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "factors/criteria used to decide how maize is allocated across food, livestock feed, sale, and other uses"
+      ],
+      "en_canonical_missing": [
+        "factors/criteria used to decide how maize is allocated across food, livestock feed, sale, and other uses"
+      ],
+      "en_followup": "Could you please describe the specific criteria you use to determine the maize allocation for food, livestock feed, sales, and other purposes after harvest?",
+      "en_eval_ms": 10354,
+      "en_followup_ms": 16579,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q13_PARTIAL",
+      "historical_issue": "100",
+      "historical_file": "docs/evidence/issue100-followup-quality/step1/A0-primary-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_canonical_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_rawFollowup": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+      "sw_eval_ms": 12206,
+      "sw_followup_ms": 18276,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "food allocation",
+        "livestock feed allocation",
+        "sale allocation",
+        "other uses allocation"
+      ],
+      "en_canonical_missing": [
+        "food allocation",
+        "livestock feed allocation",
+        "sale allocation",
+        "other uses allocation"
+      ],
+      "en_followup": "Could you please describe the specific criteria or methods you use to determine the maize allocation for food, livestock feed, sale, and other uses after harvest?",
+      "en_eval_ms": 9324,
+      "en_followup_ms": 15877,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q13_UNHELPFUL",
+      "historical_issue": "100",
+      "historical_file": "docs/evidence/issue100-followup-quality/step1/A0-primary-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_canonical_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_rawFollowup": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+      "sw_eval_ms": 9809,
+      "sw_followup_ms": 15482,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "factors/criteria used to decide how maize is allocated across food, livestock feed, sale, and other uses"
+      ],
+      "en_canonical_missing": [
+        "factors/criteria used to decide how maize is allocated across food, livestock feed, sale, and other uses"
+      ],
+      "en_followup": "Could you please describe the specific criteria you use to determine the maize allocation for food, livestock feed, sales, and other purposes after harvest?",
+      "en_eval_ms": 10354,
+      "en_followup_ms": 16579,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q13_PARTIAL",
+      "historical_issue": "100",
+      "historical_file": "docs/evidence/issue100-followup-quality/step1/A0-primary-results.ndjson",
+      "historical_iteration": 2,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_canonical_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_rawFollowup": "Una muda gani kuamua kiasi gani cha mahindi kutumia kwa chakula?",
+      "sw_eval_ms": 9825,
+      "sw_followup_ms": 15519,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "food allocation",
+        "livestock feed allocation",
+        "sale allocation",
+        "other uses allocation"
+      ],
+      "en_canonical_missing": [
+        "food allocation",
+        "livestock feed allocation",
+        "sale allocation",
+        "other uses allocation"
+      ],
+      "en_followup": "Could you please describe the specific criteria or methods you use to determine the maize allocation for food, livestock feed, sale, and other uses after harvest?",
+      "en_eval_ms": 9324,
+      "en_followup_ms": 15877,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q13_UNHELPFUL",
+      "historical_issue": "100",
+      "historical_file": "docs/evidence/issue100-followup-quality/step1/A0-primary-results.ndjson",
+      "historical_iteration": 2,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "GENERATE",
+      "sw_actual": "GENERATE",
+      "sw_raw_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_canonical_missing": [
+        "allocation_decision_criterion"
+      ],
+      "sw_rawFollowup": "Unaangalia kitu gani kutumia kukagua mahindi mara tu baada ya kuvuna?",
+      "sw_eval_ms": 9836,
+      "sw_followup_ms": 15379,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "factors/criteria used to decide how maize is allocated across food, livestock feed, sale, and other uses"
+      ],
+      "en_canonical_missing": [
+        "factors/criteria used to decide how maize is allocated across food, livestock feed, sale, and other uses"
+      ],
+      "en_followup": "Could you please describe the specific criteria you use to determine the maize allocation for food, livestock feed, sales, and other purposes after harvest?",
+      "en_eval_ms": 10354,
+      "en_followup_ms": 16579,
+      "production_decision_agreement": true
+    },
+    {
+      "fixtureId": "Q13_COMPLETE",
+      "historical_issue": "100",
+      "historical_file": "docs/evidence/issue100-followup-quality/step1/A0-control-results.ndjson",
+      "historical_iteration": 1,
+      "comparison_type": "Historical production configuration observation; not contemporaneous matched experiment",
+      "english_fixture_available": true,
+      "unmatched_reason": null,
+      "expectedPolicyDecision": "ACHIEVED",
+      "sw_actual": "ACHIEVED",
+      "sw_raw_missing": [],
+      "sw_canonical_missing": [],
+      "sw_rawFollowup": null,
+      "sw_eval_ms": 11252,
+      "sw_followup_ms": null,
+      "en_actual": "GENERATE",
+      "en_raw_missing": [
+        "amount allocated for each use"
+      ],
+      "en_canonical_missing": [
+        "amount allocated for each use"
+      ],
+      "en_followup": "Could you please specify the approximate amounts allocated to food, livestock feed, and sale of maize after harvest?",
+      "en_eval_ms": 8180,
+      "en_followup_ms": 13264,
+      "production_decision_agreement": false
+    }
+  ]
+}

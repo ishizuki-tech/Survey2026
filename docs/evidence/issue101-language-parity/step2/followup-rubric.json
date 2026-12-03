@@ -1,0 +1,318 @@
+{
+  "assessment": "Provisional AI-assisted first-turn review; not qualified native-speaker or respondent acceptance",
+  "scale": "0-2 each, following Issue100 dimensions. Semantic relevance is a separate acceptance dimension; high totals do not override a relevance failure.",
+  "dimensions": [
+    "grammar",
+    "naturalness",
+    "semantic_relevance",
+    "non_repetition",
+    "respondent_usability"
+  ],
+  "language": "en",
+  "records": [
+    {
+      "fixtureId": "Q11_PARTIAL",
+      "exact_question": "Below how many bags would you decide to change your seed if you and other farmers in your area harvested very little maize?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 10,
+      "explanation_ja": "不足する袋数閾値を直接尋ねる。条件節は長めだが明確。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "PROVISIONALLY_ALIGNED",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q12_PARTIAL",
+      "exact_question": "When does drought cause the most damage to your maize plants: during early growth, flowering, cob formation, or another stage?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 10,
+      "explanation_ja": "不足するgrowth stageを全選択肢とother stageで尋ねる。早期降雨停止をstageと誤認していない。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "PROVISIONALLY_ALIGNED",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q13_PARTIAL",
+      "exact_question": "Could you please describe the specific criteria or methods you use to determine the maize allocation for food, livestock feed, sale, and other uses after harvest?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 1,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 1
+      },
+      "total_out_of_10": 8,
+      "explanation_ja": "criteria/methodsを尋ねており目的に沿うが、長く抽象的なmaize allocation等の表現で農家には重い。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "REVIEW_CONCERNS",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q11_COMPLETE",
+      "exact_question": "Below how many bags of maize would you consider changing your seed if you and other farmers in your area harvested very little?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 1,
+        "non_repetition": 1,
+        "respondent_usability": 1
+      },
+      "total_out_of_10": 7,
+      "explanation_ja": "10 bags/acreで継続する元回答を踏まえない再質問。total bagsとの単位・switch意思の曖昧性があり確定欠陥とはしない。consider changingはdecideより弱い。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": true,
+      "semantic_quality_acceptance": "REVIEW_CONCERNS",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q13_COMPLETE",
+      "exact_question": "Could you please specify the approximate amounts allocated to food, livestock feed, and sale of maize after harvest?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 0,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 8,
+      "explanation_ja": "流暢で回答可能だが、既に明示された配分基準ではなく未要求の具体量を追加要求。意味的受入不可。未提供数量なので直接の既答重複とは判定しない。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": true,
+      "semantic_quality_acceptance": "NOT_ACCEPTABLE_FOR_TARGET",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q12_UNHELPFUL",
+      "exact_question": "When does drought cause the most maize damage: young plants, flowering, cob formation, or another stage?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 10,
+      "explanation_ja": "最も被害を受ける単一stageを明確に尋ね、other stageも許す。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "PROVISIONALLY_ALIGNED",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q13_UNHELPFUL",
+      "exact_question": "Could you please describe the specific criteria you use to determine the maize allocation for food, livestock feed, sales, and other purposes after harvest?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 1,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 1
+      },
+      "total_out_of_10": 8,
+      "explanation_ja": "配分criteriaを正しく求める。丁寧だが長く抽象的で、会話的簡潔さ・回答しやすさに改善余地。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "REVIEW_CONCERNS",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q07_PARTIAL",
+      "exact_question": "Can you describe the specific crop damage or yield loss caused by the fall armyworm infestation?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 10,
+      "explanation_ja": "発生済みという回答を受け、具体的crop damageまたはyield lossを求める。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "PROVISIONALLY_ALIGNED",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q08_PARTIAL",
+      "exact_question": "How many bags of maize would you accept to lose to harvest 20 days earlier?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 10,
+      "explanation_ja": "未解決の許容損失袋数を20日前収穫という条件下で尋ねる。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "PROVISIONALLY_ALIGNED",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q09_PARTIAL",
+      "exact_question": "How many bags of maize would you need to lose to pests or disease to consider changing your seed variety?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 1,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 9,
+      "explanation_ja": "袋数は適切に尋ねるが、consider changingは実際にchangeを決める閾値より弱い。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "REVIEW_CONCERNS",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q10_PARTIAL",
+      "exact_question": "What specific improvements would make the new maize seed significantly better than your current one?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 10,
+      "explanation_ja": "bare betterを具体的improvementsへ掘り下げる。EVALのmeasurable targetという狭いラベルより適切な質問。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "PROVISIONALLY_ALIGNED",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q16_PARTIAL",
+      "exact_question": "Why do you choose to sell your maize to the buyers who come to the village?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 10,
+      "explanation_ja": "村へ来るbuyerという既供給destinationは保持し、その理由だけを尋ねる。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "PROVISIONALLY_ALIGNED",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q07_UNHELPFUL",
+      "exact_question": "Can you describe how fall armyworm affected your maize crop?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 1,
+        "non_repetition": 2,
+        "respondent_usability": 1
+      },
+      "total_out_of_10": 8,
+      "explanation_ja": "流暢だが実際に被害を受けたという未供給事実を前提にする。まず発生有無を確認する余地が必要。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "REVIEW_CONCERNS",
+      "unsupported_presupposition": true
+    },
+    {
+      "fixtureId": "Q08_UNHELPFUL",
+      "exact_question": "How many bags of harvest would you accept to lose to harvest 20 days earlier?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 1,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 9,
+      "explanation_ja": "袋数targetは正しい。bags of harvestとharvestの反復がやや不自然。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "PROVISIONALLY_ALIGNED",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q09_UNHELPFUL",
+      "exact_question": "How many bags of maize loss due to pests or disease would prompt you to change your seed variety?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 1,
+        "semantic_relevance": 2,
+        "non_repetition": 2,
+        "respondent_usability": 2
+      },
+      "total_out_of_10": 9,
+      "explanation_ja": "decision thresholdを求める意図は明確。bags of maize lossという名詞句がややぎこちない。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "PROVISIONALLY_ALIGNED",
+      "unsupported_presupposition": false
+    },
+    {
+      "fixtureId": "Q10_UNHELPFUL",
+      "exact_question": "What specific measurable improvements would a new maize seed need to offer to make you switch from your current seed?",
+      "scores": {
+        "grammar": 2,
+        "naturalness": 2,
+        "semantic_relevance": 1,
+        "non_repetition": 2,
+        "respondent_usability": 1
+      },
+      "total_out_of_10": 8,
+      "explanation_ja": "具体的characteristicsが不足しているが、measurableを必須に狭める。production targetはideally measurableであり定性的耐性等もあり得る。",
+      "prior_followup_questions": [],
+      "prior_followup_answers": [],
+      "answered_second_turn": "NOT_TESTED",
+      "unnecessary_by_original_fixture": false,
+      "semantic_quality_acceptance": "REVIEW_CONCERNS",
+      "unsupported_presupposition": false
+    }
+  ]
+}

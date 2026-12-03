@@ -1,0 +1,58 @@
+{
+  "requested_date": "2026-12-03",
+  "pre_interruption": {
+    "host_script_stopped_before_instrumentation": true,
+    "reason": "Host missing-result preflight compared adb ls stdout to empty bytes; remote ls error is stdout, triggering assertion. Replaced by test -e return-code check.",
+    "issue101_existing_results": 0,
+    "host_active_experiment_processes": 0,
+    "target_app_processes": 0,
+    "latest_prior_runtime_cleanup": "CONFIRMED and REUSED; prior Issue100 run, not a new Issue101 result",
+    "completed_gradle_reused": true,
+    "completed_deterministic_instrumentation_reused": true
+  },
+  "new_attempt": {
+    "runId": "issue101_step1_A0_en_priority_20261203",
+    "fixture_attempts": 1,
+    "planned_priority_fixtures": 15,
+    "maximum_english_initial_evaluations": 30,
+    "native_eval_requests": 0,
+    "native_followup_requests": 0,
+    "native_reevaluation_requests": 0,
+    "native_completion_events": 0,
+    "completed_semantic_fixtures": 0,
+    "stop_reason": "UI composer unavailable before submission; no Compose hierarchy found; 15000 ms UI wait timeout, harness RUNTIME_ERROR",
+    "evalTimedOut_flag": false,
+    "flag_explanation": "Flag refers to model-step timeout; this failure occurred before a model step. evalError stores the fixture-level UI error.",
+    "cleanup_confirmed": true,
+    "cleanup_reused": true,
+    "automatic_retry": false,
+    "additional_inference_stopped": true,
+    "postrun_target_app_pid_absent": true,
+    "cached_test_apk_activity_process_observed": true,
+    "cached_process_note": "Test APK has a cached activity process; no active instrumentation or target runtime process observed. Not treated as an active experiment."
+  },
+  "raw_integrity": {
+    "local_matches_device_sha256": "c9871cf547d541ac87330ca593345f0204fbc98466a81c07c581fcf6d75b976e",
+    "runtime_is_appended_slice_only": true,
+    "logcat_task_filtered_sha256": "8451529ada4b29fd772d54c794f409fbccff73b2063fa074fcdf9f1b11d62dd9"
+  },
+  "observed_wall_ms": {
+    "gpu_initialization": 11771,
+    "ui_wait_reported": 18324,
+    "configured_ui_wait": 15000,
+    "instrumentation_total": 44389,
+    "cleanup": 1624
+  },
+  "latency_caveats": [
+    "No EVAL or FOLLOWUP latency is available. null means unavailable, not zero.",
+    "Failed-record overallElapsedMs=0 is a failure-construction placeholder, not a measured zero-duration fixture.",
+    "GPU/cleanup wall timings derived from filtered logcat timestamps; not performance benchmarks."
+  ],
+  "safety_observations": [
+    "GPU initialization confirmed with fallback prohibited.",
+    "No EVAL/FOLLOWUP request or model output; native inference termination is not applicable.",
+    "Strict guard stopped on the first fixture failure. Single terminal cleanup confirmed, afterClass reused it.",
+    "No CPU fallback or native crash observed in captured task-filtered logcat. UI failure root cause is unproven.",
+    "No Whisper, model replacement, production application data replacement, prompt or sampling modification."
+  ]
+}
