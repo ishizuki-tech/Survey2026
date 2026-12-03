@@ -1,0 +1,12 @@
+{
+  "original_branch": "codex/issue-100-followup-quality",
+  "branch_slug": "codex-issue-100-followup-quality",
+  "commit_sha": "ec4f7fa46b43140f4339c357822c6150461f909f",
+  "short_sha": "ec4f7fa",
+  "apk_name": "Survey2026-codex-issue-100-followup-quality-ec4f7fa.apk",
+  "apk_sha256": "848b92dfc252fb11a035bb0b890ebdb0e2fd47ace18e69bbfd4d19b347fd42ec",
+  "apk_download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/branch-preview-codex-issue-100-followup-quality-ec4f7fa-run-240/Survey2026-codex-issue-100-followup-quality-ec4f7fa.apk",
+  "page_url": "https://ishizuki-tech.github.io/Survey2026/codex-issue-100-followup-quality/",
+  "run_url": "https://github.com/ishizuki-tech/Survey2026/actions/runs/47004928075",
+  "generated_utc": "2026-12-03T00:45:25Z"
+}
