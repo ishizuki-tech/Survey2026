@@ -1,0 +1,17 @@
+{
+  "logs": [
+    {
+      "path": "/private/tmp/component3-focused-build.log",
+      "sha256": "72732cd41ed61f810add9c61241bae6db5c55569603efc3ec37cd11298cb879b"
+    },
+    {
+      "path": "/private/tmp/component3-integrated-validation.log",
+      "sha256": "e88f5e759d2c561b38859734c5a2af590da15bfb74f89bcc964b6a485f49a90f"
+    },
+    {
+      "path": "/private/tmp/component3-corrected-validation.log",
+      "sha256": "4298e68c9c68746ffaa6d06dd027c60a9501a4080717a47cce8e27f71ebebed6"
+    }
+  ],
+  "excerptNote": "Focused build tail only has line-end whitespace normalized for diff checks. Original host logs and all raw inference/instrumentation/runtime files are unmodified."
+}

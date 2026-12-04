@@ -1,0 +1,19 @@
+{
+  "serial": "55191JEBF03764",
+  "model": "Pixel 9a",
+  "android": "16",
+  "api": "36",
+  "fingerprint": "google/tegu/tegu:16/CP1A.260305.018/14887507:user/release-keys",
+  "stayAwakeSetting": "15",
+  "windowPolicy": "WINDOW MANAGER POLICY STATE (dumpsys window policy)\n    mSafeMode=false mSystemReady=true mSystemBooted=true\n    mCameraLensCoverState=CAMERA_LENS_COVER_ABSENT\n    mWakeGestureEnabledSetting=true\n    mUiMode=UI_MODE_TYPE_NORMALmEnableCarDockHomeCapture=false\n    mLidKeyboardAccessibility=0 mLidNavigationAccessibility=0 getLidBehavior=LID_BEHAVIOR_NONE\n    mLongPressOnBackBehavior=LONG_PRESS_BACK_NOTHING\n    mLongPressOnHomeBehavior=LONG_PRESS_HOME_ASSIST\n    mDoubleTapOnHomeBehavior=DOUBLE_TAP_HOME_NOTHING\n    mShortPressOnPowerBehavior=7\n    mLongPressOnPowerBehavior=LONG_PRESS_POWER_ASSISTANT\n    mLongPressOnPowerAssistantTimeoutMs=500\n    mVeryLongPressOnPowerBehavior=VERY_LONG_PRESS_POWER_NOTHING\n    mDoublePressOnPowerBehavior=MULTI_PRESS_POWER_NOTHING\n    mTriplePressOnPowerBehavior=MULTI_PRESS_POWER_NOTHING\n    mSupportShortPressPowerWhenDefaultDisplayOn=false\n        mShortPressOnSleepBehavior=SHORT_PRESS_SLEEP_GO_TO_SLEEP\n    mShortPressOnWindowBehavior=SHORT_PRESS_WINDOW_PICTURE_IN_PICTURE\n    mShortPressOnStemPrimaryBehavior=SHORT_PRESS_PRIMARY_NOTHING\n    mDoublePressOnStemPrimaryBehavior=DOUBLE_PRESS_PRIMARY_NOTHING\n    mTriplePressOnStemPrimaryBehavior=TRIPLE_PRESS_PRIMARY_NOTHING\n    mLongPressOnStemPrimaryBehavior=LONG_PRESS_PRIMARY_NOTHING\n    mAllowStartActivityForLongPressOnPowerDuringSetup=false\n    mHasSoftInput=true\n    mDismissImeOnBackKeyPressed=false mIncallPowerBehavior=sleep\n    mIncallBackBehavior=<nothing> mEndcallBehavior=sleep\n    mDisplayHomeButtonHandlers=\n    mKeyguardOccluded=false mKeyguardOccludedChanged=false mPendingKeyguardOccluded=false\n    mAllowLockscreenWhenOnDisplays=false mLockScreenTimeout=1800000 mLockScreenTimerActive=false\n    mKidsModeEnabled=false\n    mKeyMapping.size=0\n    SingleKey rules:\n      KeyCode=KEYCODE_POWER, LongPress=true, VeryLongPress=false, MaxMultiPressCount=1\n      KeyCode=KEYCODE_STYLUS_BUTTON_TAIL, LongPress=false, VeryLongPress=false, MaxMultiPressCount=2\n    Deferred key action executor:\n      empty\n    WakeGestureListener\n      mTriggerRequested=false\n      mSensor=null\n    KeyguardServiceDelegate\n      showing=false\n      inputRestricted=false\n      occluded=false\n      secure=true\n      dreaming=false\n      systemIsReady=true\n      deviceHasKeyguard=true\n      enabled=true\n      offReason=OFF_BECAUSE_OF_TIMEOUT\n      currentUser=-10000\n      bootCompleted=true\n      screenState=SCREEN_STATE_ON\n      interactiveState=INTERACTIVE_STATE_AWAKE\n      KeyguardStateMonitor\n        mIsShowing=false\n        mSimSecure=false\n        mInputRestricted=false\n        mTrusted=false\n        mCurrentUserId=0\n    Looper state:\n      Looper (android.ui, tid 22) {a1751b4}\n        (MessageQueue is using DeliQueue implementation)\n        (Total messages: 0, polling=true, quitting=false)",
+  "installed": {
+    "com.negi.survey.local.issue98": {
+      "path": "/data/app/~~sxVxPb3uxianNhY2lZ6lBg==/com.negi.survey.local.issue98-elq-JEa1Z9NG1P8lCm6e3Q==/base.apk",
+      "sha256": "c902599653f3326bfd8781f2a3b8487c080ceaddaf55e36e857b883ad5e8181a"
+    },
+    "com.negi.survey.local.issue98.test": {
+      "path": "/data/app/~~Mh56kCtfLzhrsj7fFKJWwA==/com.negi.survey.local.issue98.test-Otb1h8M1fqGnACvcfi4Ihg==/base.apk",
+      "sha256": "30007bcb4dcf50a960308af98cc10b287fbdc6a3786b9c4dd52efc096704948d"
+    }
+  }
+}

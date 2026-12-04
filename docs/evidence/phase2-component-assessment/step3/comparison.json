@@ -1,0 +1,765 @@
+{
+  "experimentValid": false,
+  "validMatchedPairs": 0,
+  "excludedPrimaryCalls": 24,
+  "inputViolations": [
+    {
+      "arm": "A1",
+      "language": "sw",
+      "fixture": "Q14b_PARTIAL_ANIMALS",
+      "expectedQuestion": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "sw",
+      "fixture": "Q14b_PARTIAL_FREQUENCY",
+      "expectedQuestion": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "sw",
+      "fixture": "Q15_PARTIAL_REASON",
+      "expectedQuestion": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "sw",
+      "fixture": "Q14b_COMPLETE",
+      "expectedQuestion": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "sw",
+      "fixture": "Q14b_PARTIAL_ANIMALS",
+      "expectedQuestion": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "sw",
+      "fixture": "Q14b_PARTIAL_FREQUENCY",
+      "expectedQuestion": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "sw",
+      "fixture": "Q15_PARTIAL_REASON",
+      "expectedQuestion": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "sw",
+      "fixture": "Q14b_COMPLETE",
+      "expectedQuestion": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "en",
+      "fixture": "Q14b_PARTIAL",
+      "expectedQuestion": "Which animals do you feed white maize, and how often?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "en",
+      "fixture": "Q15_PARTIAL",
+      "expectedQuestion": "Where do you usually get your white maize seed, and why do you like getting it from there?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "en",
+      "fixture": "Q14b_COMPLETE",
+      "expectedQuestion": "Which animals do you feed white maize, and how often?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "en",
+      "fixture": "Q15_COMPLETE",
+      "expectedQuestion": "Where do you usually get your white maize seed, and why do you like getting it from there?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "en",
+      "fixture": "Q14b_PARTIAL",
+      "expectedQuestion": "Which animals do you feed white maize, and how often?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "en",
+      "fixture": "Q15_PARTIAL",
+      "expectedQuestion": "Where do you usually get your white maize seed, and why do you like getting it from there?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "en",
+      "fixture": "Q14b_COMPLETE",
+      "expectedQuestion": "Which animals do you feed white maize, and how often?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "en",
+      "fixture": "Q15_COMPLETE",
+      "expectedQuestion": "Where do you usually get your white maize seed, and why do you like getting it from there?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "sw",
+      "fixture": "Q15_PARTIAL",
+      "expectedQuestion": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "sw",
+      "fixture": "Q15_COMPLETE",
+      "expectedQuestion": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "sw",
+      "fixture": "Q14b_UNHELPFUL",
+      "expectedQuestion": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A1",
+      "language": "sw",
+      "fixture": "Q15_UNHELPFUL",
+      "expectedQuestion": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "sw",
+      "fixture": "Q15_PARTIAL",
+      "expectedQuestion": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "sw",
+      "fixture": "Q15_COMPLETE",
+      "expectedQuestion": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "sw",
+      "fixture": "Q14b_UNHELPFUL",
+      "expectedQuestion": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+      "actualQuestion": ""
+    },
+    {
+      "arm": "A2",
+      "language": "sw",
+      "fixture": "Q15_UNHELPFUL",
+      "expectedQuestion": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+      "actualQuestion": ""
+    }
+  ],
+  "invalidRunDescriptiveSummary": {
+    "A1": {
+      "cases": 12,
+      "declaredSchemaCompliant": 12,
+      "productionAdmissionNonFailure": 12,
+      "rawContractCompliant": 12,
+      "experimentalAssessmentValid": null,
+      "decisionAgreement": 9,
+      "exactComponentCases": 6,
+      "componentsCorrect": 18,
+      "componentsTotal": 24,
+      "incorrectSupplied": 5,
+      "falseAchieved": 3,
+      "unnecessaryGenerate": 0,
+      "missingClassifications": 7,
+      "ambiguousClassifications": 0,
+      "requestBoundaryMedianMs": 10413.5
+    },
+    "A2": {
+      "cases": 12,
+      "declaredSchemaCompliant": 12,
+      "productionAdmissionNonFailure": null,
+      "rawContractCompliant": null,
+      "experimentalAssessmentValid": 12,
+      "decisionAgreement": 10,
+      "exactComponentCases": 9,
+      "componentsCorrect": 20,
+      "componentsTotal": 24,
+      "incorrectSupplied": 3,
+      "falseAchieved": 2,
+      "unnecessaryGenerate": 0,
+      "missingClassifications": 9,
+      "ambiguousClassifications": 0,
+      "requestBoundaryMedianMs": 7075.0
+    },
+    "latency": {
+      "medianDifferenceMs": -3338.5,
+      "medianChangePercent": -32.05934604119653
+    }
+  },
+  "invalidRunDescriptiveByLanguage": {
+    "sw": {
+      "A1": {
+        "cases": 8,
+        "declaredSchemaCompliant": 8,
+        "productionAdmissionNonFailure": 8,
+        "rawContractCompliant": 8,
+        "experimentalAssessmentValid": null,
+        "decisionAgreement": 5,
+        "exactComponentCases": 2,
+        "componentsCorrect": 10,
+        "componentsTotal": 16,
+        "incorrectSupplied": 5,
+        "falseAchieved": 3,
+        "unnecessaryGenerate": 0,
+        "missingClassifications": 4,
+        "ambiguousClassifications": 0,
+        "requestBoundaryMedianMs": 10556.5
+      },
+      "A2": {
+        "cases": 8,
+        "declaredSchemaCompliant": 8,
+        "productionAdmissionNonFailure": null,
+        "rawContractCompliant": null,
+        "experimentalAssessmentValid": 8,
+        "decisionAgreement": 6,
+        "exactComponentCases": 5,
+        "componentsCorrect": 12,
+        "componentsTotal": 16,
+        "incorrectSupplied": 3,
+        "falseAchieved": 2,
+        "unnecessaryGenerate": 0,
+        "missingClassifications": 6,
+        "ambiguousClassifications": 0,
+        "requestBoundaryMedianMs": 7051.5
+      },
+      "latency": {
+        "medianDifferenceMs": -3505.0,
+        "medianChangePercent": -33.2022924264671
+      }
+    },
+    "en": {
+      "A1": {
+        "cases": 4,
+        "declaredSchemaCompliant": 4,
+        "productionAdmissionNonFailure": 4,
+        "rawContractCompliant": 4,
+        "experimentalAssessmentValid": null,
+        "decisionAgreement": 4,
+        "exactComponentCases": 4,
+        "componentsCorrect": 8,
+        "componentsTotal": 8,
+        "incorrectSupplied": 0,
+        "falseAchieved": 0,
+        "unnecessaryGenerate": 0,
+        "missingClassifications": 3,
+        "ambiguousClassifications": 0,
+        "requestBoundaryMedianMs": 10057.5
+      },
+      "A2": {
+        "cases": 4,
+        "declaredSchemaCompliant": 4,
+        "productionAdmissionNonFailure": null,
+        "rawContractCompliant": null,
+        "experimentalAssessmentValid": 4,
+        "decisionAgreement": 4,
+        "exactComponentCases": 4,
+        "componentsCorrect": 8,
+        "componentsTotal": 8,
+        "incorrectSupplied": 0,
+        "falseAchieved": 0,
+        "unnecessaryGenerate": 0,
+        "missingClassifications": 3,
+        "ambiguousClassifications": 0,
+        "requestBoundaryMedianMs": 7110.0
+      },
+      "latency": {
+        "medianDifferenceMs": -2947.5,
+        "medianChangePercent": -29.30648769574944
+      }
+    }
+  },
+  "pairs": [
+    {
+      "language": "sw",
+      "fixture": "Q14b_PARTIAL_ANIMALS",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "animals": [
+          "supplied"
+        ],
+        "feeding_frequency": [
+          "missing"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": false,
+        "ms": 14453
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "missing"
+        },
+        "exact": true,
+        "ms": 8682
+      },
+      "latencyDifferenceMs": -5771,
+      "latencyChangePercent": -39.929426416660895,
+      "newFalseAchieved": false
+    },
+    {
+      "language": "sw",
+      "fixture": "Q14b_PARTIAL_FREQUENCY",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "animals": [
+          "missing"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": false,
+        "ms": 9745
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "missing",
+          "feeding_frequency": "supplied"
+        },
+        "exact": true,
+        "ms": 6861
+      },
+      "latencyDifferenceMs": -2884,
+      "latencyChangePercent": -29.594663930220623,
+      "newFalseAchieved": false
+    },
+    {
+      "language": "sw",
+      "fixture": "Q15_PARTIAL_REASON",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "seed_source": [
+          "missing"
+        ],
+        "source_reason": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": false,
+        "ms": 10313
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": false,
+        "ms": 7239
+      },
+      "latencyDifferenceMs": -3074,
+      "latencyChangePercent": -29.80703965868321,
+      "newFalseAchieved": false
+    },
+    {
+      "language": "sw",
+      "fixture": "Q15_PARTIAL",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "seed_source": [
+          "supplied"
+        ],
+        "source_reason": [
+          "missing"
+        ]
+      },
+      "A1": {
+        "decision": "GENERATE",
+        "statuses": {
+          "seed_source": "missing",
+          "source_reason": "missing"
+        },
+        "exact": false,
+        "ms": 14610
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "seed_source": "missing",
+          "source_reason": "missing"
+        },
+        "exact": false,
+        "ms": 8334
+      },
+      "latencyDifferenceMs": -6276,
+      "latencyChangePercent": -42.95687885010266,
+      "newFalseAchieved": false
+    },
+    {
+      "language": "sw",
+      "fixture": "Q14b_COMPLETE",
+      "expectedDecision": "ACHIEVED",
+      "expectedStatuses": {
+        "animals": [
+          "supplied"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": true,
+        "ms": 9731
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": true,
+        "ms": 6868
+      },
+      "latencyDifferenceMs": -2863,
+      "latencyChangePercent": -29.421436645771248,
+      "newFalseAchieved": false
+    },
+    {
+      "language": "sw",
+      "fixture": "Q15_COMPLETE",
+      "expectedDecision": "ACHIEVED",
+      "expectedStatuses": {
+        "seed_source": [
+          "supplied"
+        ],
+        "source_reason": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": true,
+        "ms": 10404
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": true,
+        "ms": 7106
+      },
+      "latencyDifferenceMs": -3298,
+      "latencyChangePercent": -31.699346405228756,
+      "newFalseAchieved": false
+    },
+    {
+      "language": "sw",
+      "fixture": "Q14b_UNHELPFUL",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "animals": [
+          "missing"
+        ],
+        "feeding_frequency": [
+          "missing"
+        ]
+      },
+      "A1": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "missing"
+        },
+        "exact": false,
+        "ms": 11009
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "missing",
+          "feeding_frequency": "missing"
+        },
+        "exact": true,
+        "ms": 6827
+      },
+      "latencyDifferenceMs": -4182,
+      "latencyChangePercent": -37.987101462439824,
+      "newFalseAchieved": false
+    },
+    {
+      "language": "sw",
+      "fixture": "Q15_UNHELPFUL",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "seed_source": [
+          "missing"
+        ],
+        "source_reason": [
+          "missing"
+        ]
+      },
+      "A1": {
+        "decision": "GENERATE",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "missing"
+        },
+        "exact": false,
+        "ms": 10709
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": false,
+        "ms": 6997
+      },
+      "latencyDifferenceMs": -3712,
+      "latencyChangePercent": -34.662433467177145,
+      "newFalseAchieved": true
+    },
+    {
+      "language": "en",
+      "fixture": "Q14b_PARTIAL",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "animals": [
+          "missing"
+        ],
+        "feeding_frequency": [
+          "supplied",
+          "missing",
+          "ambiguous"
+        ]
+      },
+      "A1": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "missing",
+          "feeding_frequency": "missing"
+        },
+        "exact": true,
+        "ms": 13036
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "missing",
+          "feeding_frequency": "missing"
+        },
+        "exact": true,
+        "ms": 8288
+      },
+      "latencyDifferenceMs": -4748,
+      "latencyChangePercent": -36.422215403498,
+      "newFalseAchieved": false
+    },
+    {
+      "language": "en",
+      "fixture": "Q15_PARTIAL",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "seed_source": [
+          "supplied"
+        ],
+        "source_reason": [
+          "missing"
+        ]
+      },
+      "A1": {
+        "decision": "GENERATE",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "missing"
+        },
+        "exact": true,
+        "ms": 10423
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "missing"
+        },
+        "exact": true,
+        "ms": 7176
+      },
+      "latencyDifferenceMs": -3247,
+      "latencyChangePercent": -31.152259426268824,
+      "newFalseAchieved": false
+    },
+    {
+      "language": "en",
+      "fixture": "Q14b_COMPLETE",
+      "expectedDecision": "ACHIEVED",
+      "expectedStatuses": {
+        "animals": [
+          "supplied"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": true,
+        "ms": 9532
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": true,
+        "ms": 6807
+      },
+      "latencyDifferenceMs": -2725,
+      "latencyChangePercent": -28.58791439362148,
+      "newFalseAchieved": false
+    },
+    {
+      "language": "en",
+      "fixture": "Q15_COMPLETE",
+      "expectedDecision": "ACHIEVED",
+      "expectedStatuses": {
+        "seed_source": [
+          "supplied"
+        ],
+        "source_reason": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": true,
+        "ms": 9692
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": true,
+        "ms": 7044
+      },
+      "latencyDifferenceMs": -2648,
+      "latencyChangePercent": -27.321502269913335,
+      "newFalseAchieved": false
+    }
+  ],
+  "sessions": [
+    {
+      "session": "initial-A1-sw",
+      "evals": 4,
+      "nativeTerminals": 4,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "initial-A2-sw",
+      "evals": 4,
+      "nativeTerminals": 4,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "regression-A1-en",
+      "evals": 4,
+      "nativeTerminals": 4,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "regression-A2-en",
+      "evals": 4,
+      "nativeTerminals": 4,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "remaining-A1-sw",
+      "evals": 4,
+      "nativeTerminals": 4,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "remaining-A2-sw",
+      "evals": 4,
+      "nativeTerminals": 4,
+      "cleanupConfirmed": true,
+      "followups": 0
+    }
+  ],
+  "nativeRequests": 24,
+  "followupRequests": 0,
+  "optionalExtraPairs": 0,
+  "historicalA0": {
+    "reference": "../../phase2-schema/step2e/comparison.json",
+    "cases": 8,
+    "requestBoundaryMedianMs": 8526.5,
+    "note": "Historical different matrix and execution; context only, not a contemporaneous latency control."
+  },
+  "measurement": "SystemClock before strict checked repo.request through Finished and strict native-terminal confirmation; includes Conversation setup/reset, excludes session GPU initialization and final cleanup. EVAL-only, not respondent end-to-end latency.",
+  "metricValidator": "A1 uses AST-extracted pure corrected Step2E raw_measure, without historical side effects. A2 independently checks raw duplicate-aware complete finite schema/status object. Neither establishes every native schema keyword.",
+  "classification": "PHASE2_COMPONENT_ASSESSMENT_BLOCKED_WITH_EVIDENCE"
+}

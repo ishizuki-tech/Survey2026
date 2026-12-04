@@ -1,0 +1,19 @@
+{
+  "ordinaryApk": "Reused Step2B artifact; no new production APK build or installation",
+  "path": "/private/tmp/Survey2026-ai-quality-phase2/app/build/outputs/apk/debug/app-debug.apk",
+  "sha256": "0767baddac0e150609b4c2258dd05f715ba414a1ed5cb0f2184c92ecaaa5b605",
+  "dexMarkers": {
+    "ComponentAssessmentContract": false,
+    "ComponentAssessmentDecision": false,
+    "ComponentAssessmentFixtures": false,
+    "ComponentAssessmentInstrumentationTest": false,
+    "ComponentAssessmentCatalogTest": false,
+    "ComponentAssessmentContractTest": false,
+    "ConstrainedEvalContract": false,
+    "FollowupSemanticFixtures": false
+  },
+  "productionBuildInputsDiffFromValidatedStep2B": "empty",
+  "testSourceSets": "app/build.gradle.kts lines764-765 add testShared only to test/androidTest; not main",
+  "newIsolatedApp": "See identities.json: newly built and installed APK also excludes ComponentAssessmentContract; test APK contains it.",
+  "scope": "Reuse does not establish a new ordinary APK runtime result."
+}

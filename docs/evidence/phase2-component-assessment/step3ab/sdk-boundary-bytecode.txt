@@ -1,0 +1,27 @@
+  public final void sendMessageAsync(java.lang.String, com.google.ai.edge.litertlm.MessageCallback, java.util.Map<java.lang.String, ? extends java.lang.Object>, com.google.ai.edge.litertlm.RepetitionPenaltyConfig, com.google.ai.edge.litertlm.NoRepeatNgramConfig, com.google.ai.edge.litertlm.SuppressTokensConfig, java.lang.Integer, com.google.ai.edge.litertlm.ThinkingConfig, com.google.ai.edge.litertlm.ResponseFormat, com.google.ai.edge.litertlm.ToolChoice);
+    Code:
+       0: aload_1
+       1: ldc_w         #318                // String text
+       4: invokestatic  #20                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       7: aload_2
+       8: ldc_w         #337                // String callback
+      11: invokestatic  #20                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      14: aload_3
+      15: ldc           #115                // String extraContext
+      17: invokestatic  #20                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      20: aload_0
+      21: getstatic     #323                // Field com/google/ai/edge/litertlm/Contents.Companion:Lcom/google/ai/edge/litertlm/Contents$Companion;
+      24: aload_1
+      25: invokevirtual #329                // Method com/google/ai/edge/litertlm/Contents$Companion.of:(Ljava/lang/String;)Lcom/google/ai/edge/litertlm/Contents;
+      28: aload_2
+      29: aload_3
+      30: aload         4
+      32: aload         5
+      34: aload         6
+      36: aload         7
+      38: aload         8
+      40: aload         9
+      42: aload         10
+      44: invokevirtual #362                // Method sendMessageAsync:(Lcom/google/ai/edge/litertlm/Contents;Lcom/google/ai/edge/litertlm/MessageCallback;Ljava/util/Map;Lcom/google/ai/edge/litertlm/RepetitionPenaltyConfig;Lcom/google/ai/edge/litertlm/NoRepeatNgramConfig;Lcom/google/ai/edge/litertlm/SuppressTokensConfig;Ljava/lang/Integer;Lcom/google/ai/edge/litertlm/ThinkingConfig;Lcom/google/ai/edge/litertlm/ResponseFormat;Lcom/google/ai/edge/litertlm/ToolChoice;)V
+      47: return
+

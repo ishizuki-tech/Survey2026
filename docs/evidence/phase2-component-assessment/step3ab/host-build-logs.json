@@ -1,0 +1,22 @@
+{
+  "component3ab-build.log": {
+    "sha256": "49e68acee194cf3050999d8ad59ff01a939454ddfe82df2649d4f1c502f80d32",
+    "path": "/private/tmp/component3ab-build.log"
+  },
+  "component3ab-build3.log": {
+    "sha256": "071d0e42d7b56cfc8e0775ad7bab602b056488bb92fb0656bd2fa3e23728a19a",
+    "path": "/private/tmp/component3ab-build3.log"
+  },
+  "component3ab-build2.log": {
+    "sha256": "43d53bf8dba587930237995e0183741132f3db44e75fb0015a1a846b241057f7",
+    "path": "/private/tmp/component3ab-build2.log"
+  },
+  "component3ab-build4.log": {
+    "sha256": "071d0e42d7b56cfc8e0775ad7bab602b056488bb92fb0656bd2fa3e23728a19a",
+    "path": "/private/tmp/component3ab-build4.log"
+  },
+  "component3ab-integrated-final.log": {
+    "sha256": "5afbac41f14e04106e9854f75dae54c0b7a8502782b738a289ae2f98adcf9405",
+    "path": "/private/tmp/component3ab-integrated-final.log"
+  }
+}

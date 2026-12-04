@@ -1,0 +1,26 @@
+{
+  "classification": "PHASE2_COMPONENT_ASSESSMENT_BLOCKED_WITH_EVIDENCE",
+  "primaryNativeEvals": 24,
+  "validMatchedPairs": 0,
+  "correctedSourceNativeEvals": 0,
+  "followups": 0,
+  "optionalExtraPairs": 0,
+  "trackedDiffEmpty": true,
+  "productionBuildInputsUnchanged": true,
+  "previousEvidenceUnchangedFiles": 75,
+  "sourceVersionsDifferentFiles": [
+    "app/src/testShared/kotlin/com/negi/survey/ComponentAssessmentContractTest.kt",
+    "app/src/testShared/kotlin/com/negi/survey/ComponentAssessmentContract.kt",
+    "app/src/test/kotlin/com/negi/survey/ComponentAssessmentCatalogTest.kt",
+    "app/src/androidTest/java/com/negi/survey/screens/ComponentAssessmentInstrumentationTest.kt"
+  ],
+  "finalSourceHashesVerified": true,
+  "executedSourceSnapshotHashesVerified": true,
+  "ordinaryArtifactReused": true,
+  "newIsolatedAppExcludesContract": true,
+  "gitDiffCheck": "PASS",
+  "untrackedNoIndexWhitespaceCheck": "PASS",
+  "androidFinalDeterministic": "14/14",
+  "gitRemoteMutations": 0,
+  "temporaryDeviceSettingsChanged": false
+}

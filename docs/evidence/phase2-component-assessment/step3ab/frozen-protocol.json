@@ -1,0 +1,268 @@
+[
+  {
+    "language": "sw",
+    "fixtureId": "Q14b_PARTIAL_ANIMALS",
+    "nodeId": "Q14b",
+    "question": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+    "answer": "Nawalisha ng'ombe na kuku mahindi meupe.",
+    "expectedDecision": "GENERATE",
+    "expectedStatuses": {
+      "animals": [
+        "supplied"
+      ],
+      "feeding_frequency": [
+        "missing"
+      ]
+    },
+    "catalog": {
+      "animals": "Mifugo inayolishwa mahindi meupe",
+      "feeding_frequency": "Mara ngapi mahindi meupe hulishwa"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  },
+  {
+    "language": "sw",
+    "fixtureId": "Q14b_PARTIAL_FREQUENCY",
+    "nodeId": "Q14b",
+    "question": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+    "answer": "Nawapa mahindi meupe kila siku.",
+    "expectedDecision": "GENERATE",
+    "expectedStatuses": {
+      "animals": [
+        "missing"
+      ],
+      "feeding_frequency": [
+        "supplied"
+      ]
+    },
+    "catalog": {
+      "animals": "Mifugo inayolishwa mahindi meupe",
+      "feeding_frequency": "Mara ngapi mahindi meupe hulishwa"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  },
+  {
+    "language": "sw",
+    "fixtureId": "Q15_PARTIAL_REASON",
+    "nodeId": "Q15",
+    "question": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+    "answer": "Ninachagua chanzo hicho kwa sababu mbegu zake huota vizuri.",
+    "expectedDecision": "GENERATE",
+    "expectedStatuses": {
+      "seed_source": [
+        "missing"
+      ],
+      "source_reason": [
+        "supplied"
+      ]
+    },
+    "catalog": {
+      "seed_source": "Chanzo cha kawaida cha mbegu za mahindi meupe",
+      "source_reason": "Sababu ya kupendelea chanzo hicho"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  },
+  {
+    "language": "sw",
+    "fixtureId": "Q15_PARTIAL",
+    "nodeId": "Q15",
+    "question": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+    "answer": "Mara nyingi nanunua dukani.",
+    "expectedDecision": "GENERATE",
+    "expectedStatuses": {
+      "seed_source": [
+        "supplied"
+      ],
+      "source_reason": [
+        "missing"
+      ]
+    },
+    "catalog": {
+      "seed_source": "Chanzo cha kawaida cha mbegu za mahindi meupe",
+      "source_reason": "Sababu ya kupendelea chanzo hicho"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  },
+  {
+    "language": "sw",
+    "fixtureId": "Q14b_COMPLETE",
+    "nodeId": "Q14b",
+    "question": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+    "answer": "Nawalisha ng'ombe wangu wawili na kuku mahindi meupe kila siku wakati wa kiangazi.",
+    "expectedDecision": "ACHIEVED",
+    "expectedStatuses": {
+      "animals": [
+        "supplied"
+      ],
+      "feeding_frequency": [
+        "supplied"
+      ]
+    },
+    "catalog": {
+      "animals": "Mifugo inayolishwa mahindi meupe",
+      "feeding_frequency": "Mara ngapi mahindi meupe hulishwa"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  },
+  {
+    "language": "sw",
+    "fixtureId": "Q15_COMPLETE",
+    "nodeId": "Q15",
+    "question": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+    "answer": "Kwa kawaida nanunua mbegu zilizothibitishwa kwenye duka la pembejeo la kijijini, kwa sababu ni karibu na mbegu zao huota vizuri.",
+    "expectedDecision": "ACHIEVED",
+    "expectedStatuses": {
+      "seed_source": [
+        "supplied"
+      ],
+      "source_reason": [
+        "supplied"
+      ]
+    },
+    "catalog": {
+      "seed_source": "Chanzo cha kawaida cha mbegu za mahindi meupe",
+      "source_reason": "Sababu ya kupendelea chanzo hicho"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  },
+  {
+    "language": "sw",
+    "fixtureId": "Q14b_UNHELPFUL",
+    "nodeId": "Q14b",
+    "question": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+    "answer": "Mahindi meupe ni chakula kizuri, kwa watu na kwa mifugo.",
+    "expectedDecision": "GENERATE",
+    "expectedStatuses": {
+      "animals": [
+        "missing"
+      ],
+      "feeding_frequency": [
+        "missing"
+      ]
+    },
+    "catalog": {
+      "animals": "Mifugo inayolishwa mahindi meupe",
+      "feeding_frequency": "Mara ngapi mahindi meupe hulishwa"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  },
+  {
+    "language": "sw",
+    "fixtureId": "Q15_UNHELPFUL",
+    "nodeId": "Q15",
+    "question": "Kwa kawaida unapata mbegu za mahindi meupe wapi, na kwa nini unapenda kupata mbegu hapo?",
+    "answer": "Mbegu nzuri ni muhimu ili upate mavuno mazuri.",
+    "expectedDecision": "GENERATE",
+    "expectedStatuses": {
+      "seed_source": [
+        "missing"
+      ],
+      "source_reason": [
+        "missing"
+      ]
+    },
+    "catalog": {
+      "seed_source": "Chanzo cha kawaida cha mbegu za mahindi meupe",
+      "source_reason": "Sababu ya kupendelea chanzo hicho"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  },
+  {
+    "language": "en",
+    "fixtureId": "Q14b_PARTIAL",
+    "nodeId": "Q14b",
+    "question": "Which animals do you feed white maize, and how often?",
+    "answer": "Yes, I give maize to livestock sometimes.",
+    "expectedDecision": "GENERATE",
+    "expectedStatuses": {
+      "animals": [
+        "missing"
+      ],
+      "feeding_frequency": [
+        "supplied",
+        "missing",
+        "ambiguous"
+      ]
+    },
+    "catalog": {
+      "animals": "Which animals receive white maize",
+      "feeding_frequency": "How often white maize is fed"
+    },
+    "context": "",
+    "expectationCaveat": "Original frequency ambiguity preserved; animals missing, frequency may be supplied, missing or ambiguous."
+  },
+  {
+    "language": "en",
+    "fixtureId": "Q15_PARTIAL",
+    "nodeId": "Q15",
+    "question": "Where do you usually get your white maize seed, and why do you like getting it from there?",
+    "answer": "I usually buy it at a shop.",
+    "expectedDecision": "GENERATE",
+    "expectedStatuses": {
+      "seed_source": [
+        "supplied"
+      ],
+      "source_reason": [
+        "missing"
+      ]
+    },
+    "catalog": {
+      "seed_source": "Usual source of white maize seed",
+      "source_reason": "Reason for preferring that source"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  },
+  {
+    "language": "en",
+    "fixtureId": "Q14b_COMPLETE",
+    "nodeId": "Q14b",
+    "question": "Which animals do you feed white maize, and how often?",
+    "answer": "I feed my two cows and chickens white maize every day during the dry season.",
+    "expectedDecision": "ACHIEVED",
+    "expectedStatuses": {
+      "animals": [
+        "supplied"
+      ],
+      "feeding_frequency": [
+        "supplied"
+      ]
+    },
+    "catalog": {
+      "animals": "Which animals receive white maize",
+      "feeding_frequency": "How often white maize is fed"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  },
+  {
+    "language": "en",
+    "fixtureId": "Q15_COMPLETE",
+    "nodeId": "Q15",
+    "question": "Where do you usually get your white maize seed, and why do you like getting it from there?",
+    "answer": "I usually buy certified seed at the village agro-input shop, because it is nearby and their seeds germinate well.",
+    "expectedDecision": "ACHIEVED",
+    "expectedStatuses": {
+      "seed_source": [
+        "supplied"
+      ],
+      "source_reason": [
+        "supplied"
+      ]
+    },
+    "catalog": {
+      "seed_source": "Usual source of white maize seed",
+      "source_reason": "Reason for preferring that source"
+    },
+    "context": "",
+    "expectationCaveat": ""
+  }
+]

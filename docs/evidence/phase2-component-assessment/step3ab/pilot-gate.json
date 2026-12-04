@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "nativeCalls": 2,
+  "fixture": "Q14b_PARTIAL_ANIMALS",
+  "bothActualSdkPromptIdentitiesVerified": true,
+  "bothCleanupsConfirmed": true,
+  "A1": "ACHIEVED",
+  "A2": "GENERATE",
+  "continue": "Remaining three priority fixtures; approved unchanged candidate."
+}

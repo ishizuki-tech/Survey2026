@@ -1,0 +1,38 @@
+{
+  "step3ChecksumEntries": 63,
+  "step3abChecksumEntries": 79,
+  "initialSourceAndEvidenceFilesUnchanged": 151,
+  "validatedSourceFilesApplicable": 310,
+  "preservedInvalidRunApksVerified": 2,
+  "referencedPriorEvidenceHashesVerified": 75,
+  "invalidExecutedSourceSnapshotsVerified": 4,
+  "validRunApksVerified": 2,
+  "productionApkExclusionVerified": 2,
+  "historicalInvalidCallsExcluded": 24,
+  "summary": {
+    "A1": {
+      "cases": 12,
+      "decisionAgreement": 9,
+      "exactComponentAgreement": 9,
+      "falseAchieved": 3,
+      "medianMs": 11430.0
+    },
+    "A2": {
+      "cases": 12,
+      "decisionAgreement": 9,
+      "exactComponentAgreement": 8,
+      "falseAchieved": 3,
+      "medianMs": 7452.0
+    }
+  },
+  "validMatchedPairs": 12,
+  "validEvals": 24,
+  "nativeTerminals": 24,
+  "confirmedCleanups": 8,
+  "followups": 0,
+  "latencyReductionPercent": 34.80314960629921,
+  "completedValidationApplicable": true,
+  "newInferenceOrBuilds": 0,
+  "credentialAndBinaryScan": "PASS; fixture answers are synthetic source literals; no private respondent records found",
+  "blockingFindings": []
+}

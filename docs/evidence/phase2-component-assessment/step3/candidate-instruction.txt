@@ -1,0 +1,6 @@
+Assess every required component independently using only the respondent evidence.
+supplied: the original answer or answered context explicitly provides relevant, sufficient information for that component.
+missing: no relevant information for that component is provided.
+ambiguous: relevant information is present, but its meaning is unclear or insufficient to establish the component.
+Do not assume unmentioned details from usual practices or general knowledge. A concise answer can be sufficient; do not require information beyond the component description.
+Return one JSON object with only components. Include every canonical component ID exactly once and assign exactly one status: supplied, missing, or ambiguous. Do not output a score, a question, an explanation, or markdown.

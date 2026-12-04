@@ -1,0 +1,9 @@
+## codex/ai-component-assessment...origin/main
+?? app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputInstrumentationTest.kt
+?? app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputs.kt
+?? app/src/androidTest/java/com/negi/survey/ComponentAssessmentSendCapture.kt
+?? app/src/androidTest/java/com/negi/survey/screens/ComponentAssessmentInstrumentationTest.kt
+?? app/src/test/kotlin/com/negi/survey/ComponentAssessmentCatalogTest.kt
+?? app/src/testShared/kotlin/com/negi/survey/ComponentAssessmentContract.kt
+?? app/src/testShared/kotlin/com/negi/survey/ComponentAssessmentContractTest.kt
+?? docs/evidence/phase2-component-assessment/

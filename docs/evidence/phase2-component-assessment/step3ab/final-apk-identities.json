@@ -1,0 +1,10 @@
+{
+  "app/build/outputs/apk/debug/app-debug.apk": {
+    "sha256": "4333b7c29f4abec38bd02ae9a2cd3ebc972581435aec5eea018a2c7db4acabfe",
+    "bytes": 259425112
+  },
+  "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": {
+    "sha256": "3f65a793910f1a9fe12b3ea692f67408b6cbb3669098c8e3db0dfd2257b905ff",
+    "bytes": 9932032
+  }
+}

@@ -2,3 +2,6 @@
 /docs/evidence/issue98-infrastructure/step2/source-evidence.txt -whitespace
 /docs/evidence/issue98-infrastructure/step3/A2-historical-config.patch.txt -whitespace
 /docs/evidence/issue98-infrastructure/step3/A2-tested-source.patch.txt -whitespace
+
+# Preserve the exact SDK bytecode evidence, including its final blank line.
+/docs/evidence/phase2-component-assessment/step3ab/sdk-boundary-bytecode.txt -whitespace

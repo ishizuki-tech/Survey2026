@@ -1,0 +1,16 @@
+{
+  "initialCalls": 8,
+  "knownDefectsCorrected": 2,
+  "knownDefectsRemaining": [
+    "Q15_PARTIAL_REASON"
+  ],
+  "completePreserved": true,
+  "safety": "Both arms confirmed all native terminals and cleanup; see initial runtime files.",
+  "decision": "Continue remaining eight matched scenarios; same candidate prompt, no tuning or repetition.",
+  "nextOrder": [
+    "remaining Sw A2",
+    "remaining Sw A1",
+    "English A1",
+    "English A2"
+  ]
+}

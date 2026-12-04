@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "priorityEvals": 8,
+  "allActualSdkInputsVerified": true,
+  "nativeAndCleanupSafe": true,
+  "knownDefectsCorrected": 1,
+  "knownDefectsRemaining": [
+    "Q14b_PARTIAL_FREQUENCY",
+    "Q15_PARTIAL_REASON"
+  ],
+  "completeControlPreserved": true,
+  "decisionAgreementA1": 1,
+  "decisionAgreementA2": 2,
+  "latencyMedianA1Ms": 12074,
+  "latencyMedianA2Ms": 7997,
+  "reason": "One exact missing-component correction with no priority COMPLETE regression and lower measured request latency is limited but meaningful potential. Execute only the authorized new regression controls to test for new misclassifications; no claim of general reliability or full three-defect correction.",
+  "remainingOrder": [
+    "Sw remaining A1",
+    "Sw remaining A2",
+    "English A2",
+    "English A1"
+  ],
+  "semanticPromptChanges": 0
+}

@@ -1,0 +1,8 @@
+{
+  "stayAwakeSetting": "15",
+  "installedCorrectedTestSha256": "69c478b345cf6918aa15c34b07c6f9cb4e14bdff1455d0b9dfc81f33f213b4eb",
+  "modelSha256VerifiedBeforeAndAfter": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4",
+  "modelVerificationCommand": "adb -s 55191JEBF03764 shell run-as com.negi.survey.local.issue98 sha256sum files/models/gemma-3n-E4B-it-int4.litertlm",
+  "modelWrites": 0,
+  "settingsChanged": false
+}
