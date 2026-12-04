@@ -1,30 +1,30 @@
 {
   "repository": "ishizuki-tech/Survey2026",
   "stable_tag": "",
-  "source_commit_sha": "35cd35a59911ab5d10d760a4aea0f9a175547670",
-  "release_tag": "build-194-35cd35a",
+  "source_commit_sha": "f7929b4c0f1a147bfde0316fe5fdf5f466e7f3b7",
+  "release_tag": "build-195-f7929b4",
   "branch": "main",
-  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-194-35cd35a",
-  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-194-35cd35a/Survey2026-35cd35a-release.apk",
+  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-195-f7929b4",
+  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-195-f7929b4/Survey2026-f7929b4-release.apk",
   "config_files": {
     "english": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/35cd35a59911ab5d10d760a4aea0f9a175547670/app/src/main/assets/survey_config10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-194-35cd35a/survey_config10.yaml",
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/f7929b4c0f1a147bfde0316fe5fdf5f466e7f3b7/app/src/main/assets/survey_config10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-195-f7929b4/survey_config10.yaml",
       "sha256": "9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2"
     },
     "swahili": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/35cd35a59911ab5d10d760a4aea0f9a175547670/app/src/main/assets/survey_config_sw_10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-194-35cd35a/survey_config_sw_10.yaml",
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/f7929b4c0f1a147bfde0316fe5fdf5f466e7f3b7/app/src/main/assets/survey_config_sw_10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-195-f7929b4/survey_config_sw_10.yaml",
       "sha256": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32"
     }
   },
-  "apk_name": "Survey2026-35cd35a-release.apk",
-  "apk_sha256": "a82c42c78444a66b6a2ae17fc4ca6d4f96921a54a780a18844dd255eeb48a84c",
+  "apk_name": "Survey2026-f7929b4-release.apk",
+  "apk_sha256": "d087a5a1694724c932efef43d3bc59dceb3b6469fb61f833432933e59b11c151",
   "signing_cert_sha256": "d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea",
-  "short_sha": "35cd35a",
-  "run_id": "47265313159",
-  "run_number": "194",
-  "generated_utc": "2026-12-04T04:24:49Z",
+  "short_sha": "f7929b4",
+  "run_id": "47388471586",
+  "run_number": "195",
+  "generated_utc": "2026-12-04T17:44:09Z",
   "deployment_status": "Field validated",
   "verified_device": {
     "model": "Samsung SM-S731U",
