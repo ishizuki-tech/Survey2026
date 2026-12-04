@@ -1,0 +1,142 @@
+{
+  "candidate": {
+    "en": "Types of animals the respondent actually feeds white maize. A generic mention of livestock or an unresolved reference does not identify the animal types.",
+    "sw": "Aina za wanyama ambao mhojiwa huwalisha mahindi meupe. Kutaja mifugo kwa ujumla au kutumia kiwakilishi kisicho na rejea wazi hakutaji aina za wanyama."
+  },
+  "candidateCount": 1,
+  "arms": [
+    "B0",
+    "B1"
+  ],
+  "maxEvals": 8,
+  "followups": 0,
+  "outputCap": 64,
+  "fixtures": [
+    {
+      "language": "sw",
+      "fixtureId": "Q14b_PARTIAL_FREQUENCY",
+      "nodeId": "Q14b",
+      "question": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+      "answer": "Nawapa mahindi meupe kila siku.",
+      "catalog": {
+        "animals": "Mifugo inayolishwa mahindi meupe",
+        "feeding_frequency": "Mara ngapi mahindi meupe hulishwa"
+      },
+      "effective": {
+        "configAsset": "survey_config_sw_10.yaml",
+        "strictGpu": true,
+        "topK": 64,
+        "topP": 0.95,
+        "temperature": 1.0,
+        "engineMaxTokens": 4096,
+        "requestOutputTokenCap": 64
+      },
+      "expectedStatuses": {
+        "animals": [
+          "missing"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      },
+      "expectedDecision": "GENERATE",
+      "answeredContext": "",
+      "fixtureProvenance": "Existing bilingual FollowupSemanticFixtures literals; expectations unchanged. No new translation."
+    },
+    {
+      "language": "sw",
+      "fixtureId": "Q14b_COMPLETE",
+      "nodeId": "Q14b",
+      "question": "Ni wanyama gani unawalisha mahindi meupe, na mara ngapi?",
+      "answer": "Nawalisha ng'ombe wangu wawili na kuku mahindi meupe kila siku wakati wa kiangazi.",
+      "catalog": {
+        "animals": "Mifugo inayolishwa mahindi meupe",
+        "feeding_frequency": "Mara ngapi mahindi meupe hulishwa"
+      },
+      "effective": {
+        "configAsset": "survey_config_sw_10.yaml",
+        "strictGpu": true,
+        "topK": 64,
+        "topP": 0.95,
+        "temperature": 1.0,
+        "engineMaxTokens": 4096,
+        "requestOutputTokenCap": 64
+      },
+      "expectedStatuses": {
+        "animals": [
+          "supplied"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      },
+      "expectedDecision": "ACHIEVED",
+      "answeredContext": "",
+      "fixtureProvenance": "Existing bilingual FollowupSemanticFixtures literals; expectations unchanged. No new translation."
+    },
+    {
+      "language": "en",
+      "fixtureId": "Q14b_PARTIAL_FREQUENCY",
+      "nodeId": "Q14b",
+      "question": "Which animals do you feed white maize, and how often?",
+      "answer": "I give them white maize every day.",
+      "catalog": {
+        "animals": "Which animals receive white maize",
+        "feeding_frequency": "How often white maize is fed"
+      },
+      "effective": {
+        "configAsset": "survey_config10.yaml",
+        "strictGpu": true,
+        "topK": 1,
+        "topP": 0.0,
+        "temperature": 0.0,
+        "engineMaxTokens": 1024,
+        "requestOutputTokenCap": 64
+      },
+      "expectedStatuses": {
+        "animals": [
+          "missing"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      },
+      "expectedDecision": "GENERATE",
+      "answeredContext": "",
+      "fixtureProvenance": "Existing bilingual FollowupSemanticFixtures literals; expectations unchanged. No new translation."
+    },
+    {
+      "language": "en",
+      "fixtureId": "Q14b_COMPLETE",
+      "nodeId": "Q14b",
+      "question": "Which animals do you feed white maize, and how often?",
+      "answer": "I feed my two cows and chickens white maize every day during the dry season.",
+      "catalog": {
+        "animals": "Which animals receive white maize",
+        "feeding_frequency": "How often white maize is fed"
+      },
+      "effective": {
+        "configAsset": "survey_config10.yaml",
+        "strictGpu": true,
+        "topK": 1,
+        "topP": 0.0,
+        "temperature": 0.0,
+        "engineMaxTokens": 1024,
+        "requestOutputTokenCap": 64
+      },
+      "expectedStatuses": {
+        "animals": [
+          "supplied"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      },
+      "expectedDecision": "ACHIEVED",
+      "answeredContext": "",
+      "fixtureProvenance": "Existing bilingual FollowupSemanticFixtures literals; expectations unchanged. No new translation."
+    }
+  ],
+  "status": "FROZEN; Android input gate not executed; zero inference authorized to start until gate passes.",
+  "swahiliReview": "Provisional, not qualified validation."
+}

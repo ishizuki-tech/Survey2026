@@ -1,0 +1,94 @@
+{
+  "classification": "PHASE2_A3_REJECTED",
+  "consumedEvals": 2,
+  "unusedEvals": 14,
+  "followups": 0,
+  "stage": "First pilot pair only; COMPLETE and all expansions not run",
+  "structuralCompliant": {
+    "A1": 1,
+    "A3": 1
+  },
+  "assessmentValid": {
+    "A3": 0
+  },
+  "matched256Only": true,
+  "records": [
+    {
+      "arm": "A1",
+      "language": "sw",
+      "fixtureId": "Q14b_PARTIAL_FREQUENCY",
+      "raw": "{\"score\":95,\"missing_points\":[],\"followup_needed\":false}",
+      "productionAdmission": "ACHIEVED",
+      "experimentalAssessmentDecision": null,
+      "experimentalAssessmentValid": null,
+      "assessmentError": null,
+      "declaredSchemaCompliant": true,
+      "exactComponentCorrect": false,
+      "decisionAgreement": false,
+      "incorrectSupplied": [
+        "animals"
+      ],
+      "falseAchieved": true,
+      "unnecessaryGenerate": false,
+      "requestBoundaryMs": 13592,
+      "outputCharacters": 56,
+      "outputUtf8Bytes": 56,
+      "outputTokenCount": null,
+      "nativeTerminal": "native-terminated",
+      "runtimeError": null
+    },
+    {
+      "arm": "A3",
+      "language": "sw",
+      "fixtureId": "Q14b_PARTIAL_FREQUENCY",
+      "raw": "{\"components\": {\"animals\": {\"evidence\": \"Nawapa mahindi meupe kila siku.\", \"status\": \"missing\"}, \"feeding_frequency\": {\"evidence\": \"Nawapa mahindi meupe kila siku.\", \"status\": \"supplied\"}} }",
+      "productionAdmission": null,
+      "experimentalAssessmentDecision": "FAILURE",
+      "experimentalAssessmentValid": false,
+      "assessmentError": "Missing requires empty evidence",
+      "declaredSchemaCompliant": true,
+      "exactComponentCorrect": false,
+      "decisionAgreement": false,
+      "incorrectSupplied": [],
+      "falseAchieved": false,
+      "unnecessaryGenerate": false,
+      "requestBoundaryMs": 16468,
+      "outputCharacters": 190,
+      "outputUtf8Bytes": 190,
+      "outputTokenCount": null,
+      "nativeTerminal": "native-terminated",
+      "runtimeError": null,
+      "rawProposedStatuses": {
+        "animals": "missing",
+        "feeding_frequency": "supplied"
+      },
+      "rawStatusOnlyMatchesFrozenExpectation": true,
+      "evidence": {
+        "animals": {
+          "text": "Nawapa mahindi meupe kila siku.",
+          "exactProvenance": true,
+          "eligibleSource": "original_answer",
+          "sourceCodePointStart": 0
+        },
+        "feeding_frequency": {
+          "text": "Nawapa mahindi meupe kila siku.",
+          "exactProvenance": true,
+          "eligibleSource": "original_answer",
+          "sourceCodePointStart": 0
+        }
+      },
+      "provisionalReview": {
+        "feeding_frequency": "Relevant and sufficient: kila siku explicitly gives every-day frequency.",
+        "animals": "Status missing is consistent with no animal identity. Nonempty full-answer evidence violates missing-state contract; it cannot establish animal identity.",
+        "qualifiedLanguageDomainAcceptance": false
+      },
+      "invalidAssessments": 1,
+      "semanticImprovementCounted": false,
+      "incorrectSuppliedMetricEligible": false,
+      "invalidAssessmentIsNotSemanticImprovement": true,
+      "rawStatusOnlyIncorrectSupplied": []
+    }
+  ],
+  "pairedLatencyDifferenceMs": 2876,
+  "pairedLatencyIncreasePercent": 21.159505591524418
+}

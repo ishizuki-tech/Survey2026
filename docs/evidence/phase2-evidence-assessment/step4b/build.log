@@ -1,0 +1,205 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkSubmodule SKIPPED
+
+> Task :app:downloadModel SKIPPED
+Model download skipped.
+
+> Task :app:verifySwahiliAsrModel
+Swahili ASR model verification PASS: source=https://github.com/ishizuki-tech/Survey2026/releases/download/swahili-whisper-models-v1/ggml-small-sw-cv14-q5_0.bin path=models/ggml-small-sw-cv14-q5_0.bin size=175209680 sha256=a8610565fe9ebed140d799b30771c984d85e08eb21f17365845fb4c357a510ce
+
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :nativelib:preBuild UP-TO-DATE
+> Task :nativelib:preDebugBuild UP-TO-DATE
+> Task :nativelib:processDebugNavigationResources UP-TO-DATE
+> Task :app:processDebugNavigationResources
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :nativelib:generateDebugBuildConfig UP-TO-DATE
+> Task :nativelib:generateDebugResources UP-TO-DATE
+> Task :nativelib:packageDebugResources UP-TO-DATE
+> Task :nativelib:parseDebugLocalResources UP-TO-DATE
+> Task :nativelib:generateDebugRFile UP-TO-DATE
+> Task :nativelib:compileDebugKotlin UP-TO-DATE
+> Task :nativelib:javaPreCompileDebug UP-TO-DATE
+> Task :nativelib:compileDebugJavaWithJavac UP-TO-DATE
+> Task :nativelib:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :nativelib:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :nativelib:extractDeepLinksDebug UP-TO-DATE
+> Task :nativelib:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :nativelib:mapDebugSourceSetPaths UP-TO-DATE
+> Task :nativelib:compileDebugLibraryResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :nativelib:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :nativelib:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :nativelib:generateDebugAssets UP-TO-DATE
+> Task :nativelib:mergeDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJniLibFolders
+> Task :nativelib:bundleLibRuntimeToDirDebug
+> Task :app:checkDebugDuplicateClasses
+
+> Task :nativelib:configureCMakeRelease[arm64-v8a]
+C/C++: CMake Warning at CMakeLists.txt:632 (message):
+C/C++:   IPO/LTO is not supported for whisper_v8fp16_va: Change Dir:
+C/C++:   /tmp/Survey2026-ai-evidence-assessment/nativelib/.cxx/Release/4s4u135e/arm64-v8a/CMakeFiles/_CMakeLTOTest-CXX/bin
+C/C++:   
+C/C++:   Run Build Command(s):/Users/negi/Library/Android/sdk/cmake/3.22.1/bin/ninja
+C/C++:   && [1/4] Building CXX object CMakeFiles/foo.dir/foo.cpp.o
+C/C++:   [2/4] Building CXX object CMakeFiles/boo.dir/main.cpp.o
+C/C++:   [3/4] Linking CXX static library libfoo.a
+C/C++:   [4/4] Linking CXX executable boo
+C/C++:   FAILED: boo
+C/C++:   : &&
+C/C++:   /Users/negi/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++
+C/C++:   --target=armv7-none-linux-androideabi21
+C/C++:   --sysroot=/Users/negi/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/sysroot
+C/C++:   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables
+C/C++:   -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2
+C/C++:   -march=armv7-a -mthumb -Wformat -Werror=format-security -flto=thin
+C/C++:   -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment
+C/C++:   -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined
+C/C++:   -Qunused-arguments -fuse-ld=gold CMakeFiles/boo.dir/main.cpp.o -o boo
+C/C++:   libfoo.a -latomic -lm && :
+C/C++:   clang++: error: invalid linker name in argument '-fuse-ld=gold'
+C/C++:   clang++: error: invalid linker name in argument '-fuse-ld=gold'
+C/C++:   ninja: build stopped: subcommand failed.
+C/C++:   
+C/C++: Call Stack (most recent call first):
+C/C++:   CMakeLists.txt:688 (build_whisper_library)
+C/C++: CMake Warning at CMakeLists.txt:632 (message):
+C/C++:   IPO/LTO is not supported for whisper: Change Dir:
+C/C++:   /tmp/Survey2026-ai-evidence-assessment/nativelib/.cxx/Release/4s4u135e/arm64-v8a/CMakeFiles/_CMakeLTOTest-CXX/bin
+C/C++:   
+C/C++:   Run Build Command(s):/Users/negi/Library/Android/sdk/cmake/3.22.1/bin/ninja
+C/C++:   && [1/4] Building CXX object CMakeFiles/foo.dir/foo.cpp.o
+C/C++:   [2/4] Building CXX object CMakeFiles/boo.dir/main.cpp.o
+C/C++:   [3/4] Linking CXX static library libfoo.a
+C/C++:   [4/4] Linking CXX executable boo
+C/C++:   FAILED: boo
+C/C++:   : &&
+C/C++:   /Users/negi/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++
+C/C++:   --target=armv7-none-linux-androideabi21
+C/C++:   --sysroot=/Users/negi/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/sysroot
+C/C++:   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables
+C/C++:   -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2
+C/C++:   -march=armv7-a -mthumb -Wformat -Werror=format-security -flto=thin
+C/C++:   -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment
+C/C++:   -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined
+C/C++:   -Qunused-arguments -fuse-ld=gold CMakeFiles/boo.dir/main.cpp.o -o boo
+C/C++:   libfoo.a -latomic -lm && :
+C/C++:   clang++: error: invalid linker name in argument '-fuse-ld=gold'
+C/C++:   clang++: error: invalid linker name in argument '-fuse-ld=gold'
+C/C++:   ninja: build stopped: subcommand failed.
+C/C++:   
+C/C++: Call Stack (most recent call first):
+C/C++:   CMakeLists.txt:694 (build_whisper_library)
+C/C++: CMake Warning:
+C/C++:   Manually-specified variables were not used by the project:
+C/C++:     WHISPER_EXTRA
+
+> Task :app:mergeExtDexDebug
+> Task :nativelib:buildCMakeRelease[arm64-v8a]
+> Task :nativelib:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :nativelib:mergeDebugNativeLibs
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:mergeDebugAndroidTestManifest
+> Task :nativelib:copyDebugJniLibsProjectOnly
+> Task :app:processDebugAndroidTestManifest
+> Task :app:generateDebugAndroidTestBuildConfig
+> Task :app:generateDebugAndroidTestResources
+> Task :app:packageDebugAndroidTestResources
+> Task :app:processDebugAndroidTestNavigationResources
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:javaPreCompileDebugAndroidTest
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:parseDebugAndroidTestLocalResources
+> Task :app:mergeDebugNativeLibs
+> Task :app:generateDebugAndroidTestGlobalSynthetics
+> Task :app:generateDebugAndroidTestRFile
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:stripDebugDebugSymbols
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:compileDebugAndroidTestNavigationResources
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugAndroidTestNativeLibs
+> Task :app:mergeDebugAndroidTestResources
+> Task :app:stripDebugAndroidTestDebugSymbols
+> Task :app:processDebugAndroidTestResources
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:processDebugResources
+
+> Task :app:compileDebugKotlin
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/main/kotlin/com/negi/survey/slm/AiRepository.kt:1129:25 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt:5536:53 Elvis operator (?:) always returns the left operand of non-nullable type 'Conversation'.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :app:testDebugUnitTest
+
+> Task :app:compileDebugAndroidTestKotlin
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/androidTest/java/com/negi/survey/ModelAssetRule.kt:622:37 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/androidTest/java/com/negi/survey/ModelAssetRule.kt:625:34 Elvis operator (?:) always returns the left operand of non-nullable type 'ResponseBody'.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/androidTest/java/com/negi/survey/screens/AiScreenInteractionTest.kt:210:72 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/androidTest/java/com/negi/survey/slm/ConstrainedEvalRepositoryTest.kt:40:123 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/androidTest/java/com/negi/survey/vm/AiViewModelSurveyBaseTest.kt:1214:33 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/androidTest/java/com/negi/survey/vm/AiViewModelSurveyBaseTest.kt:1219:33 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:56:62 Unnecessary non-null assertion (!!) on a non-null receiver of type 'BigDecimal'.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:57:48 Condition is always 'true'.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:58:25 Unnecessary non-null assertion (!!) on a non-null receiver of type 'BigDecimal'.
+
+> Task :app:compileDebugAndroidTestJavaWithJavac
+> Task :app:processDebugAndroidTestJavaRes
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+
+[Incubating] Problems report is available at: file:///private/tmp/Survey2026-ai-evidence-assessment/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 32s
+103 actionable tasks: 74 executed, 29 up-to-date

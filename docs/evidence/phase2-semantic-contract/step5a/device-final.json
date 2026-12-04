@@ -1,0 +1,12 @@
+{
+  "serial": "55191JEBF03764",
+  "model": "Pixel 9a",
+  "android": "16",
+  "api": 36,
+  "modelSha256BeforeAndAfter": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4",
+  "stayAwake": 15,
+  "nativeTerminals": 2,
+  "confirmedSessionCleanups": 2,
+  "unsafeRuntimeOutcomes": 0,
+  "followupCalls": 0
+}

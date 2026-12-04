@@ -1,0 +1,14 @@
+{
+  "previousEvidenceFilesUnchanged": 224,
+  "executedSourceFilesVerified": 268,
+  "executedApksVerified": 2,
+  "restoredTrackedSourceFiles": 6,
+  "plannedRequests": 16,
+  "actualEvals": 2,
+  "actualSdkSends": 2,
+  "nativeTerminals": 2,
+  "confirmedSessionCleanups": 2,
+  "followups": 0,
+  "candidateRejected": true,
+  "retainedProductionDiff": false
+}

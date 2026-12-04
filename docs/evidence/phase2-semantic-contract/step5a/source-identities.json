@@ -1,0 +1,7 @@
+{
+  "app/src/testShared/kotlin/com/negi/survey/AnimalsSemanticCandidate.kt": "373ad2784ea19bf9f71c11ae014440a4dba65774d230a4bea23f123c6eb6262f",
+  "app/src/test/kotlin/com/negi/survey/AnimalsSemanticCandidateTest.kt": "35abb1c42c719a83abb757d2588e72ef1b9c886d555ea369c92b628b4fe14405",
+  "app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputInstrumentationTest.kt": "06256eaf836bb0852ec8a3843bb3dc6a612b63e895d25bdc9625a96411095bb5",
+  "app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputs.kt": "06e52fce2487f40985c4f61b97855e227f696a9a603fd08d42859bba65b57e93",
+  "app/src/androidTest/java/com/negi/survey/screens/ComponentAssessmentInstrumentationTest.kt": "d3218c82af6436685742e733402d2c44a949515defb6b53d134566f19627cf66"
+}

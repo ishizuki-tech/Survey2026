@@ -1,0 +1,10 @@
+{
+  "scannedFiles": 97,
+  "allUtf8": true,
+  "binaryOrCredentialPatternFindings": [],
+  "plannedAnswerRecordsMatchedToSyntheticFixtureLiterals": 24,
+  "uniqueSyntheticAnswers": 10,
+  "note": "Local paths and device serial are retained artifact identities. Pattern scan is not a guarantee against every secret format.",
+  "finalStagedFilesScanned": 106,
+  "finalStagedFindings": []
+}

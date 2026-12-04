@@ -18,7 +18,10 @@ class ComponentAssessmentInputInstrumentationTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val run = InstrumentationRegistry.getArguments().getString("COMPONENT_PREFLIGHT_RUN_ID") ?: "preflight1"
         check(run.matches(Regex("[a-zA-Z0-9_-]+")))
-        val output = File(context.filesDir, "component_assessment_step3ab/$run-send.ndjson")
+        val semanticExperiment = InstrumentationRegistry.getArguments().getString("ANIMALS_SEMANTIC_EXPERIMENT") == "true"
+        val directory = if (semanticExperiment) "semantic_contract_step5a" else "component_assessment_step3ab"
+        val count = if (semanticExperiment) 8 else 24
+        val output = File(context.filesDir, "$directory/$run-send.ndjson")
         check(!output.exists())
         val manifest = mutableListOf<JsonObject>()
         val repositories = mutableListOf<LiteRtRepository>()
@@ -45,7 +48,8 @@ class ComponentAssessmentInputInstrumentationTest {
                     val config = SurveyConfigLoader.fromAssetsStrictValidated(context, language.configAsset)
                     val repo = LiteRtRepository(Model("fake-input-capture", "/no-model"), config, context)
                     repositories += repo
-                    for (fixture in ComponentAssessmentFixtures.fixtures(language)) for (arm in listOf("A1", "A2")) {
+                    for (fixture in if (semanticExperiment) AnimalsSemanticCandidate.fixtures(language) else ComponentAssessmentFixtures.fixtures(language))
+                        for (arm in if (semanticExperiment) listOf("B0", "B1") else listOf("A1", "A2")) {
                         val prepared = ComponentAssessmentInputs.prepare(context, config, language, fixture, arm, repo)
                         val approved = prepared.record
                         suspend fun submit(actual: JsonObject) {
@@ -89,18 +93,24 @@ class ComponentAssessmentInputInstrumentationTest {
                         manifest += approved
                     }
                 }
-                assertEquals(24, submitted); assertEquals(24, send.captures.size)
+                assertEquals(count, submitted); assertEquals(count, send.captures.size)
             }
             for (language in FixtureLanguage.entries) {
                 val pairs = manifest.filter { it["language"]!!.jsonPrimitive.content == language.code }.groupBy { it["fixtureId"] }
                 for (pair in pairs.values) {
                     val a = pair[0]; val b = pair[1]
-                    for (key in listOf("nodeId", "language", "configAsset", "configSha256", "question", "answer", "answeredContext", "catalog", "effective")) assertEquals(key, a[key], b[key])
+                    for (key in listOf("nodeId", "language", "configAsset", "configSha256", "question", "answer", "answeredContext", "effective", "schema")) assertEquals(key, a[key], b[key])
+                    if (semanticExperiment) {
+                        val old = a.getValue("catalog").jsonObject.getValue("animals").jsonPrimitive.content
+                        val replacement = AnimalsSemanticCandidate.description(language)
+                        assertEquals(JsonObject(a.getValue("catalog").jsonObject + ("animals" to JsonPrimitive(replacement))), b["catalog"])
+                        assertEquals(a.getValue("prompt").jsonPrimitive.content.replace("\n- animals: $old", "\n- animals: $replacement"), b.getValue("prompt").jsonPrimitive.content)
+                    } else assertEquals(a["catalog"], b["catalog"])
                 }
             }
-            val destination = File(context.filesDir, "component_assessment_step3ab/input-manifest.json")
+            val destination = File(context.filesDir, "$directory/input-manifest.json")
             destination.writeText(JsonArray(manifest).toString()+"\n")
-            println("COMPONENT_INPUT_DRY_RUN requests=24 invalidMetadataRejections=216 sdkEmptyQuestionRejections=24 nativeInferences=0")
+            println("COMPONENT_INPUT_DRY_RUN requests=$count invalidMetadataRejections=${count * 9} sdkEmptyQuestionRejections=$count nativeInferences=0")
         } finally {
             for (repo in repositories) {
                 val f = LiteRtRepository::class.java.getDeclaredField("repoScope").apply { isAccessible = true }

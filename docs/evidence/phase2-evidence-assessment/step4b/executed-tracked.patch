@@ -1,0 +1,241 @@
+diff --git a/app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputInstrumentationTest.kt b/app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputInstrumentationTest.kt
+index 759577e..5fc3657 100644
+--- a/app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputInstrumentationTest.kt
++++ b/app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputInstrumentationTest.kt
+@@ -18,7 +18,11 @@ class ComponentAssessmentInputInstrumentationTest {
+         val context = InstrumentationRegistry.getInstrumentation().targetContext
+         val run = InstrumentationRegistry.getArguments().getString("COMPONENT_PREFLIGHT_RUN_ID") ?: "preflight1"
+         check(run.matches(Regex("[a-zA-Z0-9_-]+")))
+-        val output = File(context.filesDir, "component_assessment_step3ab/$run-send.ndjson")
++        val evidenceExperiment = InstrumentationRegistry.getArguments().getString("EVIDENCE_EXPERIMENT") == "true"
++        val outputCap = if (evidenceExperiment) 256 else 64
++        val directory = if (evidenceExperiment) "evidence_assessment_step4b" else "component_assessment_step3ab"
++        val count = if (evidenceExperiment) 16 else 24
++        val output = File(context.filesDir, "$directory/$run-send.ndjson")
+         check(!output.exists())
+         val manifest = mutableListOf<JsonObject>()
+         val repositories = mutableListOf<LiteRtRepository>()
+@@ -34,7 +38,7 @@ class ComponentAssessmentInputInstrumentationTest {
+                 val conversation = constructor.newInstance(0L, mockk<ToolManager>(), true, true) as Conversation
+                 send.attach(conversation)
+                 every { SLM.runInference(any(), any(), any(), any(), any(), any(), any(), any(), any()) } answers {
+-                    conversation.sendMessageAsync(arg<String>(1), mockk<MessageCallback>(), maxOutputToken = 64,
++                    conversation.sendMessageAsync(arg<String>(1), mockk<MessageCallback>(), maxOutputToken = effectiveRequestOutputCap(format = arg<ExperimentalEvalFormat?>(8)),
+                         responseFormat = arg<ExperimentalEvalFormat?>(8)?.toResponseFormat())
+                     submitted++
+                     arg<(Long) -> Unit>(7)(submitted.toLong())
+@@ -45,8 +49,9 @@ class ComponentAssessmentInputInstrumentationTest {
+                     val config = SurveyConfigLoader.fromAssetsStrictValidated(context, language.configAsset)
+                     val repo = LiteRtRepository(Model("fake-input-capture", "/no-model"), config, context)
+                     repositories += repo
+-                    for (fixture in ComponentAssessmentFixtures.fixtures(language)) for (arm in listOf("A1", "A2")) {
+-                        val prepared = ComponentAssessmentInputs.prepare(context, config, language, fixture, arm, repo)
++                    for (fixture in if (evidenceExperiment) EvidenceAssessmentFixtures.fixtures(language) else ComponentAssessmentFixtures.fixtures(language))
++                        for (arm in if (evidenceExperiment) listOf("A1", "A3") else listOf("A1", "A2")) {
++                        val prepared = ComponentAssessmentInputs.prepare(context, config, language, fixture, arm, repo, outputCap = outputCap)
+                         val approved = prepared.record
+                         suspend fun submit(actual: JsonObject) {
+                             ComponentAssessmentInputs.validate(actual, approved)
+@@ -80,7 +85,7 @@ class ComponentAssessmentInputInstrumentationTest {
+                         send.approved = approved
+                         assertThrows(IllegalStateException::class.java) {
+                             conversation.sendMessageAsync(prepared.prompt.replace(approved.getValue("question").jsonPrimitive.content, ""),
+-                                mockk<MessageCallback>(), maxOutputToken = 64, responseFormat = prepared.format.toResponseFormat())
++                                mockk<MessageCallback>(), maxOutputToken = outputCap, responseFormat = prepared.format.toResponseFormat())
+                         }
+                         assertEquals(before, send.captures.size)
+                         submit(approved)
+@@ -89,7 +94,7 @@ class ComponentAssessmentInputInstrumentationTest {
+                         manifest += approved
+                     }
+                 }
+-                assertEquals(24, submitted); assertEquals(24, send.captures.size)
++                assertEquals(count, submitted); assertEquals(count, send.captures.size)
+             }
+             for (language in FixtureLanguage.entries) {
+                 val pairs = manifest.filter { it["language"]!!.jsonPrimitive.content == language.code }.groupBy { it["fixtureId"] }
+@@ -98,9 +103,9 @@ class ComponentAssessmentInputInstrumentationTest {
+                     for (key in listOf("nodeId", "language", "configAsset", "configSha256", "question", "answer", "answeredContext", "catalog", "effective")) assertEquals(key, a[key], b[key])
+                 }
+             }
+-            val destination = File(context.filesDir, "component_assessment_step3ab/input-manifest.json")
++            val destination = File(context.filesDir, "$directory/input-manifest.json")
+             destination.writeText(JsonArray(manifest).toString()+"\n")
+-            println("COMPONENT_INPUT_DRY_RUN requests=24 invalidMetadataRejections=216 sdkEmptyQuestionRejections=24 nativeInferences=0")
++            println("COMPONENT_INPUT_DRY_RUN requests=$count invalidMetadataRejections=${count * 9} sdkEmptyQuestionRejections=$count nativeInferences=0")
+         } finally {
+             for (repo in repositories) {
+                 val f = LiteRtRepository::class.java.getDeclaredField("repoScope").apply { isAccessible = true }
+diff --git a/app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputs.kt b/app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputs.kt
+index a78a9a8..85026cc 100644
+--- a/app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputs.kt
++++ b/app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputs.kt
+@@ -18,8 +18,10 @@ internal object ComponentAssessmentInputs {
+     fun sha(value: String): String = sha(value.toByteArray())
+ 
+     fun prepare(context: Context, config: SurveyConfig, language: FixtureLanguage, fixture: SemanticFixture,
+-        arm: String, repo: Repository, model: Model? = null): ComponentRequest {
+-        require(arm in setOf("A1", "A2"))
++        arm: String, repo: Repository, model: Model? = null, outputCap: Int = 64): ComponentRequest {
++        require(arm in setOf("A1", "A2", "A3"))
++        require(outputCap == 64 || (outputCap == 256 && arm in setOf("A1", "A3")))
++        require(arm != "A3" || outputCap == 256)
+         val canonical = SurveyConfigLoader.fromAssetsStrictValidated(context, language.configAsset)
+         val original = ComponentAssessmentFixtures.fixtures(language).single { it.fixtureId == fixture.fixtureId }
+         check(fixture == original) { "Fixture answer/node mismatch." }
+@@ -37,10 +39,13 @@ internal object ComponentAssessmentInputs {
+         val catalog = node.requiredComponentCatalog
+         val ids = catalog.map { it.id }
+         val prompt = if (arm == "A1") repo.buildPrompt(survey.getEvalPrompt(node.id, question, original.answer), PromptPhase.EVAL)
++            else if (arm == "A3") EvidenceAssessmentContract.prompt(question, original.answer, catalog)
+             else ComponentAssessmentContract.prompt(question, original.answer, catalog)
+         check(prompt.contains(question) && prompt.contains(original.answer))
+         check(!prompt.contains(original.fixtureId) && !prompt.contains("expectedStatuses") && !prompt.contains("expectedDecision"))
+-        val format = if (arm == "A1") ConstrainedEvalContract.format(PromptPhase.EVAL, ids)!! else ComponentAssessmentContract.format(ids)
++        val baseFormat = if (arm == "A1") ConstrainedEvalContract.format(PromptPhase.EVAL, ids)!!
++            else if (arm == "A3") EvidenceAssessmentContract.format(ids) else ComponentAssessmentContract.format(ids)
++        val format = if (outputCap == 256) baseFormat.copy(outputTokenCap = 256) else baseFormat
+         val sampling = survey.samplingProfileFor(node.id, PromptPhase.EVAL)
+         val slm = canonical.slm
+         val k = checkNotNull(slm.topK); val p = checkNotNull(slm.topP).toFloat()
+@@ -59,7 +64,7 @@ internal object ComponentAssessmentInputs {
+             put("question", question); put("answer", original.answer); put("answeredContext", "")
+             put("contextReason", "Fresh independent survey; no answered followup pairs are planned in this matrix.")
+             putJsonObject("catalog") { catalog.forEach { put(it.id, it.text) } }
+-            putJsonObject("effective") { put("configAsset", language.configAsset); put("strictGpu", true); put("topK", k); put("topP", p); put("temperature", temp); put("engineMaxTokens", capacity); put("requestOutputTokenCap", 64) }
++            putJsonObject("effective") { put("configAsset", language.configAsset); put("strictGpu", true); put("topK", k); put("topP", p); put("temperature", temp); put("engineMaxTokens", capacity); put("requestOutputTokenCap", outputCap) }
+             put("schema", Json.parseToJsonElement(format.schema)); put("prompt", prompt); put("promptSha256", sha(prompt))
+         }
+         return ComponentRequest(record, prompt, format, sampling)
+diff --git a/app/src/androidTest/java/com/negi/survey/ComponentAssessmentSendCapture.kt b/app/src/androidTest/java/com/negi/survey/ComponentAssessmentSendCapture.kt
+index 1052bd5..e5b4dcb 100644
+--- a/app/src/androidTest/java/com/negi/survey/ComponentAssessmentSendCapture.kt
++++ b/app/src/androidTest/java/com/negi/survey/ComponentAssessmentSendCapture.kt
+@@ -41,7 +41,7 @@ internal class ComponentAssessmentSendCapture(private val output: File, private
+             val format = arg<ResponseFormat?>(8)
+             check(arg<Map<*, *>>(2).isEmpty()) { "Unexpected SDK context." }
+             check(text == expected.getValue("prompt").jsonPrimitive.content) { "SDK prompt identity mismatch." }
+-            check(arg<Int?>(6) == 64) { "SDK token cap mismatch." }
++            check(arg<Int?>(6) == expected.getValue("effective").jsonObject.getValue("requestOutputTokenCap").jsonPrimitive.int) { "SDK token cap mismatch." }
+             check(format?.schemaOrPattern == expected.getValue("schema").toString()) { "SDK schema mismatch." }
+             val record = buildJsonObject {
+                 expected.forEach { (k, v) -> put(k, v) }
+diff --git a/app/src/androidTest/java/com/negi/survey/screens/ComponentAssessmentInstrumentationTest.kt b/app/src/androidTest/java/com/negi/survey/screens/ComponentAssessmentInstrumentationTest.kt
+index 15c478f..cf683fe 100644
+--- a/app/src/androidTest/java/com/negi/survey/screens/ComponentAssessmentInstrumentationTest.kt
++++ b/app/src/androidTest/java/com/negi/survey/screens/ComponentAssessmentInstrumentationTest.kt
+@@ -35,21 +35,25 @@ class ComponentAssessmentInstrumentationTest : AiViewModelSurveyBase() {
+         check(strictRuntime) { "Assessment experiments require strict GPU mode." }
+         val args = InstrumentationRegistry.getArguments()
+         val arm = checkNotNull(args.getString("COMPONENT_ARM"))
+-        check(arm in setOf("A1", "A2"))
++        check(arm in setOf("A1", "A2", "A3"))
++        val evidenceExperiment = args.getString("EVIDENCE_EXPERIMENT") == "true"
++        val outputCap = if (evidenceExperiment) 256 else 64
++        check(!evidenceExperiment || arm in setOf("A1", "A3"))
++        val directory = if (evidenceExperiment) "evidence_assessment_step4b" else "component_assessment_step3ab"
+         val runId = checkNotNull(args.getString("RESULT_RUN_ID"))
+         check(runId.matches(Regex("[a-zA-Z0-9_-]+")))
+-        val fixtures = selectFixtures(ComponentAssessmentFixtures.fixtures(language()), args.getString("FIXTURE_IDS"), null,
++        val fixtures = selectFixtures(if (evidenceExperiment) EvidenceAssessmentFixtures.fixtures(language()) else ComponentAssessmentFixtures.fixtures(language()), args.getString("FIXTURE_IDS"), null,
+             fixtureId = { it.fixtureId }, nodeId = { it.nodeId })
+-        val output = File(appCtx.filesDir, "component_assessment_step3ab/$runId.ndjson")
++        val output = File(appCtx.filesDir, "$directory/$runId.ndjson")
+         check(!output.exists()) { "Never replay an evidence run ID." }
+         output.parentFile!!.mkdirs()
+-        val manifest = Json.parseToJsonElement(File(appCtx.filesDir, "component_assessment_step3ab/input-manifest.json").readText()).jsonArray
+-        ComponentAssessmentSendCapture(File(appCtx.filesDir, "component_assessment_step3ab/$runId-send.ndjson"), true).use { send ->
++        val manifest = Json.parseToJsonElement(File(appCtx.filesDir, "$directory/input-manifest.json").readText()).jsonArray
++        ComponentAssessmentSendCapture(File(appCtx.filesDir, "$directory/$runId-send.ndjson"), true).use { send ->
+         for (fixture in fixtures) {
+             val node = config.graph.nodes.single { it.id == fixture.nodeId }
+             val ids = node.requiredComponentCatalog.map { it.id }
+             val expected = ComponentAssessmentFixtures.expectedStatuses(fixture, ids)
+-            val prepared = ComponentAssessmentInputs.prepare(appCtx, config, language(), fixture, arm, repo, model)
++            val prepared = ComponentAssessmentInputs.prepare(appCtx, config, language(), fixture, arm, repo, model, outputCap)
+             val approved = manifest.map { it.jsonObject }.single { it["arm"]!!.jsonPrimitive.content == arm && it["language"]!!.jsonPrimitive.content == language().code && it["fixtureId"]!!.jsonPrimitive.content == fixture.fixtureId }
+             ComponentAssessmentInputs.validate(prepared.record, approved)
+             val question = prepared.record.getValue("question").jsonPrimitive.content
+@@ -84,7 +88,8 @@ class ComponentAssessmentInstrumentationTest : AiViewModelSurveyBase() {
+             val elapsed = SystemClock.elapsedRealtime() - start
+             val finished = attempt.getOrNull()
+             val response = finished?.rawResponse ?: raw.toString()
+-            val parsed = if (arm == "A2") ComponentAssessmentContract.parse(response, ids) else null
++            val parsed = if (arm == "A3") EvidenceAssessmentContract.parse(response, ids, fixture.answer)
++                else if (arm == "A2") ComponentAssessmentContract.parse(response, ids) else null
+             val admission = if (arm == "A1") SurveyAiPolicy.evaluateAdmission(response, false, finished?.error ?: attempt.exceptionOrNull()?.message,
+                 2, requiredComponentIds = ids) else null
+             val decision = parsed?.decision?.name ?: admission!!.decision.name
+@@ -110,10 +115,10 @@ class ComponentAssessmentInstrumentationTest : AiViewModelSurveyBase() {
+                 put("experimentalAssessmentDecision", parsed?.decision?.name?.let(::JsonPrimitive) ?: JsonNull)
+                 put("experimentalAssessmentValid", parsed?.valid?.let(::JsonPrimitive) ?: JsonNull)
+                 put("assessmentError", parsed?.error?.let(::JsonPrimitive) ?: JsonNull)
+-                put("declaredSchemaCompliant", if (parsed != null) JsonPrimitive(parsed.valid) else ConstrainedEvalContract.measure(response, ids).getValue("schemaCompliant"))
++                put("declaredSchemaCompliant", if (arm == "A3") JsonPrimitive(EvidenceAssessmentContract.parse(response, ids, fixture.answer, validateEvidence = false).valid) else if (parsed != null) JsonPrimitive(parsed.valid) else ConstrainedEvalContract.measure(response, ids).getValue("schemaCompliant"))
+                 put("rawContractCompliant", if (arm == "A1") ConstrainedEvalContract.measure(response, ids).getValue("rawContractCompliant") else JsonNull)
+-                put("schemaComplianceMethod", if (arm == "A2") "Strict application validator of declared finite object/status schema, additionally rejecting duplicate keys; not independent native keyword proof." else "Existing independent EVAL metric validator")
+-                put("componentStatusSource", if (arm == "A2") "Explicit model statuses" else "Inferred from admitted missing_points; A1 has no separate ambiguous status")
++                put("schemaComplianceMethod", if (arm != "A1") "Strict application validator of declared finite object/status schema, additionally rejecting duplicate keys; not independent native keyword proof." else "Existing independent EVAL metric validator")
++                put("componentStatusSource", if (arm != "A1") "Explicit model statuses" else "Inferred from admitted missing_points; A1 has no separate ambiguous status")
+                 putJsonObject("observedStatuses") { observed.forEach { (id, status) -> put(id, status) } }
+                 putJsonObject("expectedStatuses") { expected.forEach { (id, statuses) -> put(id, JsonArray(statuses.map(::JsonPrimitive))) } }
+                 put("expectedDecision", fixture.expectedDecision.name); put("decisionAgreement", decision == fixture.expectedDecision.name)
+@@ -129,8 +134,10 @@ class ComponentAssessmentInstrumentationTest : AiViewModelSurveyBase() {
+                     put("topK", model.getIntConfigValue(ConfigKey.TOP_K, -1)); put("topP", model.getFloatConfigValue(ConfigKey.TOP_P, -1f))
+                     put("temperature", sampling?.temperature ?: model.getFloatConfigValue(ConfigKey.TEMPERATURE, -1f))
+                     put("engineMaxTokens", model.getIntConfigValue(ConfigKey.MAX_TOKENS, -1))
+-                    put("requestOutputTokenCap", 64)
++                    put("requestOutputTokenCap", outputCap)
+                 }
++                put("outputCharacters", response.codePointCount(0, response.length))
++                put("outputUtf8Bytes", response.toByteArray(Charsets.UTF_8).size)
+                 put("outputTokenCount", JsonNull)
+             }
+             FileOutputStream(output, true).use { it.write((result.toString() + "\n").toByteArray()); it.fd.sync() }
+diff --git a/app/src/main/kotlin/com/negi/survey/slm/ExperimentalEvalFormat.kt b/app/src/main/kotlin/com/negi/survey/slm/ExperimentalEvalFormat.kt
+index f34eba6..ece19df 100644
+--- a/app/src/main/kotlin/com/negi/survey/slm/ExperimentalEvalFormat.kt
++++ b/app/src/main/kotlin/com/negi/survey/slm/ExperimentalEvalFormat.kt
+@@ -5,8 +5,9 @@ import kotlinx.serialization.json.Json
+ import kotlinx.serialization.json.JsonObject
+ 
+ /** Immutable, explicitly requested EVAL-only format. Production requests default to null. */
+-data class ExperimentalEvalFormat(val schema: String) {
++data class ExperimentalEvalFormat(val schema: String, val outputTokenCap: Int? = null) {
+     init {
++        require(outputTokenCap == null || outputTokenCap == 256) { "Experimental EVAL cap must be 256." }
+         require(Json.parseToJsonElement(schema) is JsonObject) { "EVAL schema must be a JSON object." }
+     }
+ 
+@@ -21,3 +22,7 @@ data class ExperimentalEvalFormat(val schema: String) {
+ internal fun requireResponseFormatToolsAllowed(enabled: Boolean, tools: List<*>) {
+     require(!enabled || tools.isEmpty()) { "Experimental EVAL response format cannot be combined with tools." }
+ }
++
++/** Resolves one request only; ordinary and FOLLOWUP requests retain their existing clamp. */
++internal fun effectiveRequestOutputCap(requested: Int = 64, format: ExperimentalEvalFormat? = null): Int =
++    format?.outputTokenCap ?: requested.coerceIn(1, 64)
+diff --git a/app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt b/app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt
+index 3c48e40..832ad3d 100644
+--- a/app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt
++++ b/app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt
+@@ -1390,10 +1390,6 @@ object LiteRtLM {
+     /** Sanitize Temperature - typical safe band [0, 2]. */
+     private fun sanitizeTemperature(t: Float): Float = t.takeIf { it in 0f..2f } ?: DEFAULT_TEMPERATURE
+ 
+-    /** Sanitize a per-request decode limit used by normal and diagnostic warm-up requests. */
+-    private fun sanitizeMaxOutputTokens(maxOutputTokens: Int): Int =
+-        maxOutputTokens.coerceIn(1, MAX_OUTPUT_TOKENS_PER_REQUEST)
+-
+     /** Clean and compress error messages for UI/logging. */
+     private fun cleanError(msg: String?): String {
+         return msg
+@@ -4801,7 +4797,7 @@ object LiteRtLM {
+     ) {
+         val key = runtimeKey(model)
+         throwIfPoisoned(key)
+-        val effectiveMaxOutputTokens = sanitizeMaxOutputTokens(maxOutputTokens)
++        val effectiveMaxOutputTokens = effectiveRequestOutputCap(maxOutputTokens, evalFormat)
+ 
+         ioScope.launch {
+             val startupFailure =

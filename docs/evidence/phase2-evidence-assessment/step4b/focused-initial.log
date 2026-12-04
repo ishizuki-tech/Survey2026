@@ -1,0 +1,78 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkSubmodule SKIPPED
+
+> Task :app:downloadModel SKIPPED
+Model download skipped.
+
+> Task :app:verifySwahiliAsrModel
+Swahili ASR model verification PASS: source=https://github.com/ishizuki-tech/Survey2026/releases/download/swahili-whisper-models-v1/ggml-small-sw-cv14-q5_0.bin path=models/ggml-small-sw-cv14-q5_0.bin size=175209680 sha256=a8610565fe9ebed140d799b30771c984d85e08eb21f17365845fb4c357a510ce
+
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :nativelib:preBuild UP-TO-DATE
+> Task :nativelib:preDebugBuild UP-TO-DATE
+> Task :nativelib:processDebugNavigationResources
+> Task :app:processDebugNavigationResources
+> Task :nativelib:generateDebugBuildConfig
+> Task :nativelib:generateDebugResources
+> Task :nativelib:packageDebugResources
+> Task :app:javaPreCompileDebug
+> Task :nativelib:javaPreCompileDebug
+> Task :nativelib:writeDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :nativelib:parseDebugLocalResources
+> Task :app:parseDebugLocalResources
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :nativelib:generateDebugRFile
+> Task :app:generateDebugRFile
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :nativelib:extractDeepLinksDebug
+> Task :nativelib:mapDebugSourceSetPaths
+> Task :app:preDebugUnitTestBuild
+> Task :nativelib:compileDebugLibraryResources
+> Task :app:javaPreCompileDebugUnitTest
+> Task :nativelib:processDebugManifest
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+
+> Task :nativelib:compileDebugKotlin
+w: -Xjvm-default is deprecated. Use -jvm-default instead.
+
+> Task :nativelib:compileDebugJavaWithJavac
+> Task :nativelib:processDebugJavaRes
+> Task :nativelib:bundleLibRuntimeToJarDebug
+> Task :nativelib:bundleLibCompileToJarDebug
+
+> Task :app:compileDebugKotlin
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/main/kotlin/com/negi/survey/AppRingLogStore.kt:558:25 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/main/kotlin/com/negi/survey/slm/AiRepository.kt:1129:25 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt:5536:53 Elvis operator (?:) always returns the left operand of non-nullable type 'Conversation'.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+
+> Task :app:compileDebugUnitTestKotlin
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:56:62 Unnecessary non-null assertion (!!) on a non-null receiver of type 'BigDecimal'.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:57:48 Condition is always 'true'.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:58:25 Unnecessary non-null assertion (!!) on a non-null receiver of type 'BigDecimal'.
+
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :app:testDebugUnitTest
+
+[Incubating] Problems report is available at: file:///private/tmp/Survey2026-ai-evidence-assessment/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 28s
+44 actionable tasks: 44 executed

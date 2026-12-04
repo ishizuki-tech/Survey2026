@@ -1,0 +1,9 @@
+{
+  "explicitUserAuthorization": "Build and install isolated app/androidTest APKs, all-eight-request non-inference gate, staged maximum eight EVAL and zero FOLLOWUP; supersedes prior no-build restrictions for Step5A.",
+  "buildApprovedAndExecuted": true,
+  "focusedJvmReused": 15,
+  "integratedJvmRerun": false,
+  "productionBuild": false,
+  "newPromptCandidates": 0,
+  "unsafeRetries": 0
+}

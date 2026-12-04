@@ -35,16 +35,20 @@ class ComponentAssessmentInstrumentationTest : AiViewModelSurveyBase() {
         check(strictRuntime) { "Assessment experiments require strict GPU mode." }
         val args = InstrumentationRegistry.getArguments()
         val arm = checkNotNull(args.getString("COMPONENT_ARM"))
-        check(arm in setOf("A1", "A2"))
+        check(arm in setOf("A1", "A2", "B0", "B1"))
+        val semanticExperiment = args.getString("ANIMALS_SEMANTIC_EXPERIMENT") == "true"
+        check(semanticExperiment == (arm in setOf("B0", "B1")))
+        val constrainedEval = arm != "A2"
+        val directory = if (semanticExperiment) "semantic_contract_step5a" else "component_assessment_step3ab"
         val runId = checkNotNull(args.getString("RESULT_RUN_ID"))
         check(runId.matches(Regex("[a-zA-Z0-9_-]+")))
-        val fixtures = selectFixtures(ComponentAssessmentFixtures.fixtures(language()), args.getString("FIXTURE_IDS"), null,
+        val fixtures = selectFixtures(if (semanticExperiment) AnimalsSemanticCandidate.fixtures(language()) else ComponentAssessmentFixtures.fixtures(language()), args.getString("FIXTURE_IDS"), null,
             fixtureId = { it.fixtureId }, nodeId = { it.nodeId })
-        val output = File(appCtx.filesDir, "component_assessment_step3ab/$runId.ndjson")
+        val output = File(appCtx.filesDir, "$directory/$runId.ndjson")
         check(!output.exists()) { "Never replay an evidence run ID." }
         output.parentFile!!.mkdirs()
-        val manifest = Json.parseToJsonElement(File(appCtx.filesDir, "component_assessment_step3ab/input-manifest.json").readText()).jsonArray
-        ComponentAssessmentSendCapture(File(appCtx.filesDir, "component_assessment_step3ab/$runId-send.ndjson"), true).use { send ->
+        val manifest = Json.parseToJsonElement(File(appCtx.filesDir, "$directory/input-manifest.json").readText()).jsonArray
+        ComponentAssessmentSendCapture(File(appCtx.filesDir, "$directory/$runId-send.ndjson"), true).use { send ->
         for (fixture in fixtures) {
             val node = config.graph.nodes.single { it.id == fixture.nodeId }
             val ids = node.requiredComponentCatalog.map { it.id }
@@ -85,7 +89,7 @@ class ComponentAssessmentInstrumentationTest : AiViewModelSurveyBase() {
             val finished = attempt.getOrNull()
             val response = finished?.rawResponse ?: raw.toString()
             val parsed = if (arm == "A2") ComponentAssessmentContract.parse(response, ids) else null
-            val admission = if (arm == "A1") SurveyAiPolicy.evaluateAdmission(response, false, finished?.error ?: attempt.exceptionOrNull()?.message,
+            val admission = if (constrainedEval) SurveyAiPolicy.evaluateAdmission(response, false, finished?.error ?: attempt.exceptionOrNull()?.message,
                 2, requiredComponentIds = ids) else null
             val decision = parsed?.decision?.name ?: admission!!.decision.name
             val observed = when {
@@ -111,7 +115,7 @@ class ComponentAssessmentInstrumentationTest : AiViewModelSurveyBase() {
                 put("experimentalAssessmentValid", parsed?.valid?.let(::JsonPrimitive) ?: JsonNull)
                 put("assessmentError", parsed?.error?.let(::JsonPrimitive) ?: JsonNull)
                 put("declaredSchemaCompliant", if (parsed != null) JsonPrimitive(parsed.valid) else ConstrainedEvalContract.measure(response, ids).getValue("schemaCompliant"))
-                put("rawContractCompliant", if (arm == "A1") ConstrainedEvalContract.measure(response, ids).getValue("rawContractCompliant") else JsonNull)
+                put("rawContractCompliant", if (constrainedEval) ConstrainedEvalContract.measure(response, ids).getValue("rawContractCompliant") else JsonNull)
                 put("schemaComplianceMethod", if (arm == "A2") "Strict application validator of declared finite object/status schema, additionally rejecting duplicate keys; not independent native keyword proof." else "Existing independent EVAL metric validator")
                 put("componentStatusSource", if (arm == "A2") "Explicit model statuses" else "Inferred from admitted missing_points; A1 has no separate ambiguous status")
                 putJsonObject("observedStatuses") { observed.forEach { (id, status) -> put(id, status) } }
@@ -131,6 +135,8 @@ class ComponentAssessmentInstrumentationTest : AiViewModelSurveyBase() {
                     put("engineMaxTokens", model.getIntConfigValue(ConfigKey.MAX_TOKENS, -1))
                     put("requestOutputTokenCap", 64)
                 }
+                put("outputCharacters", response.codePointCount(0, response.length))
+                put("outputUtf8Bytes", response.toByteArray(Charsets.UTF_8).size)
                 put("outputTokenCount", JsonNull)
             }
             FileOutputStream(output, true).use { it.write((result.toString() + "\n").toByteArray()); it.fd.sync() }

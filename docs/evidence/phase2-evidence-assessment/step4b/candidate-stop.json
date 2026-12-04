@@ -1,0 +1,7 @@
+{
+  "reason": "Confirmed A3 assessment failure",
+  "fixtures": [
+    "Q14b_PARTIAL_FREQUENCY"
+  ],
+  "run": "evidence4b_A3_sw_pilot_frequency_20261203fast"
+}

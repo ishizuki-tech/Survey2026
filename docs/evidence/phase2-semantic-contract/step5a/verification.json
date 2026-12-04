@@ -1,0 +1,17 @@
+{
+  "classification": "PHASE2_SEMANTIC_CANDIDATE_REJECTED",
+  "priorFilesUnchanged": 392,
+  "verifiedSourceFiles": 272,
+  "verifiedApks": 2,
+  "focusedJvmReused": 15,
+  "newAndroidDryRunTests": 1,
+  "fullInputGateRequests": 8,
+  "evalCalls": 2,
+  "unusedEvals": 6,
+  "sdkCaptures": 2,
+  "nativeTerminals": 2,
+  "confirmedSessionCleanups": 2,
+  "followupCalls": 0,
+  "productionDiff": false,
+  "sourceDrift": false
+}

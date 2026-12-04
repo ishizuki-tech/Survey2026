@@ -1,0 +1,7 @@
+{
+  "reason": "Confirmed candidate assessment failure",
+  "fixtures": [
+    "Q14b_PARTIAL_FREQUENCY"
+  ],
+  "run": "semantic5a_B1_sw_pilot_frequency_20261204"
+}

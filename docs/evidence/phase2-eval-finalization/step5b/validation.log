@@ -1,0 +1,110 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkSubmodule SKIPPED
+
+> Task :app:downloadModel SKIPPED
+Model download skipped.
+
+> Task :app:verifySwahiliAsrModel
+Swahili ASR model verification PASS: source=https://github.com/ishizuki-tech/Survey2026/releases/download/swahili-whisper-models-v1/ggml-small-sw-cv14-q5_0.bin path=models/ggml-small-sw-cv14-q5_0.bin size=175209680 sha256=a8610565fe9ebed140d799b30771c984d85e08eb21f17365845fb4c357a510ce
+
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :nativelib:preBuild UP-TO-DATE
+> Task :nativelib:preDebugBuild UP-TO-DATE
+> Task :nativelib:processDebugNavigationResources UP-TO-DATE
+> Task :app:processDebugNavigationResources
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :nativelib:generateDebugBuildConfig UP-TO-DATE
+> Task :nativelib:generateDebugResources UP-TO-DATE
+> Task :nativelib:packageDebugResources UP-TO-DATE
+> Task :nativelib:parseDebugLocalResources UP-TO-DATE
+> Task :nativelib:generateDebugRFile UP-TO-DATE
+> Task :nativelib:compileDebugKotlin UP-TO-DATE
+> Task :nativelib:javaPreCompileDebug UP-TO-DATE
+> Task :nativelib:compileDebugJavaWithJavac UP-TO-DATE
+> Task :nativelib:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :nativelib:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :nativelib:extractDeepLinksDebug UP-TO-DATE
+> Task :nativelib:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :nativelib:mapDebugSourceSetPaths UP-TO-DATE
+> Task :nativelib:compileDebugLibraryResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :nativelib:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :nativelib:processDebugJavaRes UP-TO-DATE
+> Task :nativelib:checkDebugAarMetadata
+> Task :nativelib:extractDebugAnnotations
+> Task :nativelib:extractDeepLinksForAarDebug
+> Task :nativelib:generateDebugAssets UP-TO-DATE
+> Task :nativelib:mergeDebugAssets UP-TO-DATE
+> Task :nativelib:mergeDebugGeneratedProguardFiles
+> Task :nativelib:mergeDebugConsumerProguardFiles
+> Task :nativelib:prepareDebugArtProfile
+> Task :nativelib:prepareLintJarForPublish
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :nativelib:createFullJarDebug
+> Task :nativelib:writeDebugLintModelMetadata
+> Task :app:extractProguardFiles
+> Task :nativelib:extractProguardFiles
+> Task :nativelib:mergeDebugJavaResource
+> Task :nativelib:generateDebugLintModel
+> Task :nativelib:syncDebugLibJars
+> Task :nativelib:bundleDebugLocalLintAar
+> Task :app:processDebugManifestForPackage
+> Task :nativelib:preDebugAndroidTestBuild UP-TO-DATE
+> Task :nativelib:generateDebugAndroidTestLintModel
+> Task :nativelib:preDebugUnitTestBuild UP-TO-DATE
+> Task :nativelib:generateDebugUnitTestLintModel
+> Task :app:processDebugResources
+> Task :nativelib:lintAnalyzeDebugUnitTest
+> Task :nativelib:lintAnalyzeDebugAndroidTest
+> Task :nativelib:lintAnalyzeDebug
+
+> Task :app:compileDebugKotlin
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/main/kotlin/com/negi/survey/slm/AiRepository.kt:1129:25 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt:5540:53 Elvis operator (?:) always returns the left operand of non-nullable type 'Conversation'.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:generateDebugLintReportModel
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction (file:/Users/negi/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy/1.18.2/7ac991b4bd502e2567efcdecc0d2e9b3f7dd3859/byte-buddy-1.18.2.jar)
+WARNING: Please consider reporting this to the maintainers of class net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:testDebugUnitTest
+> Task :app:lintAnalyzeDebug
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///private/tmp/Survey2026-ai-evidence-assessment/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///private/tmp/Survey2026-ai-evidence-assessment/app/build/reports/lint-results-debug.sarif
+
+> Task :app:lintDebug
+
+[Incubating] Problems report is available at: file:///private/tmp/Survey2026-ai-evidence-assessment/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 53s
+73 actionable tasks: 43 executed, 30 up-to-date

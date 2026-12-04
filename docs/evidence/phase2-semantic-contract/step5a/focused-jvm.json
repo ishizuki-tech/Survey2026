@@ -1,0 +1,42 @@
+[
+  {
+    "name": "com.negi.survey.ComponentAssessmentCatalogTest",
+    "tests": "2",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T17:08:44.610Z",
+    "hostname": "Negis-MacBook-Pro.local",
+    "time": "0.091"
+  },
+  {
+    "name": "com.negi.survey.ConstrainedEvalContractTest",
+    "tests": "8",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T17:08:44.706Z",
+    "hostname": "Negis-MacBook-Pro.local",
+    "time": "0.032"
+  },
+  {
+    "name": "com.negi.survey.slm.ConstrainedEvalAdmissionTest",
+    "tests": "3",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T17:08:44.793Z",
+    "hostname": "Negis-MacBook-Pro.local",
+    "time": "0.004"
+  },
+  {
+    "name": "com.negi.survey.AnimalsSemanticCandidateTest",
+    "tests": "2",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T17:08:43.938Z",
+    "hostname": "Negis-MacBook-Pro.local",
+    "time": "0.671"
+  }
+]

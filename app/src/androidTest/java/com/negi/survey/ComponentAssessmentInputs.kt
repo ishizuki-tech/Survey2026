@@ -19,15 +19,18 @@ internal object ComponentAssessmentInputs {
 
     fun prepare(context: Context, config: SurveyConfig, language: FixtureLanguage, fixture: SemanticFixture,
         arm: String, repo: Repository, model: Model? = null): ComponentRequest {
-        require(arm in setOf("A1", "A2"))
+        require(arm in setOf("A1", "A2", "B0", "B1"))
+        val semanticExperiment = arm in setOf("B0", "B1")
+        val constrainedEval = arm != "A2"
         val canonical = SurveyConfigLoader.fromAssetsStrictValidated(context, language.configAsset)
-        val original = ComponentAssessmentFixtures.fixtures(language).single { it.fixtureId == fixture.fixtureId }
+        val original = (if (semanticExperiment) AnimalsSemanticCandidate.fixtures(language) else ComponentAssessmentFixtures.fixtures(language)).single { it.fixtureId == fixture.fixtureId }
         check(fixture == original) { "Fixture answer/node mismatch." }
         check(config == canonical) { "Wrong-language or changed configuration." }
-        val node = canonical.graph.nodes.single { it.id == original.nodeId }
+        val effectiveConfig = if (semanticExperiment) AnimalsSemanticCandidate.configuration(canonical, language, arm) else canonical
+        val node = effectiveConfig.graph.nodes.single { it.id == original.nodeId }
         check(node.question.isNotBlank() && original.answer.isNotBlank())
         check(node.requiredComponentCatalog.isNotEmpty())
-        val survey = SurveyViewModel(NavBackStack<NavKey>(FlowHome), config)
+        val survey = SurveyViewModel(NavBackStack<NavKey>(FlowHome), effectiveConfig)
         // Initialization may register START; the target must still be absent and no answers may carry over.
         check(survey.questions.value.keys.all { it == canonical.graph.startId })
         check(survey.getQuestion(node.id).isEmpty() && survey.answers.value.isEmpty() && survey.followups.value.isEmpty())
@@ -36,11 +39,11 @@ internal object ComponentAssessmentInputs {
         check(question == node.question && question.isNotBlank())
         val catalog = node.requiredComponentCatalog
         val ids = catalog.map { it.id }
-        val prompt = if (arm == "A1") repo.buildPrompt(survey.getEvalPrompt(node.id, question, original.answer), PromptPhase.EVAL)
+        val prompt = if (constrainedEval) repo.buildPrompt(survey.getEvalPrompt(node.id, question, original.answer), PromptPhase.EVAL)
             else ComponentAssessmentContract.prompt(question, original.answer, catalog)
         check(prompt.contains(question) && prompt.contains(original.answer))
         check(!prompt.contains(original.fixtureId) && !prompt.contains("expectedStatuses") && !prompt.contains("expectedDecision"))
-        val format = if (arm == "A1") ConstrainedEvalContract.format(PromptPhase.EVAL, ids)!! else ComponentAssessmentContract.format(ids)
+        val format = if (constrainedEval) ConstrainedEvalContract.format(PromptPhase.EVAL, ids)!! else ComponentAssessmentContract.format(ids)
         val sampling = survey.samplingProfileFor(node.id, PromptPhase.EVAL)
         val slm = canonical.slm
         val k = checkNotNull(slm.topK); val p = checkNotNull(slm.topP).toFloat()
