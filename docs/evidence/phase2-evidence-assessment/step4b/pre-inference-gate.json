@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "requests": 16,
+  "nativeInferences": 0,
+  "nonInferenceAndroidTests": 6,
+  "invalidMetadataRejections": 144,
+  "sdkEmptyQuestionRejections": 16,
+  "inputAndSdkIdentity": "MATCH",
+  "installedApkHashes": "MATCH",
+  "modelSha256": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4",
+  "strictGpu": true
+}

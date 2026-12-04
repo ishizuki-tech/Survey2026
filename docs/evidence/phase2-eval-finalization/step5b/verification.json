@@ -1,0 +1,31 @@
+{
+  "historicalFilesUnchanged": 90,
+  "priorBaselineFilesVerified": {
+    "phase2-evidence-assessment/step4b": 224,
+    "phase2-semantic-contract/step5a": 392
+  },
+  "checksumEntries": {
+    "A3": 46,
+    "B1": 40
+  },
+  "owningSourceIdentities": {
+    "A3": 268,
+    "B1": 272
+  },
+  "historicalA3ArtifactIdentity": "saved build and installed hash records agree; binaries at reused output paths are not claimed as historical A3 artifacts",
+  "currentB1ApksRehashed": 2,
+  "realModelEvals": 4,
+  "newInference": 0,
+  "confirmedNativeTerminals": 4,
+  "confirmedSessionCleanups": 4,
+  "followups": 0,
+  "productionDiff": false,
+  "productionOutputCap": 64,
+  "experimental256SeamRetained": false,
+  "A3": "REJECTED; invalid assessment, not semantic improvement",
+  "B1": "REJECTED; false ACHIEVED remains",
+  "integratedJvmTests": 731,
+  "lintErrors": 0,
+  "lintWarnings": 86,
+  "blockingFindings": []
+}

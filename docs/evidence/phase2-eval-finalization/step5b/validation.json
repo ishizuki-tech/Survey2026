@@ -1,0 +1,1008 @@
+{
+  "integratedJvm": {
+    "tests": 731,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "testClasses": 98,
+  "jvmRuns": 1,
+  "lintRuns": 1,
+  "lintSeverityCounts": {
+    "Warning": 86
+  },
+  "tasks": [
+    ":app:testDebugUnitTest",
+    ":app:lintDebug"
+  ],
+  "properties": {
+    "skipModelDownload": true,
+    "debug.embedSecrets": false,
+    "release.allowSecrets": false
+  },
+  "apkBuilds": 0,
+  "newInference": 0,
+  "hostLogSha256": "7f6ed1b6a8e59631eb62e666fb03d9cda14ca5d209cea98cae8ed58b9e0d69fc",
+  "suites": [
+    {
+      "name": "com.negi.survey.vm.TtsReadinessStoreTest",
+      "tests": "15",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:51.664Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.016"
+    },
+    {
+      "name": "com.negi.survey.slm.ConversationReplacementBoundaryTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.691Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.006"
+    },
+    {
+      "name": "com.negi.survey.slm.Issue201ChannelViewModelIntegrationTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.709Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.313"
+    },
+    {
+      "name": "com.negi.survey.net.V2ArtifactStoreTest",
+      "tests": "16",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.926Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.663"
+    },
+    {
+      "name": "com.negi.survey.net.UploadRescheduleReceiverIntentClassificationTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.913Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.0"
+    },
+    {
+      "name": "com.negi.survey.vm.SurveyAnswerTraceLifecycleTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:46.944Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.0"
+    },
+    {
+      "name": "com.negi.survey.ComponentAssessmentCatalogTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.577Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.118"
+    },
+    {
+      "name": "com.negi.survey.ConstrainedEvalContractTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.708Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.04"
+    },
+    {
+      "name": "com.negi.survey.InitializationUiStateTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.828Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.008"
+    },
+    {
+      "name": "com.negi.survey.HomeSurveyExitStateTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.779Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.049"
+    },
+    {
+      "name": "com.negi.survey.diagnostics.WhisperTraceTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.977Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.vm.RecordingPublicationRaceTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:44.547Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "2.39"
+    },
+    {
+      "name": "com.negi.survey.net.ModelArtifactDownloadTest",
+      "tests": "19",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:34.084Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "2.562"
+    },
+    {
+      "name": "com.negi.survey.vm.SurveyTranscriptionNavigationTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:51.619Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.044"
+    },
+    {
+      "name": "com.negi.survey.vm.SurveyFinalizationStatePolicyTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:51.609Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.diagnostics.TraceIdentityTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.958Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.0"
+    },
+    {
+      "name": "com.negi.survey.net.SurveyUploadExecutionAuthorityTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.766Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.005"
+    },
+    {
+      "name": "com.negi.survey.utils.PersistentModelStoreTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:40.153Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.009"
+    },
+    {
+      "name": "com.negi.survey.slm.LiteRtCompletionDiagnosticsTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.061Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.SurveyAppStartupRecoveryTest",
+      "tests": "11",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.876Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.006"
+    },
+    {
+      "name": "com.negi.survey.whisper.CaptureCacheTest",
+      "tests": "29",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:51.682Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.233"
+    },
+    {
+      "name": "com.negi.survey.vm.SurveyNavigationResolutionTest",
+      "tests": "13",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:51.610Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.006"
+    },
+    {
+      "name": "com.negi.survey.vm.Issue201ViewModelOwnershipTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:42.239Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "1.422"
+    },
+    {
+      "name": "com.negi.survey.net.SurveyUploadExecutionGuardTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.772Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.016"
+    },
+    {
+      "name": "com.negi.survey.vm.UploadStatusTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:51.681Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.0"
+    },
+    {
+      "name": "com.negi.survey.net.SurveyUploadWorkTrackerTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.883Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.002"
+    },
+    {
+      "name": "com.negi.survey.net.GitHubUploadConflictRetryTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:34.023Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.01"
+    },
+    {
+      "name": "com.negi.survey.net.DiagnosticUploadInstrumentationGateTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:34.022Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.0"
+    },
+    {
+      "name": "com.negi.survey.diagnostics.TraceWriterTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.959Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.017"
+    },
+    {
+      "name": "com.negi.survey.runtime.CompatibleRuntimeTransitionTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.590Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.018"
+    },
+    {
+      "name": "com.negi.survey.net.UploadConflictRecoveryStoreTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.895Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.017"
+    },
+    {
+      "name": "com.negi.survey.vm.MicrophoneRecordingPermissionTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:43.680Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.862"
+    },
+    {
+      "name": "com.negi.survey.config.SurveyAiInteractionConfigTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.892Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.008"
+    },
+    {
+      "name": "com.negi.survey.vm.LifecycleOperationsTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:43.662Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.014"
+    },
+    {
+      "name": "com.negi.survey.screens.AiFollowupIterationPolicyTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.672Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.006"
+    },
+    {
+      "name": "com.negi.survey.SurveyAppDiagnosticUploadGateTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.873Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.EnglishConfigurationFixtureTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.750Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.017"
+    },
+    {
+      "name": "com.negi.survey.runtime.RuntimeReuseSafetyCharacterizationTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.656Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.015"
+    },
+    {
+      "name": "com.negi.survey.net.HfAuthorizationTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:34.044Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.006"
+    },
+    {
+      "name": "com.negi.survey.net.SurveyExportJsonBuilderTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.756Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.009"
+    },
+    {
+      "name": "com.negi.survey.vm.MicrophonePermissionStateTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:43.677Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.slm.LiteRtPublicationHandoffBoundaryTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.063Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.0"
+    },
+    {
+      "name": "com.negi.survey.utils.ModelArtifactIdentityTest",
+      "tests": "10",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.092Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.023"
+    },
+    {
+      "name": "com.negi.survey.net.SurveyUploadedArtifactCleanupTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.886Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.008"
+    },
+    {
+      "name": "com.negi.survey.whisper.PcmSpectrumMeterTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:51.916Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.008"
+    },
+    {
+      "name": "com.negi.survey.slm.ConstrainedEvalAdmissionTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.685Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.005"
+    },
+    {
+      "name": "com.negi.survey.slm.NativeLifecycleCoordinatorTest",
+      "tests": "35",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.066Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.009"
+    },
+    {
+      "name": "com.negi.survey.net.GitHubUploadTargetPolicyTest",
+      "tests": "12",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:34.034Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.002"
+    },
+    {
+      "name": "com.negi.survey.whisper.WhisperReleaseSafetyTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:52.084Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.003"
+    },
+    {
+      "name": "com.negi.survey.utils.V2ArtifactPathsTest",
+      "tests": "19",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:40.163Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.005"
+    },
+    {
+      "name": "com.negi.survey.slm.RepositoryTraceContextTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.076Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.0"
+    },
+    {
+      "name": "com.negi.survey.vm.SurveySessionStoreTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:51.617Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.ComponentAssessmentContractTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.697Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.009"
+    },
+    {
+      "name": "com.negi.survey.slm.ExpectedGenerationTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.698Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.0"
+    },
+    {
+      "name": "com.negi.survey.config.SurveyConfigConditionalNavigationTest",
+      "tests": "20",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.901Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.049"
+    },
+    {
+      "name": "com.negi.survey.screens.RecordingTimerFormatTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.680Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.003"
+    },
+    {
+      "name": "com.negi.survey.net.UploadedSurveyStoreTest",
+      "tests": "12",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.919Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.004"
+    },
+    {
+      "name": "com.negi.survey.net.UploadRescheduleRecoveryTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.914Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.004"
+    },
+    {
+      "name": "com.negi.survey.slm.SurveyExitIntegrationTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.076Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.009"
+    },
+    {
+      "name": "com.negi.survey.vm.SurveyAiPolicyTest",
+      "tests": "14",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:46.941Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.002"
+    },
+    {
+      "name": "com.negi.survey.runtime.RuntimeReplacementBoundaryTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.640Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.015"
+    },
+    {
+      "name": "com.negi.survey.runtime.HeavyRuntimeCoordinatorTest",
+      "tests": "16",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.609Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.031"
+    },
+    {
+      "name": "com.negi.survey.slm.WarmReuseAuthorityTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.086Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.slm.Issue201DirectListenerTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.023Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.007"
+    },
+    {
+      "name": "com.negi.survey.AnimalsSemanticCandidateTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:32.632Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.943"
+    },
+    {
+      "name": "com.negi.survey.diagnostics.DiagnosticContentPolicyTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.951Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.net.DiagnosticCaptureRetryTest",
+      "tests": "7",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.979Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.032"
+    },
+    {
+      "name": "com.negi.survey.config.PhaseSamplingConfigTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.883Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.009"
+    },
+    {
+      "name": "com.negi.survey.net.SurveyUploadWorkTest",
+      "tests": "27",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.839Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.042"
+    },
+    {
+      "name": "com.negi.survey.slm.Issue201RepositoryChannelIntegrationTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.036Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.01"
+    },
+    {
+      "name": "com.negi.survey.net.HfTokenProviderTest",
+      "tests": "2",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:34.050Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.019"
+    },
+    {
+      "name": "com.negi.survey.vm.AiFollowupRepairPolicyTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:40.168Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.utils.ModelArtifactOperationsTest",
+      "tests": "12",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.116Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.036"
+    },
+    {
+      "name": "com.negi.survey.slm.Issue201LifecycleOrderingTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.030Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.005"
+    },
+    {
+      "name": "com.negi.survey.net.LegacySurveyRecoveryStoreTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:34.075Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.005"
+    },
+    {
+      "name": "com.negi.survey.slm.Issue201CallbackOwnerTest",
+      "tests": "14",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.700Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.008"
+    },
+    {
+      "name": "com.negi.survey.net.LegacySurveyRecoveryObservationTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:34.070Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.004"
+    },
+    {
+      "name": "com.negi.survey.slm.Issue98RuntimeSafetyTest",
+      "tests": "8",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.047Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.014"
+    },
+    {
+      "name": "com.negi.survey.diagnostics.SurveyDiagnosticAttributionTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.953Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.004"
+    },
+    {
+      "name": "com.negi.survey.EvidenceAssessmentContractTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.772Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.006"
+    },
+    {
+      "name": "com.negi.survey.net.SurveyUploadReschedulerTest",
+      "tests": "11",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.827Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.01"
+    },
+    {
+      "name": "com.negi.survey.vm.AppViewModelArtifactOwnershipTest",
+      "tests": "18",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:40.172Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "2.065"
+    },
+    {
+      "name": "com.negi.survey.EnglishFixtureTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.768Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.002"
+    },
+    {
+      "name": "com.negi.survey.vm.AiQuestionPlaybackTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:40.170Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.0"
+    },
+    {
+      "name": "com.negi.survey.net.SurveyUploadFinalizerTest",
+      "tests": "23",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.790Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.036"
+    },
+    {
+      "name": "com.negi.survey.screens.AiTurnPolicyTest",
+      "tests": "5",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:37.679Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.0"
+    },
+    {
+      "name": "com.negi.survey.net.GitHubUploaderSurveyIdempotencyTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:34.037Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.007"
+    },
+    {
+      "name": "com.negi.survey.utils.PersistentModelIntegrityTest",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.154Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "1.996"
+    },
+    {
+      "name": "com.negi.survey.utils.DeviceUploadTagAndSurveyFileNameTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.088Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.vm.QuestionSpeakerPolicyTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:44.542Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.003"
+    },
+    {
+      "name": "com.negi.survey.net.SurveyBranchStateStoreTest",
+      "tests": "6",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.676Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.079"
+    },
+    {
+      "name": "com.negi.survey.net.PendingSurveyUploadsTest",
+      "tests": "16",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:36.648Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.027"
+    },
+    {
+      "name": "com.negi.survey.whisper.RecorderPermissionTest",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:51.925Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.158"
+    },
+    {
+      "name": "com.negi.survey.StartupV2RecoveryTest",
+      "tests": "4",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.837Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.002"
+    },
+    {
+      "name": "com.negi.survey.slm.ModelIdentityTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:38.064Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.001"
+    },
+    {
+      "name": "com.negi.survey.StrictInfrastructureTest",
+      "tests": "14",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:33.840Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.032"
+    },
+    {
+      "name": "com.negi.survey.vm.SurveyBranchInvalidationTest",
+      "tests": "38",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:46.952Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "4.656"
+    },
+    {
+      "name": "com.negi.survey.net.DiagnosticTraceArtifactsTest",
+      "tests": "3",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-04T17:20:34.012Z",
+      "hostname": "Negis-MacBook-Pro.local",
+      "time": "0.009"
+    }
+  ]
+}

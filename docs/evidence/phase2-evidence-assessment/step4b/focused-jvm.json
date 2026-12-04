@@ -1,0 +1,62 @@
+[
+  {
+    "name": "com.negi.survey.ComponentAssessmentCatalogTest",
+    "tests": "2",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T04:36:47.134Z",
+    "hostname": "Negis-MacBook-Pro.local",
+    "time": "0.777"
+  },
+  {
+    "name": "com.negi.survey.ConstrainedEvalContractTest",
+    "tests": "8",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T04:36:47.920Z",
+    "hostname": "Negis-MacBook-Pro.local",
+    "time": "0.041"
+  },
+  {
+    "name": "com.negi.survey.slm.ExperimentalOutputCapTest",
+    "tests": "2",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T04:36:48.085Z",
+    "hostname": "Negis-MacBook-Pro.local",
+    "time": "0.001"
+  },
+  {
+    "name": "com.negi.survey.slm.ConstrainedEvalAdmissionTest",
+    "tests": "3",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T04:36:48.078Z",
+    "hostname": "Negis-MacBook-Pro.local",
+    "time": "0.004"
+  },
+  {
+    "name": "com.negi.survey.ComponentAssessmentContractTest",
+    "tests": "6",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T04:36:47.913Z",
+    "hostname": "Negis-MacBook-Pro.local",
+    "time": "0.005"
+  },
+  {
+    "name": "com.negi.survey.EvidenceAssessmentContractTest",
+    "tests": "5",
+    "skipped": "0",
+    "failures": "0",
+    "errors": "0",
+    "timestamp": "2026-12-04T04:36:47.968Z",
+    "hostname": "Negis-MacBook-Pro.local",
+    "time": "0.005"
+  }
+]

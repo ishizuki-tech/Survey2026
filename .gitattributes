@@ -5,3 +5,12 @@
 
 # Preserve the exact SDK bytecode evidence, including its final blank line.
 /docs/evidence/phase2-component-assessment/step3ab/sdk-boundary-bytecode.txt -whitespace
+
+# Preserve Gradle output and patch context bytes covered by experiment checksums.
+/docs/evidence/phase2-evidence-assessment/step4b/build.log -whitespace
+/docs/evidence/phase2-evidence-assessment/step4b/focused-initial.log -whitespace
+/docs/evidence/phase2-evidence-assessment/step4b/final-focused.log -whitespace
+/docs/evidence/phase2-evidence-assessment/step4b/executed-tracked.patch -whitespace
+/docs/evidence/phase2-semantic-contract/step5a/build.log -whitespace
+/docs/evidence/phase2-semantic-contract/step5a/focused.log -whitespace
+/docs/evidence/phase2-eval-finalization/step5b/validation.log -whitespace

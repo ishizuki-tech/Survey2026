@@ -1,0 +1,8 @@
+{
+  "app": {
+    "containsCandidateDexName": false
+  },
+  "androidTest": {
+    "containsCandidateDexName": true
+  }
+}

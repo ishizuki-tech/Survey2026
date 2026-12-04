@@ -1,0 +1,19 @@
+12-03 20:38:31.563  1480  1480 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:am instrument -w -r -e clearPackageData false -e useTestStorageService false -e class com.negi.survey.screens.ComponentAssessmentInstrumentationTest#assessment_only -e ISSUE98_STRICT_RUNTIME true -e ACCELERATOR GPU -e configAsset survey_config_sw_10.yaml -e FIXTURE_LANGUAGE sw -e FIXTURE_IDS Q14b_PARTIAL_FREQUENCY -e EVIDENCE_EXPERIMENT true -e COMPONENT_ARM A1 -e RESULT_RUN_ID evidence4b_A1_sw_pilot_frequency_20261203fast com.negi.survey.local.issue98.test/androidx.test.runner.AndroidJUnitRunner'
+12-03 20:38:31.821 13326 13326 I AndroidRuntime: Leaving lock profiling enabled
+12-03 20:38:31.911 13326 13326 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-03 20:38:33.665 13338 13353 I TestRunner: started: assessment_only(com.negi.survey.screens.ComponentAssessmentInstrumentationTest)
+12-03 20:38:34.057 13338 13353 I Issue98Runtime: ISSUE98_RUNTIME BEGIN gpu-initialization fallback=PROHIBITED
+12-03 20:38:45.589 13338 13353 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED gpu-initialization fallback=PROHIBITED
+12-03 20:38:46.827 13338 13353 I ComponentAssessment: COMPONENT_BEGIN arm=A1 fixture=Q14b_PARTIAL_FREQUENCY schema={"type":"object","properties":{"score":{"type":"integer","minimum":1,"maximum":100},"missing_points":{"type":"array","items":{"type":"string","enum":["animals","feeding_frequency"]}},"followup_needed":{"type":"boolean"}},"required":["score","missing_points","followup_needed"],"additionalProperties":false}
+12-03 20:38:46.827 13338 13353 I Issue98Runtime: ISSUE98_RUNTIME BEGIN component-request arm=A1 fixture=Q14b_PARTIAL_FREQUENCY
+12-03 20:38:49.366 13338 13354 D LiteRtLM: LiteRT-LM sendMessageAsync(text): key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=1 len=2850 maxOutputTokens=256
+12-03 20:38:49.643 13338 13354 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=1 dispatchMs=278
+12-03 20:39:00.409 13338 13353 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 20:39:00.414 13338 13353 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 20:39:00.417 13338 13353 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED component-request arm=A1 fixture=Q14b_PARTIAL_FREQUENCY
+12-03 20:39:00.476 13338 13353 I ComponentAssessment: COMPONENT_RECORDED arm=A1 fixture=Q14b_PARTIAL_FREQUENCY decision=ACHIEVED boundaryMs=13592
+12-03 20:39:00.511 13338 13353 I Issue98Runtime: ISSUE98_RUNTIME BEGIN terminal-cleanup
+12-03 20:39:01.827 13338 13353 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED terminal-cleanup
+12-03 20:39:01.832 13338 13353 I TestRunner: finished: assessment_only(com.negi.survey.screens.ComponentAssessmentInstrumentationTest)
+12-03 20:39:01.852 13338 13353 I Issue98Runtime: ISSUE98_RUNTIME REUSED terminal-cleanup CONFIRMED
+12-03 20:39:01.933 13326 13326 I AndroidRuntime: VM exiting with result code 0.

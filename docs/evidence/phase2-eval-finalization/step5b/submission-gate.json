@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "integratedJvm": 731,
+  "lintErrors": 0,
+  "lintWarnings": 86,
+  "historicalStagedBytesVerified": 90,
+  "productionBehaviorDiff": false,
+  "testOnlyKotlinFiles": 7,
+  "A3Rejected": true,
+  "B1Rejected": true,
+  "realModelEvalsAcrossExperiments": 4,
+  "newInference": 0,
+  "newApkBuilds": 0,
+  "credentialsOrBinaryFindings": [],
+  "qualifiedReviewOutstanding": true,
+  "issuesOpen": [
+    98,
+    99,
+    100,
+    101
+  ],
+  "mergeOrAutoMerge": false
+}

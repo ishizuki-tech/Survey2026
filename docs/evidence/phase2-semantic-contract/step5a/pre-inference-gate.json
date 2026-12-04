@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "requests": 8,
+  "nonInferenceAndroidTests": 1,
+  "invalidMetadataRejections": 72,
+  "sdkEmptyQuestionRejections": 8,
+  "nativeInferences": 0,
+  "catalogOnlyDifferenceVerified": true,
+  "sdkCap": 64,
+  "modelSha256": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4",
+  "installedHashesMatch": true,
+  "focusedJvmReused": 15
+}

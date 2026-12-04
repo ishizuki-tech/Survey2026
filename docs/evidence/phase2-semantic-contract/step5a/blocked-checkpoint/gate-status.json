@@ -1,0 +1,14 @@
+{
+  "classification": "PHASE2_SEMANTIC_CANDIDATE_BLOCKED",
+  "actualEvals": 0,
+  "actualFollowups": 0,
+  "focusedJvmTests": 15,
+  "focusedJvmSuccess": true,
+  "apkBuildAttemptExecuted": false,
+  "apkBuildAutoReviewRejections": 2,
+  "androidFullMatrixDryRunExecuted": false,
+  "actualSdkSendVerified": false,
+  "inputGatePassed": false,
+  "reason": "Automatic approval reviewer rejected isolated APK builds as prohibited, despite current attachment section 4 explicitly requesting them. No build bypass attempted.",
+  "nextRequiredAction": "User clarification/approval resolving APK-build authorization; then build, verify and complete all-eight-request input gate before any inference."
+}

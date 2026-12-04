@@ -1,0 +1,20 @@
+{
+  "productionSeamRetained": false,
+  "reason": "No independent need or benefit established beyond the rejected candidate. Restore production and runner integration; retain test-only contract and tests.",
+  "executedSources": "executed-source/",
+  "executedArtifacts": "apk-identities.json; no binary committed",
+  "retainedSourceFiles": [
+    "app/src/testShared/kotlin/com/negi/survey/EvidenceAssessmentContract.kt",
+    "app/src/testShared/kotlin/com/negi/survey/EvidenceAssessmentContractTest.kt"
+  ],
+  "restoredTrackedSourceFiles": [
+    "app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputInstrumentationTest.kt",
+    "app/src/androidTest/java/com/negi/survey/ComponentAssessmentInputs.kt",
+    "app/src/androidTest/java/com/negi/survey/ComponentAssessmentSendCapture.kt",
+    "app/src/androidTest/java/com/negi/survey/screens/ComponentAssessmentInstrumentationTest.kt",
+    "app/src/main/kotlin/com/negi/survey/slm/ExperimentalEvalFormat.kt",
+    "app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt"
+  ],
+  "removedTaskOnlySourceFile": "app/src/test/kotlin/com/negi/survey/slm/ExperimentalOutputCapTest.kt",
+  "candidatePromptChangedAfterInference": false
+}

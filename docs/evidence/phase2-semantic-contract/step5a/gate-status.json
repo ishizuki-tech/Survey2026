@@ -1,0 +1,14 @@
+{
+  "classification": "PHASE2_SEMANTIC_CANDIDATE_REJECTED",
+  "actualEvals": 2,
+  "actualFollowups": 0,
+  "remainingEvalsNotRun": 6,
+  "focusedJvmTestsReused": 15,
+  "sourceIdentitiesUnchanged": true,
+  "isolatedApkBuild": "SUCCESS",
+  "nonInferenceAndroidTests": 1,
+  "allEightRequestInputGatePassed": true,
+  "actualSdkCapVerified": 64,
+  "reason": "B1 first Swahili partial-frequency result incorrectly omitted animals from missing_points; expected GENERATE but observed ACHIEVED. Stop before COMPLETE and English pairs.",
+  "previousApprovalBlocker": "Resolved by explicit user authorization; historical checkpoint retained in blocked-checkpoint."
+}

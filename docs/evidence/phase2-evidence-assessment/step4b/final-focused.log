@@ -1,0 +1,69 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkSubmodule SKIPPED
+
+> Task :app:downloadModel SKIPPED
+Model download skipped.
+
+> Task :app:verifySwahiliAsrModel
+Swahili ASR model verification PASS: source=https://github.com/ishizuki-tech/Survey2026/releases/download/swahili-whisper-models-v1/ggml-small-sw-cv14-q5_0.bin path=models/ggml-small-sw-cv14-q5_0.bin size=175209680 sha256=a8610565fe9ebed140d799b30771c984d85e08eb21f17365845fb4c357a510ce
+
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :nativelib:preBuild UP-TO-DATE
+> Task :nativelib:preDebugBuild UP-TO-DATE
+> Task :nativelib:processDebugNavigationResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :nativelib:generateDebugBuildConfig UP-TO-DATE
+> Task :nativelib:generateDebugResources UP-TO-DATE
+> Task :nativelib:packageDebugResources UP-TO-DATE
+> Task :nativelib:parseDebugLocalResources UP-TO-DATE
+> Task :nativelib:generateDebugRFile UP-TO-DATE
+> Task :nativelib:compileDebugKotlin UP-TO-DATE
+> Task :nativelib:javaPreCompileDebug UP-TO-DATE
+> Task :nativelib:compileDebugJavaWithJavac UP-TO-DATE
+> Task :nativelib:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :nativelib:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :nativelib:extractDeepLinksDebug UP-TO-DATE
+> Task :nativelib:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :nativelib:mapDebugSourceSetPaths UP-TO-DATE
+> Task :nativelib:compileDebugLibraryResources UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :nativelib:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :nativelib:processDebugJavaRes UP-TO-DATE
+
+> Task :app:compileDebugKotlin
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/main/kotlin/com/negi/survey/slm/AiRepository.kt:1129:25 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-evidence-assessment/app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt:5540:53 Elvis operator (?:) always returns the left operand of non-nullable type 'Conversation'.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :app:testDebugUnitTest
+
+[Incubating] Problems report is available at: file:///private/tmp/Survey2026-ai-evidence-assessment/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 18s
+44 actionable tasks: 8 executed, 36 up-to-date

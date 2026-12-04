@@ -1,0 +1,114 @@
+{
+  "classification": "PHASE2_SEMANTIC_CANDIDATE_REJECTED",
+  "consumedEvals": 2,
+  "maximumEvals": 8,
+  "followups": 0,
+  "summary": {
+    "B0": {
+      "evals": 1,
+      "exactComponentCorrect": 0,
+      "decisionAgreement": 0,
+      "incorrectSuppliedComponents": 1,
+      "falseAchieved": 1,
+      "unnecessaryGenerate": 0,
+      "structuralValid": 1,
+      "medianRequestBoundaryMs": 13690
+    },
+    "B1": {
+      "evals": 1,
+      "exactComponentCorrect": 0,
+      "decisionAgreement": 0,
+      "incorrectSuppliedComponents": 1,
+      "falseAchieved": 1,
+      "unnecessaryGenerate": 0,
+      "structuralValid": 1,
+      "medianRequestBoundaryMs": 15999
+    }
+  },
+  "pairs": [
+    {
+      "language": "sw",
+      "fixtureId": "Q14b_PARTIAL_FREQUENCY",
+      "B0": "ACHIEVED",
+      "B1": "ACHIEVED",
+      "B0exact": false,
+      "B1exact": false,
+      "differenceMs": 2309,
+      "increasePercent": 16.866325785244697
+    }
+  ],
+  "records": [
+    {
+      "arm": "B1",
+      "language": "sw",
+      "fixtureId": "Q14b_PARTIAL_FREQUENCY",
+      "raw": "{\"score\":95,\"missing_points\":[],\"followup_needed\":false}",
+      "productionAdmission": "ACHIEVED",
+      "expectedDecision": "GENERATE",
+      "decisionAgreement": false,
+      "exactComponentCorrect": false,
+      "incorrectSupplied": [
+        "animals"
+      ],
+      "falseAchieved": true,
+      "unnecessaryGenerate": false,
+      "declaredSchemaCompliant": true,
+      "rawContractCompliant": true,
+      "requestBoundaryMs": 15999,
+      "outputCharacters": 56,
+      "outputUtf8Bytes": 56,
+      "outputTokenCount": null,
+      "nativeTerminal": "native-terminated",
+      "runtimeError": null,
+      "observedStatuses": {
+        "animals": "supplied",
+        "feeding_frequency": "supplied"
+      },
+      "expectedStatuses": {
+        "animals": [
+          "missing"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      }
+    },
+    {
+      "arm": "B0",
+      "language": "sw",
+      "fixtureId": "Q14b_PARTIAL_FREQUENCY",
+      "raw": "{\"score\":95,\"missing_points\":[],\"followup_needed\":false}",
+      "productionAdmission": "ACHIEVED",
+      "expectedDecision": "GENERATE",
+      "decisionAgreement": false,
+      "exactComponentCorrect": false,
+      "incorrectSupplied": [
+        "animals"
+      ],
+      "falseAchieved": true,
+      "unnecessaryGenerate": false,
+      "declaredSchemaCompliant": true,
+      "rawContractCompliant": true,
+      "requestBoundaryMs": 13690,
+      "outputCharacters": 56,
+      "outputUtf8Bytes": 56,
+      "outputTokenCount": null,
+      "nativeTerminal": "native-terminated",
+      "runtimeError": null,
+      "observedStatuses": {
+        "animals": "supplied",
+        "feeding_frequency": "supplied"
+      },
+      "expectedStatuses": {
+        "animals": [
+          "missing"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      }
+    }
+  ],
+  "qualifiedLanguageDomainAcceptance": false,
+  "actualOutputTokensMeasured": false
+}

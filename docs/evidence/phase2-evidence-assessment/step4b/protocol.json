@@ -1,0 +1,37 @@
+{
+  "arms": [
+    "A1",
+    "A3"
+  ],
+  "outputCap": 256,
+  "maxEvals": 16,
+  "followups": 0,
+  "candidateCount": 1,
+  "stages": [
+    [
+      "sw",
+      "Q14b_PARTIAL_FREQUENCY",
+      "Q14b_COMPLETE"
+    ],
+    [
+      "sw",
+      "Q15_PARTIAL_REASON",
+      "Q15_PARTIAL"
+    ],
+    [
+      "sw",
+      "Q14b_PARTIAL_ANIMALS",
+      "Q14b_UNHELPFUL",
+      "Q15_COMPLETE"
+    ],
+    [
+      "en",
+      "Q15_PARTIAL"
+    ]
+  ],
+  "stopping": "Stop on A3 incorrect component, invalid assessment/evidence, false ACHIEVED, unnecessary GENERATE, irrelevant/insufficient evidence, or any unsafe runtime/input outcome. No retries or tuning. One fixture per process; review every pair before continuing.",
+  "sourcePolicy": "Only original answer and actual answered response bodies; current matrix has no followup history.",
+  "qualifiedHumanAcceptance": false,
+  "outputTokensMeasured": false,
+  "isolatedApkNote": "Gemma EVAL only. Existing external Whisper asset was read for build verification; no model copied/modified and no Whisper asset packaged in this isolated APK. ASR is not exercised."
+}
