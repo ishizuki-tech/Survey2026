@@ -1,0 +1,151 @@
+ static library libfoo.a
+C/C++:   [4/4] Linking CXX executable boo
+C/C++:   FAILED: boo
+C/C++:   : &&
+C/C++:   /Users/negi/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++
+C/C++:   --target=armv7-none-linux-androideabi21
+C/C++:   --sysroot=/Users/negi/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/sysroot
+C/C++:   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables
+C/C++:   -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2
+C/C++:   -march=armv7-a -mthumb -Wformat -Werror=format-security -flto=thin
+C/C++:   -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment
+C/C++:   -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined
+C/C++:   -Qunused-arguments -fuse-ld=gold CMakeFiles/boo.dir/main.cpp.o -o boo
+C/C++:   libfoo.a -latomic -lm && :
+C/C++:   clang++: error: invalid linker name in argument '-fuse-ld=gold'
+C/C++:   clang++: error: invalid linker name in argument '-fuse-ld=gold'
+C/C++:   ninja: build stopped: subcommand failed.
+C/C++:
+C/C++: Call Stack (most recent call first):
+C/C++:   CMakeLists.txt:688 (build_whisper_library)
+C/C++: CMake Warning at CMakeLists.txt:632 (message):
+C/C++:   IPO/LTO is not supported for whisper: Change Dir:
+C/C++:   /tmp/Survey2026-ai-component-assessment/nativelib/.cxx/Release/4s4u135e/arm64-v8a/CMakeFiles/_CMakeLTOTest-CXX/bin
+C/C++:
+C/C++:   Run Build Command(s):/Users/negi/Library/Android/sdk/cmake/3.22.1/bin/ninja
+C/C++:   && [1/4] Building CXX object CMakeFiles/foo.dir/foo.cpp.o
+C/C++:   [2/4] Building CXX object CMakeFiles/boo.dir/main.cpp.o
+C/C++:   [3/4] Linking CXX static library libfoo.a
+C/C++:   [4/4] Linking CXX executable boo
+C/C++:   FAILED: boo
+C/C++:   : &&
+C/C++:   /Users/negi/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++
+C/C++:   --target=armv7-none-linux-androideabi21
+C/C++:   --sysroot=/Users/negi/Library/Android/sdk/ndk/29.0.14206865/toolchains/llvm/prebuilt/darwin-x86_64/sysroot
+C/C++:   -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables
+C/C++:   -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2
+C/C++:   -march=armv7-a -mthumb -Wformat -Werror=format-security -flto=thin
+C/C++:   -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment
+C/C++:   -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined
+C/C++:   -Qunused-arguments -fuse-ld=gold CMakeFiles/boo.dir/main.cpp.o -o boo
+C/C++:   libfoo.a -latomic -lm && :
+C/C++:   clang++: error: invalid linker name in argument '-fuse-ld=gold'
+C/C++:   clang++: error: invalid linker name in argument '-fuse-ld=gold'
+C/C++:   ninja: build stopped: subcommand failed.
+C/C++:
+C/C++: Call Stack (most recent call first):
+C/C++:   CMakeLists.txt:694 (build_whisper_library)
+C/C++: CMake Warning:
+C/C++:   Manually-specified variables were not used by the project:
+C/C++:     WHISPER_EXTRA
+
+> Task :nativelib:compileDebugKotlin
+w: -Xjvm-default is deprecated. Use -jvm-default instead.
+
+> Task :app:compressDebugAssets
+> Task :app:mergeExtDexDebug
+> Task :nativelib:buildCMakeRelease[arm64-v8a]
+> Task :nativelib:compileDebugJavaWithJavac
+> Task :nativelib:processDebugJavaRes
+> Task :nativelib:bundleLibRuntimeToJarDebug
+> Task :nativelib:bundleLibCompileToJarDebug
+> Task :nativelib:bundleLibRuntimeToDirDebug
+> Task :nativelib:mergeDebugJniLibFolders
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :nativelib:mergeDebugNativeLibs
+> Task :app:mergeDebugAndroidTestManifest
+> Task :app:processDebugAndroidTestManifest
+> Task :app:generateDebugAndroidTestBuildConfig
+> Task :app:generateDebugAndroidTestResources
+> Task :app:packageDebugAndroidTestResources
+> Task :app:processDebugAndroidTestNavigationResources
+> Task :app:javaPreCompileDebugAndroidTest
+> Task :app:processDebugManifestForPackage
+> Task :app:parseDebugAndroidTestLocalResources
+> Task :nativelib:copyDebugJniLibsProjectOnly
+> Task :app:mergeLibDexDebug
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:generateDebugAndroidTestRFile
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:mergeDebugNativeLibs
+> Task :app:generateDebugAndroidTestGlobalSynthetics
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:compileDebugAndroidTestNavigationResources
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:stripDebugDebugSymbols
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :app:mergeDebugAndroidTestNativeLibs
+> Task :app:mergeDebugAndroidTestResources
+> Task :app:processDebugResources
+> Task :app:stripDebugAndroidTestDebugSymbols
+> Task :app:processDebugAndroidTestResources
+> Task :app:mergeExtDexDebugAndroidTest
+
+> Task :app:compileDebugKotlin
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/main/kotlin/com/negi/survey/AppRingLogStore.kt:558:25 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/main/kotlin/com/negi/survey/slm/AiRepository.kt:1129:25 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/main/kotlin/com/negi/survey/slm/LiteRtLM.kt:5540:53 Elvis operator (?:) always returns the left operand of non-nullable type 'Conversation'.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+> Task :app:compileDebugUnitTestKotlin
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:56:62 Unnecessary non-null assertion (!!) on a non-null receiver of type 'BigDecimal'.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:57:48 Condition is always 'true'.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:58:25 Unnecessary non-null assertion (!!) on a non-null receiver of type 'BigDecimal'.
+
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+
+> Task :app:compileDebugAndroidTestKotlin
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/androidTest/java/com/negi/survey/ModelAssetRule.kt:622:37 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/androidTest/java/com/negi/survey/ModelAssetRule.kt:625:34 Elvis operator (?:) always returns the left operand of non-nullable type 'ResponseBody'.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/androidTest/java/com/negi/survey/screens/AiScreenInteractionTest.kt:210:72 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/androidTest/java/com/negi/survey/slm/ConstrainedEvalRepositoryTest.kt:40:123 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/androidTest/java/com/negi/survey/vm/AiViewModelSurveyBaseTest.kt:1214:33 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/androidTest/java/com/negi/survey/vm/AiViewModelSurveyBaseTest.kt:1219:33 Expression is unused.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:56:62 Unnecessary non-null assertion (!!) on a non-null receiver of type 'BigDecimal'.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:57:48 Condition is always 'true'.
+w: file:///private/tmp/Survey2026-ai-component-assessment/app/src/testShared/kotlin/com/negi/survey/ConstrainedEvalContract.kt:58:25 Unnecessary non-null assertion (!!) on a non-null receiver of type 'BigDecimal'.
+
+> Task :app:testDebugUnitTest
+> Task :app:compileDebugAndroidTestJavaWithJavac
+> Task :app:processDebugAndroidTestJavaRes
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+
+[Incubating] Problems report is available at: file:///private/tmp/Survey2026-ai-component-assessment/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 46s
+104 actionable tasks: 104 executed

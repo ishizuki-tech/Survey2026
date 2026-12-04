@@ -1,0 +1,26 @@
+{
+  "app/build/outputs/apk/debug/app-debug.apk": {
+    "sha256": "4333b7c29f4abec38bd02ae9a2cd3ebc972581435aec5eea018a2c7db4acabfe",
+    "markers": {
+      "ComponentAssessmentInputs": false,
+      "ComponentAssessmentSendCapture": false,
+      "ComponentAssessmentInputInstrumentationTest": false,
+      "ComponentAssessmentContract": false,
+      "FollowupSemanticFixtures": false
+    },
+    "nativeJniSha256": "1114aeaad22086d9fb3454d1949fe1bfd829bbb05a60277772ceacfbb245254d",
+    "note": "New isolated app used in Step3AB; production source sets"
+  },
+  "/private/tmp/Survey2026-ai-quality-phase2/app/build/outputs/apk/debug/app-debug.apk": {
+    "sha256": "0767baddac0e150609b4c2258dd05f715ba414a1ed5cb0f2184c92ecaaa5b605",
+    "markers": {
+      "ComponentAssessmentInputs": false,
+      "ComponentAssessmentSendCapture": false,
+      "ComponentAssessmentInputInstrumentationTest": false,
+      "ComponentAssessmentContract": false,
+      "FollowupSemanticFixtures": false
+    },
+    "nativeJniSha256": "1114aeaad22086d9fb3454d1949fe1bfd829bbb05a60277772ceacfbb245254d",
+    "note": "Reused historical ordinary artifact"
+  }
+}

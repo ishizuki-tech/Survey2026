@@ -1,0 +1,336 @@
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentInputInstrumentationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+com.negi.survey.ComponentAssessmentInputInstrumentationTest:
+INSTRUMENTATION_STATUS: test=full_matrix_and_invalid_inputs_are_checked_before_native_submission
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentInputInstrumentationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: unexpected exception type thrown; expected:<java.lang.IllegalStateException> but was:<io.mockk.MockKException>
+	at org.junit.Assert.assertThrows(Assert.java:1020)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1.invokeSuspend(ComponentAssessmentInputInstrumentationTest.kt:80)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest.full_matrix_and_invalid_inputs_are_checked_before_native_submission(ComponentAssessmentInputInstrumentationTest.kt:17)
+	... 31 trimmed
+Caused by: io.mockk.MockKException: no answer found for ToolManager(#4).getToolsDescription() among the configured answers: ()
+	at io.mockk.impl.stub.MockKStub.defaultAnswer(MockKStub.kt:106)
+	at io.mockk.impl.stub.MockKStub.answer(MockKStub.kt:59)
+	at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:18)
+	at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+	at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+	at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+	at io.mockk.proxy.android.advice.Advice.handle$lambda$0(Advice.kt:82)
+	at io.mockk.proxy.android.advice.Advice$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.google.ai.edge.litertlm.ToolManager.getToolsDescription(Tool.kt:33)
+	at com.google.ai.edge.litertlm.Conversation.resolveResponseFormat(Conversation.kt:87)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync(Conversation.kt:326)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync(Conversation.kt:394)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync(Conversation.kt:445)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync$default(Conversation.kt:433)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1.invokeSuspend$lambda$0$7(ComponentAssessmentInputInstrumentationTest.kt:81)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1.$r8$lambda$BieKVDTe6poey4xIF4ej248ry-c(ComponentAssessmentInputInstrumentationTest.kt:0)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+	at org.junit.Assert.assertThrows(Assert.java:1001)
+	... 45 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in full_matrix_and_invalid_inputs_are_checked_before_native_submission(com.negi.survey.ComponentAssessmentInputInstrumentationTest):
+java.lang.AssertionError: unexpected exception type thrown; expected:<java.lang.IllegalStateException> but was:<io.mockk.MockKException>
+	at org.junit.Assert.assertThrows(Assert.java:1020)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1.invokeSuspend(ComponentAssessmentInputInstrumentationTest.kt:80)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest.full_matrix_and_invalid_inputs_are_checked_before_native_submission(ComponentAssessmentInputInstrumentationTest.kt:17)
+	... 31 trimmed
+Caused by: io.mockk.MockKException: no answer found for ToolManager(#4).getToolsDescription() among the configured answers: ()
+	at io.mockk.impl.stub.MockKStub.defaultAnswer(MockKStub.kt:106)
+	at io.mockk.impl.stub.MockKStub.answer(MockKStub.kt:59)
+	at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:18)
+	at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+	at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+	at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+	at io.mockk.proxy.android.advice.Advice.handle$lambda$0(Advice.kt:82)
+	at io.mockk.proxy.android.advice.Advice$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.google.ai.edge.litertlm.ToolManager.getToolsDescription(Tool.kt:33)
+	at com.google.ai.edge.litertlm.Conversation.resolveResponseFormat(Conversation.kt:87)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync(Conversation.kt:326)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync(Conversation.kt:394)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync(Conversation.kt:445)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync$default(Conversation.kt:433)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1.invokeSuspend$lambda$0$7(ComponentAssessmentInputInstrumentationTest.kt:81)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1.$r8$lambda$BieKVDTe6poey4xIF4ej248ry-c(ComponentAssessmentInputInstrumentationTest.kt:0)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+	at org.junit.Assert.assertThrows(Assert.java:1001)
+	... 45 more
+
+INSTRUMENTATION_STATUS: test=full_matrix_and_invalid_inputs_are_checked_before_native_submission
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+com.negi.survey.ComponentAssessmentContractTest:
+INSTRUMENTATION_STATUS: test=schema_requires_every_catalog_key_and_all_three_status_values
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=schema_requires_every_catalog_key_and_all_three_status_values
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=incomplete_unknown_duplicate_and_invalid_assessments_never_achieve
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=incomplete_unknown_duplicate_and_invalid_assessments_never_achieve
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=one_prompt_uses_only_question_catalog_answer_and_context_without_fixture_keys
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=one_prompt_uses_only_question_catalog_answer_and_context_without_fixture_keys
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=missing_actual_question_is_rejected_before_building_a_candidate_prompt
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=missing_actual_question_is_rejected_before_building_a_candidate_prompt
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actual_map_decoders_discard_duplicates_so_admission_must_check_streaming_names
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actual_map_decoders_discard_duplicates_so_admission_must_check_streaming_names
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=complete_assessment_and_each_unresolved_status_derive_separate_sets
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.ComponentAssessmentContractTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=complete_assessment_and_each_unresolved_status_derive_separate_sets
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalConfigurationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+com.negi.survey.slm.ConstrainedEvalConfigurationTest:
+INSTRUMENTATION_STATUS: test=actual_conversation_config_equality_includes_enablement_and_keeps_schema_request_scoped
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalConfigurationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actual_conversation_config_equality_includes_enablement_and_keeps_schema_request_scoped
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalConfigurationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=direct_send_checks_the_actual_snapshot_before_accessing_native_objects
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalConfigurationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=direct_send_checks_the_actual_snapshot_before_accessing_native_objects
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalConfigurationTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=direct_initializers_reject_tools_before_accessing_context_or_runtime
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalConfigurationTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=direct_initializers_reject_tools_before_accessing_context_or_runtime
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+com.negi.survey.slm.ConstrainedEvalRepositoryTest:
+INSTRUMENTATION_STATUS: test=synchronous_schema_or_send_exception_is_failure_and_successor_is_not_stale
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=synchronous_schema_or_send_exception_is_failure_and_successor_is_not_stale
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=tools_rejection_precedes_driver_and_preserves_subsequent_unconstrained_execution
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=tools_rejection_precedes_driver_and_preserves_subsequent_unconstrained_execution
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=cancelled_collector_during_configuration_does_not_release_gate_to_successor
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cancelled_collector_during_configuration_does_not_release_gate_to_successor
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=format_cannot_enter_followup_and_eligible_requests_keep_request_specific_schemas
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=format_cannot_enter_followup_and_eligible_requests_keep_request_specific_schemas
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=provider_or_configuration_failure_never_submits_or_claims_native_completion
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.negi.survey.slm.ConstrainedEvalRepositoryTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=15
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=provider_or_configuration_failure_never_submits_or_claims_native_completion
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 5.34
+There was 1 failure:
+1) full_matrix_and_invalid_inputs_are_checked_before_native_submission(com.negi.survey.ComponentAssessmentInputInstrumentationTest)
+java.lang.AssertionError: unexpected exception type thrown; expected:<java.lang.IllegalStateException> but was:<io.mockk.MockKException>
+	at org.junit.Assert.assertThrows(Assert.java:1020)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1.invokeSuspend(ComponentAssessmentInputInstrumentationTest.kt:80)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:256)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:54)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlockingImpl(Builders.kt:30)
+	at kotlinx.coroutines.BuildersKt.runBlockingImpl(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK(Builders.concurrent.kt:172)
+	at kotlinx.coroutines.BuildersKt.runBlockingK(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at kotlinx.coroutines.BuildersKt__Builders_concurrentKt.runBlockingK$default(Builders.concurrent.kt:157)
+	at kotlinx.coroutines.BuildersKt.runBlockingK$default(dex-id-b5b391b6264825f4928f5f1c588ed7020d96b69d:1)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest.full_matrix_and_invalid_inputs_are_checked_before_native_submission(ComponentAssessmentInputInstrumentationTest.kt:17)
+	... 31 trimmed
+Caused by: io.mockk.MockKException: no answer found for ToolManager(#4).getToolsDescription() among the configured answers: ()
+	at io.mockk.impl.stub.MockKStub.defaultAnswer(MockKStub.kt:106)
+	at io.mockk.impl.stub.MockKStub.answer(MockKStub.kt:59)
+	at io.mockk.impl.recording.states.AnsweringState.call(AnsweringState.kt:18)
+	at io.mockk.impl.recording.CommonCallRecorder.call(CommonCallRecorder.kt:65)
+	at io.mockk.impl.stub.MockKStub.handleInvocation(MockKStub.kt:297)
+	at io.mockk.impl.instantiation.JvmMockFactoryHelper$mockHandler$1.invocation(JvmMockFactoryHelper.kt:41)
+	at io.mockk.proxy.android.advice.Advice.handle$lambda$0(Advice.kt:82)
+	at io.mockk.proxy.android.advice.Advice$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+	at com.google.ai.edge.litertlm.ToolManager.getToolsDescription(Tool.kt:33)
+	at com.google.ai.edge.litertlm.Conversation.resolveResponseFormat(Conversation.kt:87)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync(Conversation.kt:326)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync(Conversation.kt:394)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync(Conversation.kt:445)
+	at com.google.ai.edge.litertlm.Conversation.sendMessageAsync$default(Conversation.kt:433)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1.invokeSuspend$lambda$0$7(ComponentAssessmentInputInstrumentationTest.kt:81)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1.$r8$lambda$BieKVDTe6poey4xIF4ej248ry-c(ComponentAssessmentInputInstrumentationTest.kt:0)
+	at com.negi.survey.ComponentAssessmentInputInstrumentationTest$full_matrix_and_invalid_inputs_are_checked_before_native_submission$1$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+	at org.junit.Assert.assertThrows(Assert.java:1001)
+	... 45 more
+
+FAILURES!!!
+Tests run: 15,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

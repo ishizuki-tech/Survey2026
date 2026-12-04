@@ -1,0 +1,5 @@
+Isolated app/test build: SUCCESS (build.log).
+Test-only preflight corrections: build2/build3/build4 SUCCESS.
+Final integrated JVM + lint: SUCCESS; see final-validation.json.
+All original full host logs are identified by SHA256 in host-build-logs.json.
+No ordinary production APK rebuild.

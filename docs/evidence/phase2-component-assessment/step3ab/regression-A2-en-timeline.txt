@@ -1,0 +1,44 @@
+12-03 16:32:16.981  7224  7224 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-03 16:32:16.990  7224  7224 I AndroidRuntime: Using default boot image
+12-03 16:32:16.990  7224  7224 I AndroidRuntime: Leaving lock profiling enabled
+12-03 16:32:17.205  7224  7224 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-03 16:32:19.167  7236  7251 I TestRunner: started: assessment_only(com.negi.survey.screens.ComponentAssessmentInstrumentationTest)
+12-03 16:32:19.469  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME BEGIN gpu-initialization fallback=PROHIBITED
+12-03 16:32:30.151  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED gpu-initialization fallback=PROHIBITED
+12-03 16:32:31.455  7236  7251 I ComponentAssessment: COMPONENT_BEGIN arm=A2 fixture=Q14b_PARTIAL schema={"type":"object","properties":{"components":{"type":"object","properties":{"animals":{"type":"string","enum":["supplied","missing","ambiguous"]},"feeding_frequency":{"type":"string","enum":["supplied","missing","ambiguous"]}},"required":["animals","feeding_frequency"],"additionalProperties":false}},"required":["components"],"additionalProperties":false}
+12-03 16:32:31.455  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME BEGIN component-request arm=A2 fixture=Q14b_PARTIAL
+12-03 16:32:33.758  7236  7257 D LiteRtLM: LiteRT-LM sendMessageAsync(text): key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=1 len=1069 maxOutputTokens=64
+12-03 16:32:34.055  7236  7257 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=1 dispatchMs=298
+12-03 16:32:40.307  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 16:32:40.311  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 16:32:40.313  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED component-request arm=A2 fixture=Q14b_PARTIAL
+12-03 16:32:40.352  7236  7251 I ComponentAssessment: COMPONENT_RECORDED arm=A2 fixture=Q14b_PARTIAL decision=GENERATE boundaryMs=8859
+12-03 16:32:40.577  7236  7251 I ComponentAssessment: COMPONENT_BEGIN arm=A2 fixture=Q15_PARTIAL schema={"type":"object","properties":{"components":{"type":"object","properties":{"seed_source":{"type":"string","enum":["supplied","missing","ambiguous"]},"source_reason":{"type":"string","enum":["supplied","missing","ambiguous"]}},"required":["seed_source","source_reason"],"additionalProperties":false}},"required":["components"],"additionalProperties":false}
+12-03 16:32:40.577  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME BEGIN component-request arm=A2 fixture=Q15_PARTIAL
+12-03 16:32:42.436  7236  7257 D LiteRtLM: LiteRT-LM sendMessageAsync(text): key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=2 len=1096 maxOutputTokens=64
+12-03 16:32:42.453  7236  7257 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=2 dispatchMs=17
+12-03 16:32:47.571  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 16:32:47.574  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 16:32:47.576  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED component-request arm=A2 fixture=Q15_PARTIAL
+12-03 16:32:47.612  7236  7251 I ComponentAssessment: COMPONENT_RECORDED arm=A2 fixture=Q15_PARTIAL decision=GENERATE boundaryMs=6999
+12-03 16:32:47.817  7236  7251 I ComponentAssessment: COMPONENT_BEGIN arm=A2 fixture=Q14b_COMPLETE schema={"type":"object","properties":{"components":{"type":"object","properties":{"animals":{"type":"string","enum":["supplied","missing","ambiguous"]},"feeding_frequency":{"type":"string","enum":["supplied","missing","ambiguous"]}},"required":["animals","feeding_frequency"],"additionalProperties":false}},"required":["components"],"additionalProperties":false}
+12-03 16:32:47.817  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME BEGIN component-request arm=A2 fixture=Q14b_COMPLETE
+12-03 16:32:49.788  7236  7254 D LiteRtLM: LiteRT-LM sendMessageAsync(text): key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=3 len=1104 maxOutputTokens=64
+12-03 16:32:49.848  7236  7254 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=3 dispatchMs=60
+12-03 16:32:54.649  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 16:32:54.652  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 16:32:54.655  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED component-request arm=A2 fixture=Q14b_COMPLETE
+12-03 16:32:54.687  7236  7251 I ComponentAssessment: COMPONENT_RECORDED arm=A2 fixture=Q14b_COMPLETE decision=ACHIEVED boundaryMs=6839
+12-03 16:32:54.930  7236  7251 I ComponentAssessment: COMPONENT_BEGIN arm=A2 fixture=Q15_COMPLETE schema={"type":"object","properties":{"components":{"type":"object","properties":{"seed_source":{"type":"string","enum":["supplied","missing","ambiguous"]},"source_reason":{"type":"string","enum":["supplied","missing","ambiguous"]}},"required":["seed_source","source_reason"],"additionalProperties":false}},"required":["components"],"additionalProperties":false}
+12-03 16:32:54.931  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME BEGIN component-request arm=A2 fixture=Q15_COMPLETE
+12-03 16:32:56.750  7236  7257 D LiteRtLM: LiteRT-LM sendMessageAsync(text): key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=4 len=1182 maxOutputTokens=64
+12-03 16:32:56.767  7236  7257 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=4 dispatchMs=16
+12-03 16:33:01.860  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-03 16:33:01.864  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-03 16:33:01.866  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED component-request arm=A2 fixture=Q15_COMPLETE
+12-03 16:33:01.910  7236  7251 I ComponentAssessment: COMPONENT_RECORDED arm=A2 fixture=Q15_COMPLETE decision=ACHIEVED boundaryMs=6937
+12-03 16:33:02.023  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME BEGIN terminal-cleanup
+12-03 16:33:03.224  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED terminal-cleanup
+12-03 16:33:03.228  7236  7251 I TestRunner: finished: assessment_only(com.negi.survey.screens.ComponentAssessmentInstrumentationTest)
+12-03 16:33:03.234  7236  7251 I Issue98Runtime: ISSUE98_RUNTIME REUSED terminal-cleanup CONFIRMED
+12-03 16:33:03.265  7224  7224 I AndroidRuntime: VM exiting with result code 0.

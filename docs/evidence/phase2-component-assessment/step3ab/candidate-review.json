@@ -1,0 +1,21 @@
+{
+  "classification": "PHASE2_COMPONENT_ASSESSMENT_REJECTED",
+  "validMatchedPairs": 12,
+  "knownDefectCorrection": {
+    "Q14b_PARTIAL_ANIMALS": "Exact correction: feeding_frequency missing, GENERATE",
+    "Q14b_PARTIAL_FREQUENCY": "Uncorrected: animals incorrectly supplied, ACHIEVED",
+    "Q15_PARTIAL_REASON": "Uncorrected: seed_source incorrectly supplied, ACHIEVED"
+  },
+  "newFalseAchieved": [
+    "sw/Q15_PARTIAL"
+  ],
+  "newComponentMisclassification": [
+    "sw/Q14b_UNHELPFUL/animals supplied instead of missing"
+  ],
+  "completeControls": "4/4 correct in both arms",
+  "englishControls": "4/4 correct in both arms",
+  "reason": "One known defect correction is offset by a new false ACHIEVED. Aggregate decision agreement unchanged at 9/12, exact component cases regress 9/12 to 8/12, incorrect supplied increases 3 to 4. Faster request latency does not justify semantic regression. Reject this single candidate; do not infer all component-assessment designs are impossible.",
+  "additionalPairsUsed": 0,
+  "promptTuningCycles": 0,
+  "productionActivation": false
+}

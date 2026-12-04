@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "validatedRequests": 24,
+  "matchedScenarios": 12,
+  "nativeInferencesDuringDryRun": 0,
+  "negativeMetadataRejections": 216,
+  "emptyQuestionSdkRejections": 24,
+  "androidTests": "15/15",
+  "focusedJvm": "41/41",
+  "nativeSendIdentity": "Guard on existing SDK Conversation.sendMessageAsync object; actual model sends must equal approved manifest in full prompt, schema and token cap before callOriginal. Dry run uses the same guard with forwarding disabled.",
+  "productionDiff": "empty",
+  "historicalOutputsExcluded": 24,
+  "samplingCandidates": 1,
+  "semanticPromptCandidates": 1
+}

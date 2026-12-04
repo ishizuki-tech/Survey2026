@@ -1,0 +1,17 @@
+{
+  "classification": "PHASE2_COMPONENT_ASSESSMENT_BLOCKED_WITH_EVIDENCE",
+  "failedIndependentAssertion": "row['question'] == frozen['question'] and row['answer'] == frozen['answer']",
+  "rootCause": "Fresh SurveyViewModel.questions map is empty. getQuestion returns orEmpty(); the harness did not call setQuestion or enter the node. All request prompts omitted the configured question.",
+  "affectedPrimaryCalls": 24,
+  "validMatchedPairs": 0,
+  "rawEvidenceModified": false,
+  "expectationsModified": false,
+  "correction": "Register the actual configured question in the in-memory ViewModel, verify exact equality and nonblank before either arm. Reject blank candidate questions. Host additionally verifies frozen input identity.",
+  "correctedSourceInferenceCalls": 0,
+  "budgetDecision": "24 primary calls consumed; no repeat matrix or extra pair. Corrected efficacy comparison deferred to a separately bounded task.",
+  "sourcePointers": [
+    "app/src/main/kotlin/com/negi/survey/vm/SurveyViewModel.kt:454-465",
+    "app/src/main/kotlin/com/negi/survey/vm/SurveyViewModel.kt:1022-1040"
+  ],
+  "scope": "Harness error, not evidence of a production question-state defect."
+}

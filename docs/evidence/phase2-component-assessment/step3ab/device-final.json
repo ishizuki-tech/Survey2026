@@ -1,0 +1,23 @@
+{
+  "serial": "55191JEBF03764",
+  "model": "Pixel 9a",
+  "android": "16",
+  "api": "36",
+  "fingerprint": "google/tegu/tegu:16/CP1A.260305.018/14887507:user/release-keys",
+  "stayAwakeSetting": "15",
+  "settingsChanged": false,
+  "packages": {
+    "com.negi.survey.local.issue98": {
+      "path": "/data/app/~~8bYHRQk7X363DV042gysNw==/com.negi.survey.local.issue98-6mX1xisvhOK2Ov8WF_NvdA==/base.apk",
+      "sha256": "4333b7c29f4abec38bd02ae9a2cd3ebc972581435aec5eea018a2c7db4acabfe"
+    },
+    "com.negi.survey.local.issue98.test": {
+      "path": "/data/app/~~S6Ja0oi1t9ixt3JXKe3oag==/com.negi.survey.local.issue98.test-ocQxgAwHrJqn0_MPIPcbPg==/base.apk",
+      "sha256": "3f65a793910f1a9fe12b3ea692f67408b6cbb3669098c8e3db0dfd2257b905ff"
+    }
+  },
+  "modelSha256BeforeAndAfter": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4",
+  "modelIntegrityCommand": "adb -s 55191JEBF03764 shell run-as com.negi.survey.local.issue98 sha256sum files/models/gemma-3n-E4B-it-int4.litertlm",
+  "modelWrites": 0,
+  "productionSurveyWrites": 0
+}

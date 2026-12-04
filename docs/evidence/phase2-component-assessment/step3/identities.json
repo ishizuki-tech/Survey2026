@@ -1,0 +1,56 @@
+{
+  "head": "f5a1380ee7f3c67d016b022726406818eb9c9544",
+  "originMain": "f5a1380ee7f3c67d016b022726406818eb9c9544",
+  "branch": "codex/ai-component-assessment",
+  "submodules": "96ec4d9823e9d0211944172da35f9f29134af990 whisper.cpp (v1.9.6)",
+  "trackedDiff": "",
+  "apks": [
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "c902599653f3326bfd8781f2a3b8487c080ceaddaf55e36e857b883ad5e8181a",
+      "bytes": 259064056,
+      "nativeLibraries": {
+        "lib/arm64-v8a/libLiteRt.so": "df7fcd5a55a84c5850c256a7f1bcb3c3cc8ee4de4c40426a4fee0d0ef7101cba",
+        "lib/arm64-v8a/libLiteRtClGlAccelerator.so": "23c7f0113bcd99677105aaa2b8f0986baf07db9d4ebcfc1d893e7dcf21dbe465",
+        "lib/arm64-v8a/libandroidx.graphics.path.so": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+        "lib/arm64-v8a/libc++_shared.so": "c4c2fe5cbcb1fba0003a31fc7ab29a9bb12df6cc187ec45a806462540e83d93b",
+        "lib/arm64-v8a/liblitert_jni.so": "6e5ec1d3b8a1689ee1500b9762b513edd0f22c20ab0741e84274b127d8ffa2d5",
+        "lib/arm64-v8a/liblitertlm_jni.so": "1114aeaad22086d9fb3454d1949fe1bfd829bbb05a60277772ceacfbb245254d",
+        "lib/arm64-v8a/libwhisper.so": "6bc94141ba90834eea4c70f28e11f8d15932d086724754f7efa47b1d31dbd4eb",
+        "lib/arm64-v8a/libwhisper_v8fp16_va.so": "77ac42e9adc6fc528517a9925b84cef6a13d5c13bd7656be171730c993ec470b",
+        "lib/armeabi-v7a/libLiteRt.so": "30909c0894b67fb33866e2277f37b08145d48c8bf37c654e29df14013fb4c224",
+        "lib/armeabi-v7a/libLiteRtClGlAccelerator.so": "c67adf1d18ea2639857e122286d5022786852cfcfdf9ae87c5a1025a1e2e73fc",
+        "lib/armeabi-v7a/libandroidx.graphics.path.so": "41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b",
+        "lib/armeabi-v7a/liblitert_jni.so": "f30c149e7ddd2230ef297ed9af79d9e989a24ff00c08ff16523393a284554684",
+        "lib/x86/libandroidx.graphics.path.so": "eb0570b41fd3bff25d8204a967c03bd7550719e768b791f680cc40cbe35f29af",
+        "lib/x86_64/libLiteRt.so": "4d9045b66bd3f0effbaec98f649553b3e2f930fce89d3a906e80bfa6189c1a22",
+        "lib/x86_64/libLiteRtClGlAccelerator.so": "b5ac1f057eb5718522a826a36c268c4d5e05fbf5d5552abe9febb9896c33115e",
+        "lib/x86_64/libandroidx.graphics.path.so": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+        "lib/x86_64/liblitert_jni.so": "1eecb026d8feaf22d38ecfd8f0771d37edd7b08d424fe889501664e87daeac7a",
+        "lib/x86_64/liblitertlm_jni.so": "b2effc0cb5c0ff5674db6bf579c82b614e2805cb64cccc4a4b986ecda09433f2"
+      },
+      "experimentalClassStringPresentInDex": false
+    },
+    {
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "30007bcb4dcf50a960308af98cc10b287fbdc6a3786b9c4dd52efc096704948d",
+      "bytes": 9611333,
+      "nativeLibraries": {
+        "lib/arm64-v8a/libmockkjvmtiagent.so": "e394abcfced864747bd7c7e6ef5a24b53ffb8065c26c2f142765b995e92a3fa3",
+        "lib/armeabi-v7a/libmockkjvmtiagent.so": "9120bdf4c3f538fa2569675d23d9fe46eeac45d71e45b42b750b78622ae4b6b5",
+        "lib/x86/libmockkjvmtiagent.so": "157c4db87fc1d287f95d62b250fd21f2bd05515fef53c0aa983a980fd043e41e",
+        "lib/x86_64/libmockkjvmtiagent.so": "cd6ee3c27eeee24cd3bf99dde35d3d3a884b8f977f051f839a4ae5158004f689"
+      },
+      "experimentalClassStringPresentInDex": true
+    }
+  ],
+  "model": {
+    "relativePath": "files/models/gemma-3n-E4B-it-int4.litertlm",
+    "bytes": 4919541760,
+    "deviceSha256": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4"
+  },
+  "dependency": "LiteRT-LM 0.20.0; existing Gson 2.14.0 transitive; no dependency edits",
+  "safety": "Existing strict GPU gate/terminal observer/cleanup. No native lifecycle edits.",
+  "protocolFrozenBeforeFirstRequest": true,
+  "apkSourceNote": "New isolated APKs built from HEAD plus four test-only additions. No production source or Gradle changes."
+}

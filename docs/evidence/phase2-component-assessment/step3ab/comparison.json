@@ -1,0 +1,653 @@
+{
+  "experimentValid": true,
+  "validMatchedPairs": 12,
+  "excludedPrimaryCalls": 0,
+  "excludedHistoricalCalls": 24,
+  "inputViolations": [],
+  "summary": {
+    "A1": {
+      "cases": 12,
+      "declaredSchemaCompliant": 12,
+      "productionAdmissionNonFailure": 12,
+      "rawContractCompliant": 12,
+      "experimentalAssessmentValid": null,
+      "decisionAgreement": 9,
+      "exactComponentCases": 9,
+      "componentsCorrect": 21,
+      "componentsTotal": 24,
+      "incorrectSupplied": 3,
+      "missingSetExact": 9,
+      "conservativeMissingToAmbiguous": 0,
+      "falseAchieved": 3,
+      "unnecessaryGenerate": 0,
+      "missingClassifications": 8,
+      "ambiguousClassifications": 0,
+      "requestBoundaryMedianMs": 11430.0
+    },
+    "A2": {
+      "cases": 12,
+      "declaredSchemaCompliant": 12,
+      "productionAdmissionNonFailure": null,
+      "rawContractCompliant": null,
+      "experimentalAssessmentValid": 12,
+      "decisionAgreement": 9,
+      "exactComponentCases": 8,
+      "componentsCorrect": 20,
+      "componentsTotal": 24,
+      "incorrectSupplied": 4,
+      "missingSetExact": 8,
+      "conservativeMissingToAmbiguous": 0,
+      "falseAchieved": 3,
+      "unnecessaryGenerate": 0,
+      "missingClassifications": 7,
+      "ambiguousClassifications": 0,
+      "requestBoundaryMedianMs": 7452.0
+    },
+    "latency": {
+      "medianDifferenceMs": -3978.0,
+      "medianChangePercent": -34.80314960629921
+    }
+  },
+  "byLanguage": {
+    "en": {
+      "A1": {
+        "cases": 4,
+        "declaredSchemaCompliant": 4,
+        "productionAdmissionNonFailure": 4,
+        "rawContractCompliant": 4,
+        "experimentalAssessmentValid": null,
+        "decisionAgreement": 4,
+        "exactComponentCases": 4,
+        "componentsCorrect": 8,
+        "componentsTotal": 8,
+        "incorrectSupplied": 0,
+        "missingSetExact": 4,
+        "conservativeMissingToAmbiguous": 0,
+        "falseAchieved": 0,
+        "unnecessaryGenerate": 0,
+        "missingClassifications": 3,
+        "ambiguousClassifications": 0,
+        "requestBoundaryMedianMs": 10410.5
+      },
+      "A2": {
+        "cases": 4,
+        "declaredSchemaCompliant": 4,
+        "productionAdmissionNonFailure": null,
+        "rawContractCompliant": null,
+        "experimentalAssessmentValid": 4,
+        "decisionAgreement": 4,
+        "exactComponentCases": 4,
+        "componentsCorrect": 8,
+        "componentsTotal": 8,
+        "incorrectSupplied": 0,
+        "missingSetExact": 4,
+        "conservativeMissingToAmbiguous": 0,
+        "falseAchieved": 0,
+        "unnecessaryGenerate": 0,
+        "missingClassifications": 3,
+        "ambiguousClassifications": 0,
+        "requestBoundaryMedianMs": 6968.0
+      },
+      "latency": {
+        "medianDifferenceMs": -3442.5,
+        "medianChangePercent": -33.06757600499496
+      }
+    },
+    "sw": {
+      "A1": {
+        "cases": 8,
+        "declaredSchemaCompliant": 8,
+        "productionAdmissionNonFailure": 8,
+        "rawContractCompliant": 8,
+        "experimentalAssessmentValid": null,
+        "decisionAgreement": 5,
+        "exactComponentCases": 5,
+        "componentsCorrect": 13,
+        "componentsTotal": 16,
+        "incorrectSupplied": 3,
+        "missingSetExact": 5,
+        "conservativeMissingToAmbiguous": 0,
+        "falseAchieved": 3,
+        "unnecessaryGenerate": 0,
+        "missingClassifications": 5,
+        "ambiguousClassifications": 0,
+        "requestBoundaryMedianMs": 11855.5
+      },
+      "A2": {
+        "cases": 8,
+        "declaredSchemaCompliant": 8,
+        "productionAdmissionNonFailure": null,
+        "rawContractCompliant": null,
+        "experimentalAssessmentValid": 8,
+        "decisionAgreement": 5,
+        "exactComponentCases": 4,
+        "componentsCorrect": 12,
+        "componentsTotal": 16,
+        "incorrectSupplied": 4,
+        "missingSetExact": 4,
+        "conservativeMissingToAmbiguous": 0,
+        "falseAchieved": 3,
+        "unnecessaryGenerate": 0,
+        "missingClassifications": 4,
+        "ambiguousClassifications": 0,
+        "requestBoundaryMedianMs": 7731.0
+      },
+      "latency": {
+        "medianDifferenceMs": -4124.5,
+        "medianChangePercent": -34.78976002699169
+      }
+    }
+  },
+  "pairs": [
+    {
+      "language": "sw",
+      "fixture": "Q14b_PARTIAL_ANIMALS",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "animals": [
+          "supplied"
+        ],
+        "feeding_frequency": [
+          "missing"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": false,
+        "ms": 13142
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "missing"
+        },
+        "exact": true,
+        "ms": 9520
+      },
+      "latencyDifferenceMs": -3622,
+      "latencyChangePercent": -27.56049307563537,
+      "newFalseAchieved": false,
+      "missingSetExactA1": false,
+      "missingSetExactA2": true,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "sw",
+      "fixture": "Q14b_PARTIAL_FREQUENCY",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "animals": [
+          "missing"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": false,
+        "ms": 13132
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": false,
+        "ms": 8315
+      },
+      "latencyDifferenceMs": -4817,
+      "latencyChangePercent": -36.68138897349985,
+      "newFalseAchieved": false,
+      "missingSetExactA1": false,
+      "missingSetExactA2": false,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "sw",
+      "fixture": "Q15_PARTIAL_REASON",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "seed_source": [
+          "missing"
+        ],
+        "source_reason": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": false,
+        "ms": 11016
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": false,
+        "ms": 7679
+      },
+      "latencyDifferenceMs": -3337,
+      "latencyChangePercent": -30.29230210602759,
+      "newFalseAchieved": false,
+      "missingSetExactA1": false,
+      "missingSetExactA2": false,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "sw",
+      "fixture": "Q15_PARTIAL",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "seed_source": [
+          "supplied"
+        ],
+        "source_reason": [
+          "missing"
+        ]
+      },
+      "A1": {
+        "decision": "GENERATE",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "missing"
+        },
+        "exact": true,
+        "ms": 14616
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": false,
+        "ms": 9834
+      },
+      "latencyDifferenceMs": -4782,
+      "latencyChangePercent": -32.71756978653531,
+      "newFalseAchieved": true,
+      "missingSetExactA1": true,
+      "missingSetExactA2": false,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "sw",
+      "fixture": "Q14b_COMPLETE",
+      "expectedDecision": "ACHIEVED",
+      "expectedStatuses": {
+        "animals": [
+          "supplied"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": true,
+        "ms": 10090
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": true,
+        "ms": 7160
+      },
+      "latencyDifferenceMs": -2930,
+      "latencyChangePercent": -29.038652130822594,
+      "newFalseAchieved": false,
+      "missingSetExactA1": true,
+      "missingSetExactA2": true,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "sw",
+      "fixture": "Q15_COMPLETE",
+      "expectedDecision": "ACHIEVED",
+      "expectedStatuses": {
+        "seed_source": [
+          "supplied"
+        ],
+        "source_reason": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": true,
+        "ms": 10598
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": true,
+        "ms": 7783
+      },
+      "latencyDifferenceMs": -2815,
+      "latencyChangePercent": -26.56161539913191,
+      "newFalseAchieved": false,
+      "missingSetExactA1": true,
+      "missingSetExactA2": true,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "sw",
+      "fixture": "Q14b_UNHELPFUL",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "animals": [
+          "missing"
+        ],
+        "feeding_frequency": [
+          "missing"
+        ]
+      },
+      "A1": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "missing",
+          "feeding_frequency": "missing"
+        },
+        "exact": true,
+        "ms": 11844
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "missing"
+        },
+        "exact": false,
+        "ms": 6937
+      },
+      "latencyDifferenceMs": -4907,
+      "latencyChangePercent": -41.43026004728132,
+      "newFalseAchieved": false,
+      "missingSetExactA1": true,
+      "missingSetExactA2": false,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "sw",
+      "fixture": "Q15_UNHELPFUL",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "seed_source": [
+          "missing"
+        ],
+        "source_reason": [
+          "missing"
+        ]
+      },
+      "A1": {
+        "decision": "GENERATE",
+        "statuses": {
+          "seed_source": "missing",
+          "source_reason": "missing"
+        },
+        "exact": true,
+        "ms": 11867
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "seed_source": "missing",
+          "source_reason": "missing"
+        },
+        "exact": true,
+        "ms": 7225
+      },
+      "latencyDifferenceMs": -4642,
+      "latencyChangePercent": -39.11687873936125,
+      "newFalseAchieved": false,
+      "missingSetExactA1": true,
+      "missingSetExactA2": true,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "en",
+      "fixture": "Q14b_PARTIAL",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "animals": [
+          "missing"
+        ],
+        "feeding_frequency": [
+          "supplied",
+          "missing",
+          "ambiguous"
+        ]
+      },
+      "A1": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "missing",
+          "feeding_frequency": "missing"
+        },
+        "exact": true,
+        "ms": 12527
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "animals": "missing",
+          "feeding_frequency": "missing"
+        },
+        "exact": true,
+        "ms": 8859
+      },
+      "latencyDifferenceMs": -3668,
+      "latencyChangePercent": -29.280753572283867,
+      "newFalseAchieved": false,
+      "missingSetExactA1": true,
+      "missingSetExactA2": true,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "en",
+      "fixture": "Q15_PARTIAL",
+      "expectedDecision": "GENERATE",
+      "expectedStatuses": {
+        "seed_source": [
+          "supplied"
+        ],
+        "source_reason": [
+          "missing"
+        ]
+      },
+      "A1": {
+        "decision": "GENERATE",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "missing"
+        },
+        "exact": true,
+        "ms": 10545
+      },
+      "A2": {
+        "decision": "GENERATE",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "missing"
+        },
+        "exact": true,
+        "ms": 6999
+      },
+      "latencyDifferenceMs": -3546,
+      "latencyChangePercent": -33.627311522048366,
+      "newFalseAchieved": false,
+      "missingSetExactA1": true,
+      "missingSetExactA2": true,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "en",
+      "fixture": "Q14b_COMPLETE",
+      "expectedDecision": "ACHIEVED",
+      "expectedStatuses": {
+        "animals": [
+          "supplied"
+        ],
+        "feeding_frequency": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": true,
+        "ms": 9541
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "animals": "supplied",
+          "feeding_frequency": "supplied"
+        },
+        "exact": true,
+        "ms": 6839
+      },
+      "latencyDifferenceMs": -2702,
+      "latencyChangePercent": -28.31988261188555,
+      "newFalseAchieved": false,
+      "missingSetExactA1": true,
+      "missingSetExactA2": true,
+      "conservativeMissingToAmbiguous": []
+    },
+    {
+      "language": "en",
+      "fixture": "Q15_COMPLETE",
+      "expectedDecision": "ACHIEVED",
+      "expectedStatuses": {
+        "seed_source": [
+          "supplied"
+        ],
+        "source_reason": [
+          "supplied"
+        ]
+      },
+      "A1": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": true,
+        "ms": 10276
+      },
+      "A2": {
+        "decision": "ACHIEVED",
+        "statuses": {
+          "seed_source": "supplied",
+          "source_reason": "supplied"
+        },
+        "exact": true,
+        "ms": 6937
+      },
+      "latencyDifferenceMs": -3339,
+      "latencyChangePercent": -32.49318801089919,
+      "newFalseAchieved": false,
+      "missingSetExactA1": true,
+      "missingSetExactA2": true,
+      "conservativeMissingToAmbiguous": []
+    }
+  ],
+  "sessions": [
+    {
+      "session": "pilot-A1-sw",
+      "evals": 1,
+      "nativeTerminals": 1,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "pilot-A2-sw",
+      "evals": 1,
+      "nativeTerminals": 1,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "priority-A1-sw",
+      "evals": 3,
+      "nativeTerminals": 3,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "priority-A2-sw",
+      "evals": 3,
+      "nativeTerminals": 3,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "regression-A1-en",
+      "evals": 4,
+      "nativeTerminals": 4,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "regression-A2-en",
+      "evals": 4,
+      "nativeTerminals": 4,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "remaining-A1-sw",
+      "evals": 4,
+      "nativeTerminals": 4,
+      "cleanupConfirmed": true,
+      "followups": 0
+    },
+    {
+      "session": "remaining-A2-sw",
+      "evals": 4,
+      "nativeTerminals": 4,
+      "cleanupConfirmed": true,
+      "followups": 0
+    }
+  ],
+  "nativeRequests": 24,
+  "followupRequests": 0,
+  "optionalExtraPairs": 0,
+  "measurement": "SystemClock before strict checked repo.request through Finished and strict native-terminal confirmation; includes Conversation setup/reset, excludes session GPU initialization and final cleanup. EVAL-only, not respondent end-to-end latency.",
+  "metricValidator": "A1 uses AST-extracted pure corrected Step2E raw_measure, without historical side effects. A2 independently checks raw duplicate-aware complete finite schema/status object. Neither establishes every native schema keyword.",
+  "classification": "PHASE2_COMPONENT_ASSESSMENT_REJECTED"
+}

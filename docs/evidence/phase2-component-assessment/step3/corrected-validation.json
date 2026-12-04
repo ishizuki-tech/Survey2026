@@ -1,0 +1,182 @@
+{
+  "tests": 33,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "classes": 5,
+  "testCases": [
+    {
+      "class": "com.negi.survey.ComponentAssessmentCatalogTest",
+      "name": "fresh_view_model_requires_explicit_question_registration_for_both_arm_inputs",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.ComponentAssessmentCatalogTest",
+      "name": "freeze_actual_bilingual_catalogs_answers_and_expectations_before_inference",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.ConstrainedEvalAdmissionTest",
+      "name": "followup_cannot_receive_eval_format",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.ConstrainedEvalAdmissionTest",
+      "name": "configured_tools_are_snapshotted_and_rejected_before_flow_creation",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.ConstrainedEvalAdmissionTest",
+      "name": "ordinary_tools_and_constrained_no_tools_remain_eligible",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.ComponentAssessmentContractTest",
+      "name": "schema_requires_every_catalog_key_and_all_three_status_values",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.ComponentAssessmentContractTest",
+      "name": "incomplete_unknown_duplicate_and_invalid_assessments_never_achieve",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.ComponentAssessmentContractTest",
+      "name": "one_prompt_uses_only_question_catalog_answer_and_context_without_fixture_keys",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.ComponentAssessmentContractTest",
+      "name": "missing_actual_question_is_rejected_before_building_a_candidate_prompt",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.ComponentAssessmentContractTest",
+      "name": "actual_map_decoders_discard_duplicates_so_admission_must_check_streaming_names",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.ComponentAssessmentContractTest",
+      "name": "complete_assessment_and_each_unresolved_status_derive_separate_sets",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.Issue98RuntimeSafetyTest",
+      "name": "initialization_failure_stops_before_first_inference",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.Issue98RuntimeSafetyTest",
+      "name": "inference_timeout_prevents_next_fixture_and_preserves_failure_first",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.Issue98RuntimeSafetyTest",
+      "name": "initialization_timeout_stops_before_first_inference",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.Issue98RuntimeSafetyTest",
+      "name": "successful_gpu_and_healthy_completion_allow_two_requests",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.Issue98RuntimeSafetyTest",
+      "name": "cleanup_wait_failure_blocks_next_inference",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.Issue98RuntimeSafetyTest",
+      "name": "production_default_executes_the_existing_fallback_in_order",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.Issue98RuntimeSafetyTest",
+      "name": "prohibited_fallback_never_invokes_cpu_for_failure_or_timeout",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.slm.Issue98RuntimeSafetyTest",
+      "name": "unconfirmed_cleanup_and_native_errors_block_next_inference",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "unknown_or_empty_selection_fails_explicitly",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "failure_allows_cleanup_once_and_never_reopens_admission",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "explicit_unconfirmed_cleanup_never_becomes_success_on_repeat",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "cleanup_failure_preserves_original_and_does_not_retry",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "absent_selection_preserves_the_exact_full_suite",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "node_ids_select_future_issue99_fixtures_in_original_order",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "strict_guard_rejects_unsupported_method_before_model_and_runtime",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "cancelled_owner_still_finishes_authorized_terminal_cleanup",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "healthy_cleanup_closes_admission_permanently",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "conflicting_selectors_fail_instead_of_running_full_suite",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "cleanup_timeout_is_unconfirmed_and_cannot_admit_work_or_retry",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "fixture_ids_select_issue98_controls_in_original_order",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "strict_supported_and_default_nonstrict_methods_keep_normal_order",
+      "failed": false
+    },
+    {
+      "class": "com.negi.survey.StrictInfrastructureTest",
+      "name": "concurrent_teardown_calls_join_one_cleanup_in_order",
+      "failed": false
+    }
+  ],
+  "lint": {
+    "Error": 0,
+    "Warning": 86,
+    "Fatal": 0
+  },
+  "build": "SUCCESS :app:assembleDebugAndroidTest",
+  "realModelInferencesOnCorrectedSource": 0,
+  "integratedSuite": "Not repeated after correction; earlier 722/722 belongs to executed, invalid-input harness source. Candidate efficacy blocked."
+}

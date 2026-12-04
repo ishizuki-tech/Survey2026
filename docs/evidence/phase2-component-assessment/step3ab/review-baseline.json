@@ -1,0 +1,18 @@
+{
+  "head": "f5a1380ee7f3c67d016b022726406818eb9c9544",
+  "originMainSame": true,
+  "integrationCompatibility": "HEAD equals origin/main; no tracked changes; additions are test-only.",
+  "ci": {
+    "run": 47229663454,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/ishizuki-tech/Survey2026/actions/runs/47229663454"
+  },
+  "sdkClassesJar": {
+    "path": "/Users/negi/.gradle/caches/9.5.0/transforms/8895fe18adc259803d1943418bfcd9ba/transformed/litertlm-android-0.20.0/jars/classes.jar",
+    "sha256": "41ebcf11e8d4f78075d16ceba910cf4b348dbbc47727d17911680825c150d89c"
+  },
+  "rootCauseClarification": "ViewModel init ensures START question, but not Q14b/Q15. Original failure is absent target question, not necessarily a completely empty question map. Historical report remains unchanged.",
+  "excludedHistoricalCalls": 24,
+  "historicalExclusionReason": "All original Step3 prompts had empty question; never included as controls/candidates in Step3AB."
+}

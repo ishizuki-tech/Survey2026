@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/private/tmp/component3-executed-apks/app.apk",
+    "sha256": "c902599653f3326bfd8781f2a3b8487c080ceaddaf55e36e857b883ad5e8181a",
+    "bytes": 259064056,
+    "realModelRequests": 24
+  },
+  {
+    "path": "/private/tmp/component3-executed-apks/test.apk",
+    "sha256": "30007bcb4dcf50a960308af98cc10b287fbdc6a3786b9c4dd52efc096704948d",
+    "bytes": 9611333,
+    "realModelRequests": 24
+  },
+  {
+    "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "sha256": "69c478b345cf6918aa15c34b07c6f9cb4e14bdff1455d0b9dfc81f33f213b4eb",
+    "bytes": 9928087,
+    "realModelRequests": 0
+  }
+]
