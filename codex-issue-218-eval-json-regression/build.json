@@ -1,0 +1,12 @@
+{
+  "original_branch": "codex/issue-218-eval-json-regression",
+  "branch_slug": "codex-issue-218-eval-json-regression",
+  "commit_sha": "52407552ed1c6458763d5e66d459944e039b033e",
+  "short_sha": "5240755",
+  "apk_name": "Survey2026-codex-issue-218-eval-json-regression-5240755.apk",
+  "apk_sha256": "491034775026c4a7638f3fe37619134041ffd00cf405d2168dd7a321b0829f6c",
+  "apk_download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/branch-preview-codex-issue-218-eval-json-regression-5240755-run-247/Survey2026-codex-issue-218-eval-json-regression-5240755.apk",
+  "page_url": "https://ishizuki-tech.github.io/Survey2026/codex-issue-218-eval-json-regression/",
+  "run_url": "https://github.com/ishizuki-tech/Survey2026/actions/runs/47444262033",
+  "generated_utc": "2026-12-04T23:15:26Z"
+}
