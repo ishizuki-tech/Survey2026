@@ -1,0 +1,27 @@
+{
+  "candidateCount": 1,
+  "initialOrder": [
+    "F0 Q13_PARTIAL first",
+    "F1 Q13_PARTIAL first",
+    "F0 Q13_UNHELPFUL first",
+    "F1 Q13_UNHELPFUL first"
+  ],
+  "initialBudget": 4,
+  "maximumFollowupCalls": 8,
+  "EVALCalls": 0,
+  "sampling": "unchanged production Q13: topK64 topP0.95 temperature1 engine4096 output64",
+  "secondTurn": "Conditional only after promising initial pairs; use actual admitted first questions and frozen synthetic answer through SurveyViewModel.addFollowupQuestion/answerLastFollowup. Non-inference gate precedes any second-turn request.",
+  "syntheticSecondAnswer": "Naanza na chakula cha familia; bado sijasema kwa nini nachagua kiasi hicho.",
+  "secondAnswerMeaning": "Begins with family food but explicitly has not explained why that amount is selected; decision criterion remains unresolved. Synthetic partial progress, not a real respondent or EVAL finding.",
+  "stop": "Input mismatch, fallback, timeout, native error, unconfirmed cleanup, or candidate relevance/language failure; no tuning or repeated calls.",
+  "rubric": {
+    "scale": "0 poor, 1 partial, 2 adequate; provisional AI-assisted, qualified Swahili acceptance separate",
+    "dimensions": [
+      "grammar",
+      "naturalness",
+      "semantic_relevance",
+      "non_repetition",
+      "respondent_usability"
+    ]
+  }
+}

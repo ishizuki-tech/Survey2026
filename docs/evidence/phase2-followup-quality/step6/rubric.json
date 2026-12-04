@@ -1,0 +1,66 @@
+{
+  "assessment": "Provisional AI-assisted, not qualified Swahili-speaker acceptance; 0 poor, 1 partial, 2 adequate",
+  "criteriaOrder": [
+    "grammar",
+    "naturalness",
+    "semantic_relevance",
+    "non_repetition",
+    "respondent_usability"
+  ],
+  "records": [
+    {
+      "arm": "F0",
+      "fixtureId": "Q13_PARTIAL",
+      "turn": 1,
+      "raw": "Unaamitikia nini kuamua kutugawa mahindi yako baada ya mavuno?",
+      "admitted": "Unaamitikia nini kuamua kutugawa mahindi yako baada ya mavuno?",
+      "structurallyAccepted": true,
+      "scores": {
+        "grammar": 0,
+        "naturalness": 0,
+        "semantic_relevance": 1,
+        "non_repetition": 2,
+        "respondent_usability": 0
+      },
+      "explanationsJa": {
+        "grammar": "「Unaamitikia」は不明瞭な語形で、「kutugawa」はトウモロコシの配分として不自然。文法上の問題があると暫定判定。",
+        "naturalness": "会話としてぎこちなく、何に基づく判断かが自然に伝わらない。",
+        "semantic_relevance": "「nini kuamua」「mahindi」「baada ya mavuno」は配分判断との部分的な関連を示すが、明瞭な判断基準の要求になっていない。",
+        "non_repetition": "初回で既存follow-upはない。原回答の「通常どおり分ける」と同一情報の直接再質問ではない。第2ターンの意味重複は未検証。",
+        "respondent_usability": "不明瞭な語形と構文のため、回答者が何を答えるべきかを安定して理解できるとは判断できない。"
+      },
+      "totalOutOf10": 3,
+      "requestBoundaryMs": 8937,
+      "semanticSecondTurnDuplication": "NOT_TESTED",
+      "qualifiedSwahiliAcceptance": false
+    },
+    {
+      "arm": "F1",
+      "fixtureId": "Q13_PARTIAL",
+      "turn": 1,
+      "raw": "Unaonesha kitu gani unachozichagua unapugawa mahindi yako?",
+      "admitted": "Unaonesha kitu gani unachozichagua unapugawa mahindi yako?",
+      "structurallyAccepted": true,
+      "scores": {
+        "grammar": 0,
+        "naturalness": 0,
+        "semantic_relevance": 1,
+        "non_repetition": 2,
+        "respondent_usability": 0
+      },
+      "explanationsJa": {
+        "grammar": "「unachozichagua」の一致と「unapugawa」の語形に問題がある。「Unaonesha kitu gani」との接続も不自然。",
+        "naturalness": "短いがSwahiliの自然な会話文として不十分。",
+        "semantic_relevance": "配分時に選ぶ物・示す物を問う読みになり、「判断を導く基準・理由」を直接明瞭に要求していない。配分との部分的関連はある。",
+        "non_repetition": "初回で既存follow-upはない。原回答にない内容を問うが、第2ターンの意味重複は未検証。",
+        "respondent_usability": "語形と意味の曖昧さが残り、判断基準を答えてもらえる質問として十分使いやすいとは判断できない。"
+      },
+      "totalOutOf10": 3,
+      "requestBoundaryMs": 12243,
+      "semanticSecondTurnDuplication": "NOT_TESTED",
+      "qualifiedSwahiliAcceptance": false
+    }
+  ],
+  "comparison": "No meaningful relevance improvement; neither arm linguistically adequate. Structural acceptance is not language quality success.",
+  "decision": "PHASE2_FOLLOWUP_REJECTED"
+}

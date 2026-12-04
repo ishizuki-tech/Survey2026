@@ -1,0 +1,17 @@
+12-04 09:45:36.348  1480  1480 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:am instrument -w -r -e clearPackageData false -e useTestStorageService false -e class com.negi.survey.screens.TargetedFollowupInstrumentationTest#followup_only -e ISSUE98_STRICT_RUNTIME true -e ACCELERATOR GPU -e FOLLOWUP_ARM F1 -e FIXTURE_IDS Q13_PARTIAL -e FOLLOWUP_SECOND_TURN false com.negi.survey.local.issue98.test/androidx.test.runner.AndroidJUnitRunner'
+12-04 09:45:37.262 25443 25443 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 09:45:37.304 25443 25443 I AndroidRuntime: Using default boot image
+12-04 09:45:37.304 25443 25443 I AndroidRuntime: Leaving lock profiling enabled
+12-04 09:45:37.771 25443 25443 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-04 09:45:40.732 25455 25471 I Issue98Runtime: ISSUE98_RUNTIME BEGIN gpu-initialization fallback=PROHIBITED
+12-04 09:45:52.864 25455 25471 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED gpu-initialization fallback=PROHIBITED
+12-04 09:45:53.991 25455 25471 I Issue98Runtime: ISSUE98_RUNTIME BEGIN followup-request arm=F1 fixture=Q13_PARTIAL second=false
+12-04 09:45:54.655 25455 25472 D LiteRtLM: LiteRT-LM sendMessageAsync(text): key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=1 len=2170 maxOutputTokens=64
+12-04 09:45:55.058 25455 25472 D LiteRtLM: sendMessageAsync accepted: key='fs|dev=65086|ino=103610|size=4919541760|mtime=1796252586552' runId=1 dispatchMs=405
+12-04 09:46:06.224 25455 25471 I Issue98Runtime: ISSUE98_RUNTIME BEGIN native-terminal
+12-04 09:46:06.230 25455 25471 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED native-terminal
+12-04 09:46:06.232 25455 25471 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED followup-request arm=F1 fixture=Q13_PARTIAL second=false
+12-04 09:46:06.337 25455 25471 I Issue98Runtime: ISSUE98_RUNTIME BEGIN terminal-cleanup
+12-04 09:46:07.788 25455 25471 I Issue98Runtime: ISSUE98_RUNTIME CONFIRMED terminal-cleanup
+12-04 09:46:07.800 25455 25471 I Issue98Runtime: ISSUE98_RUNTIME REUSED terminal-cleanup CONFIRMED
+12-04 09:46:07.893 25443 25443 I AndroidRuntime: VM exiting with result code 0.

@@ -1,0 +1,66 @@
+{
+  "focusedJvm": [
+    {
+      "name": "com.negi.survey.vm.SurveyAiPolicyTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "com.negi.survey.TargetedFollowupCandidateTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0"
+    }
+  ],
+  "broadTests": false,
+  "productionBuild": false,
+  "isolatedBuild": true,
+  "resolvedLiteRtLm": "com.google.ai.edge.litertlm:litertlm-android:0.20.0; dependencyInsight in step6-build-sdk-final.log",
+  "failedAttempts": [
+    "Default sandbox Gradle cache lock access denied; authorized escalation used",
+    "First build missing mandatory local Whisper asset; reused existing MODEL_FILE read-only, no asset copy or download",
+    "Added sampler check initially did not compile because SDK SamplerConfig is nullable; corrected with checkNotNull before inference"
+  ],
+  "localLogs": {
+    "step6-focused.log": {
+      "path": "/private/tmp/step6-focused.log",
+      "sha256": "83e8eac9d87f36447e6cd53aeb280768487ef373acbf11f25569f3ed3a5f1a17",
+      "bytes": 761
+    },
+    "step6-focused-escalated.log": {
+      "path": "/private/tmp/step6-focused-escalated.log",
+      "sha256": "f5239b03905eb63715112d0c199a7ef914fd7e329e573fd21f407d334a9255fd",
+      "bytes": 1323
+    },
+    "step6-build.log": {
+      "path": "/private/tmp/step6-build.log",
+      "sha256": "be51637e01154868af5a5351a0dfe8c63561e3c772d22c2c8f1a94c0d7943fc6",
+      "bytes": 11794
+    },
+    "step6-build-sdk-check.log": {
+      "path": "/private/tmp/step6-build-sdk-check.log",
+      "sha256": "5d867b96d407ef5a2ef18126ef4f88b1d6e308bd52432a6789b22af3fdec46a0",
+      "bytes": 6580
+    },
+    "step6-build-sdk-final.log": {
+      "path": "/private/tmp/step6-build-sdk-final.log",
+      "sha256": "8e05058454b119df45c48e5b93764afebdb74cb19a675d708428864c357eab4a",
+      "bytes": 6766
+    },
+    "step6-build-sampler-float.log": {
+      "path": "/private/tmp/step6-build-sampler-float.log",
+      "sha256": "4ea2638af3ddcc241aac043a0fdddc3d1aa0db2b4f85492987ccb17cd0f6c4fb",
+      "bytes": 5639
+    },
+    "step6-device-setup.log": {
+      "path": "/private/tmp/step6-device-setup.log",
+      "sha256": "83316adfb61748c83bde1bdd12e9817c916582e166af5913e12fc89d8785f454",
+      "bytes": 2459
+    }
+  },
+  "buildCommand": "MODEL_FILE=/private/tmp/Survey2026-issue-100-followup-quality/app/src/main/assets/models/ggml-small-sw-cv14-q5_0.bin JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home ANDROID_HOME=/Users/negi/Library/Android/sdk ./gradlew :app:testDebugUnitTest --tests *TargetedFollowupCandidateTest --tests *SurveyAiPolicyTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon -PlocalBuild=true -Papp.applicationIdSuffix=.issue98 -PskipModelDownload=true -Pdebug.embedSecrets=false -Prelease.allowSecrets=false",
+  "productionPolicyUnchanged": true,
+  "pinnedSubmoduleInitialized": "Existing preBuild checkSubmodule initialized exact gitlink 96ec4d9823e9d0211944172da35f9f29134af990; pointer unchanged",
+  "warnings": "Existing compiler/CMake capability warnings preserved; build successful"
+}

@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "plannedRequests": 4,
+  "frozenCorrectEval": true,
+  "EVALInferences": 0,
+  "nativeInferences": 0,
+  "invalidMetadataRejections": 36,
+  "invalidSdkRejections": 4,
+  "duplicateQuestionAdmission": "PASS production classifyQuestion",
+  "twoFollowupLimit": "PASS production addFollowupQuestion remainingFollowups evaluateAdmission; no third model request",
+  "matchedPairInputEqualityExceptPrompt": true,
+  "samplerNativeVerification": "Additional runtime assertion on actual ConversationConfig immediately before SLM forwarding",
+  "apkInstalledHashVerified": true
+}

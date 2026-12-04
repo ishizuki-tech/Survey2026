@@ -19,12 +19,20 @@ internal class ComponentAssessmentSendCapture(private val output: File, private 
         if (forward) {
             mockkObject(SLM)
             every { SLM.runInference(any(), any(), any(), any(), any(), any(), any(), any(), any()) } answers {
-                check(arg<List<*>>(5).isEmpty() && arg<List<*>>(6).isEmpty()) { "Only text EVAL is approved." }
+                check(arg<List<*>>(5).isEmpty() && arg<List<*>>(6).isEmpty()) { "Only text requests are approved." }
                 val model = arg<Model>(0)
                 val keyMethod = LiteRtLM::class.java.getDeclaredMethod("runtimeKey", Model::class.java).apply { isAccessible = true }
                 val key = keyMethod.invoke(LiteRtLM, model) as String
                 val field = LiteRtLM::class.java.getDeclaredField("instances").apply { isAccessible = true }
                 val instance = (field.get(LiteRtLM) as Map<*, *>)[key] as LiteRtLmInstance
+                approved?.takeIf { it["evalSource"] != null }?.let { expected ->
+                    val effective = expected.getValue("effective").jsonObject
+                    val sampler = checkNotNull(instance.conversationConfigSnapshot.samplerConfig)
+                    check(sampler.topK == effective.getValue("topK").jsonPrimitive.int)
+                    check(sampler.topP.toFloat() == effective.getValue("topP").jsonPrimitive.float)
+                    check(sampler.temperature.toFloat() == effective.getValue("temperature").jsonPrimitive.float)
+                    check(!instance.conversationConfigSnapshot.enableResponseFormat)
+                }
                 attach(instance.conversation)
                 callOriginal()
             }
@@ -42,11 +50,14 @@ internal class ComponentAssessmentSendCapture(private val output: File, private 
             check(arg<Map<*, *>>(2).isEmpty()) { "Unexpected SDK context." }
             check(text == expected.getValue("prompt").jsonPrimitive.content) { "SDK prompt identity mismatch." }
             check(arg<Int?>(6) == 64) { "SDK token cap mismatch." }
-            check(format?.schemaOrPattern == expected.getValue("schema").toString()) { "SDK schema mismatch." }
+            check(format?.schemaOrPattern == expected.getValue("schema").takeUnless { it == JsonNull }?.toString()) { "SDK schema mismatch." }
             val record = buildJsonObject {
                 expected.forEach { (k, v) -> put(k, v) }
                 put("boundary", "Conversation.sendMessageAsync(String, MessageCallback, ..., ResponseFormat, ToolChoice)")
                 put("sdkPromptSha256", ComponentAssessmentInputs.sha(text)); put("forwardedToNative", forward)
+                put("sdkMaxOutputToken", arg<Int?>(6)?.let(::JsonPrimitive) ?: JsonNull)
+                put("sdkSchema", format?.schemaOrPattern?.let(::JsonPrimitive) ?: JsonNull)
+                put("nativeSamplerVerified", forward && expected["evalSource"] != null)
             }
             output.parentFile!!.mkdirs()
             FileOutputStream(output, true).use { it.write((record.toString()+"\n").toByteArray()); it.fd.sync() }

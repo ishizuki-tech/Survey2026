@@ -1,0 +1,19 @@
+{
+  "unchangedTrackedProductionInputs": true,
+  "productionDifferences": [],
+  "candidateSources": "Only testShared and test/androidTest source sets; shipped YAML unchanged",
+  "newFramework": false,
+  "reuse": [
+    "AiViewModelSurveyBase",
+    "StrictHarnessSession",
+    "ComponentAssessmentInputs.validate",
+    "ComponentAssessmentSendCapture",
+    "SurveyViewModel.getFollowupPrompt",
+    "LiteRtRepository.buildPrompt/request",
+    "FollowupExtractor",
+    "SurveyAiPolicy.classifyQuestion",
+    "SurveyViewModel.addFollowupQuestion/answerLastFollowup/remainingFollowups"
+  ],
+  "fullAiViewModelChain": "Not used: EVAL intentionally frozen, no end-to-end EVAL or UI ownership acceptance claimed",
+  "productionAdmissionScope": "Production extractor then production classifyQuestion and addFollowupQuestion. Full AiViewModel parsing/UI/persistence not exercised."
+}

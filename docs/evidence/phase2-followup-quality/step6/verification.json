@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "previousEvidenceFilesUnchanged": 442,
+  "validatedSourceHashesUnchanged": true,
+  "productionDifferences": [],
+  "stagedScopeValid": true,
+  "FOLLOWUPCalls": 2,
+  "EVALCalls": 0,
+  "nativeTerminals": 2,
+  "confirmedCleanups": 2,
+  "firstTurnActualSdkIdentitiesVerified": 2,
+  "plannedNonInferenceInputsVerified": 4,
+  "semanticSecondTurn": "NOT_TESTED early candidate rejection",
+  "qualifiedSwahiliAcceptance": false,
+  "isolatedApksRestoredToStartingHashes": true,
+  "jsonWhitespaceAndReferences": "PASS"
+}
