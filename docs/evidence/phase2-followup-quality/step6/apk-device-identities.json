@@ -1,0 +1,34 @@
+{
+  "app": {
+    "package": "com.negi.survey.local.issue98",
+    "backupPath": "/private/tmp/step6-installed-backup/app.apk",
+    "beforeSha256": "2df2e2908fdf389c4a796ffe9ea0a1eceedcfcd53415fa1196cd5dd26c7b4cba",
+    "builtSha256": "b749d7bf777a553daefa2015c587498606dd83c1d0e3ccce4696bf6d20d7e7c6",
+    "builtPath": "/private/tmp/Survey2026-ai-followup-quality/app/build/outputs/apk/debug/app-debug.apk",
+    "installedSha256": "b749d7bf777a553daefa2015c587498606dd83c1d0e3ccce4696bf6d20d7e7c6"
+  },
+  "test": {
+    "package": "com.negi.survey.local.issue98.test",
+    "backupPath": "/private/tmp/step6-installed-backup/test.apk",
+    "beforeSha256": "4f9ea382b8c2359127bcc7f93cb2053fb02268c71264cf5fbe985d0652af44bd",
+    "builtSha256": "aa684f3b14c49eecde89e10bb47d925ac734e27710a985f81c578dd975ba833a",
+    "builtPath": "/private/tmp/Survey2026-ai-followup-quality/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "installedSha256": "aa684f3b14c49eecde89e10bb47d925ac734e27710a985f81c578dd975ba833a",
+    "initialIntermediateSha256": "059ca75c9380af8f004d9bd57b62959a7cc344a02ed1cf4df9c5e9b62e7b6cf6"
+  },
+  "configSha256": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32",
+  "nativeSha256": {
+    "lib/arm64-v8a/liblitertlm_jni.so": "1114aeaad22086d9fb3454d1949fe1bfd829bbb05a60277772ceacfbb245254d",
+    "lib/x86_64/liblitertlm_jni.so": "b2effc0cb5c0ff5674db6bf579c82b614e2805cb64cccc4a4b986ecda09433f2"
+  },
+  "candidateInAppDex": false,
+  "candidateInTestDex": true,
+  "device": {
+    "model": "Pixel 9a",
+    "android": "16",
+    "api": "36",
+    "serial": "55191JEBF03764"
+  },
+  "modelSha256": "2e67a6cd51dfe0f793431e6bd4ed8d029c88e10f52ca0469ad38445e3cd3c1f4",
+  "modelVerification": "Fresh pre-install adb run-as sha256sum; no model file replacement or copy."
+}

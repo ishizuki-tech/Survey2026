@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "newOrModifiedFilesInspected": 39,
+  "credentialMarkersFound": 0,
+  "binaryFiles": 0,
+  "unrelatedGeneratedFiles": 0,
+  "privateRespondentRecords": "None; actual-input answers exactly match the two existing synthetic fixtures, history is empty",
+  "sourceProvenance": "Validated-source-identities checked separately by verify.py; no Kotlin changes during finalization",
+  "artifactAndBackupHashesReusedAndVerified": {
+    "/private/tmp/Survey2026-ai-followup-quality/app/build/outputs/apk/debug/app-debug.apk": "b749d7bf777a553daefa2015c587498606dd83c1d0e3ccce4696bf6d20d7e7c6",
+    "/private/tmp/step6-installed-backup/app.apk": "2df2e2908fdf389c4a796ffe9ea0a1eceedcfcd53415fa1196cd5dd26c7b4cba",
+    "/private/tmp/Survey2026-ai-followup-quality/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "aa684f3b14c49eecde89e10bb47d925ac734e27710a985f81c578dd975ba833a",
+    "/private/tmp/step6-installed-backup/test.apk": "4f9ea382b8c2359127bcc7f93cb2053fb02268c71264cf5fbe985d0652af44bd"
+  },
+  "candidateExcludedFromAppDex": true,
+  "candidatePresentInTestDex": true,
+  "recordedConfigAndNativeLibraryHashesVerified": true,
+  "historicalBuildLogHashesVerified": true
+}

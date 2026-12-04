@@ -1,0 +1,10 @@
+{
+  "decision": "PHASE2_FOLLOWUP_REJECTED",
+  "stopAfter": "Q13_PARTIAL matched pair",
+  "FOLLOWUPCalls": 2,
+  "EVALCalls": 0,
+  "reasonJa": "候補は構造上受理されたが、語形・文法と自然さが不十分で、配分の判断基準を明瞭に直接要求していない。初回継続条件を満たさないため停止。",
+  "UNHELPFUL": "NOT_RUN early stop",
+  "answeredSecondTurn": "NOT_RUN initial candidate rejected",
+  "additionalCandidates": 0
+}
