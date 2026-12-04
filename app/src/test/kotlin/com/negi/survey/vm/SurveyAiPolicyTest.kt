@@ -13,6 +13,19 @@ class SurveyAiPolicyTest {
         requiredComponentIds: List<String> = emptyList(),
     ) = SurveyAiPolicy.evaluate(raw, timeout, error, remaining, requiredComponents, requiredComponentIds)
 
+    @Test fun issue218_identical_and_contradictory_eval_objects_fail_closed() {
+        val complete = """{"score":93,"missing_points":[],"followup_needed":false}"""
+        val partial = """{"score":35,"missing_points":["source_reason"],"followup_needed":true}"""
+        val ids = listOf("seed_source", "source_reason")
+        assertEquals(SurveyAiDecision.ACHIEVED, eval(complete, requiredComponentIds = ids))
+        for (separator in listOf("", " ", "\n", "\r\n")) {
+            for (second in listOf(complete, partial)) {
+                assertEquals(SurveyAiDecision.FAILURE, eval(complete + separator + second, requiredComponentIds = ids))
+                assertEquals(SurveyAiDecision.FAILURE, eval(partial + separator + complete, requiredComponentIds = ids))
+            }
+        }
+    }
+
     @Test fun eval_json_transport_accepts_only_plain_or_single_json_tagged_fence() {
         val plain = """{"score":75,"missing_points":["feeding frequency"],"followup_needed":true,"note":"```"}"""
         val lowercaseFenced = """
