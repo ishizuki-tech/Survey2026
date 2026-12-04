@@ -1,0 +1,12 @@
+{
+  "original_branch": "codex/ai-followup-quality",
+  "branch_slug": "codex-ai-followup-quality",
+  "commit_sha": "ba328113de03002bd4b8dea6220583aa5cce0e5e",
+  "short_sha": "ba32811",
+  "apk_name": "Survey2026-codex-ai-followup-quality-ba32811.apk",
+  "apk_sha256": "0eaf8abf6658df6aec72d204b7243c006e01916ac266639f53a7340f94e5b713",
+  "apk_download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/branch-preview-codex-ai-followup-quality-ba32811-run-245/Survey2026-codex-ai-followup-quality-ba32811.apk",
+  "page_url": "https://ishizuki-tech.github.io/Survey2026/codex-ai-followup-quality/",
+  "run_url": "https://github.com/ishizuki-tech/Survey2026/actions/runs/47393463627",
+  "generated_utc": "2026-12-04T18:10:44Z"
+}
