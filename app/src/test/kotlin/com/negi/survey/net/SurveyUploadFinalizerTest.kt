@@ -478,6 +478,85 @@ class SurveyUploadFinalizerTest {
     private fun finalizer(operations: FakeOperations): SurveyUploadFinalizer =
         SurveyUploadFinalizer(operations, testOnly = true)
 
+    @Test fun restart_recovery_preserves_snapshot_and_never_exits_on_save_or_reconciliation_failure() = runBlocking {
+        val operations = FakeOperations(directory).apply {
+            stageFailure = IllegalStateException("disk full")
+            recordings = listOf(SurveyRecording("kept.wav", RecordingIdentity("recording", RecordingPrompt(
+                "survey-uuid", "Q1", RecordingPrompt.Kind.ORIGINAL, "Question")),
+                TranscriptionOutcome.from(Result.success("recorded answer"))))
+        }
+        val finalizer = finalizer(operations)
+        val recovery = com.negi.survey.vm.SurveyRestartRecovery()
+        val survey = snapshot().copy(status = SurveyCompletionStatus.INCOMPLETE,
+            followups = mapOf("Q1" to listOf(com.negi.survey.vm.SurveyViewModel.FollowupEntry("Follow-up", "Response", 1L, 2L))),
+            audioRefs = listOf(com.negi.survey.vm.SurveyViewModel.AudioRef("survey-uuid", "Q1", "kept.wav", 1L, 44L)),
+            extraMeta = mapOf("session_free_text" to "retained note"))
+        var exits = 0
+        suspend fun attempt() = recovery.saveBeforeRestart(
+            save = { finalizer.finalizeForRestart(survey, config(), tag(), STAMP) }, restart = { exits++ })
+        assertFalse(attempt())
+        assertEquals(0, exits)
+        assertEquals(mapOf("Q1" to "Answer"), survey.answers)
+        assertEquals("disk full", recovery.state.value.error)
+        operations.stageFailure = null
+        operations.reconciliationResult = reconciliation(SurveyUploadWork.SurveyWorkAction.DEFER_ENQUEUE_FAILURE)
+        assertFalse(attempt())
+        assertEquals(0, exits)
+        operations.reconciliationResult = reconciliation(SurveyUploadWork.SurveyWorkAction.KEEP_TRACKED)
+        assertTrue(attempt())
+        assertEquals(1, exits)
+        val json = checkNotNull(operations.reconciledFile).readText()
+        assertTrue(json.contains("Answer"))
+        assertTrue(json.contains("retained note"))
+        assertTrue(json.contains("Follow-up"))
+        assertTrue(json.contains("Response"))
+        assertTrue(json.contains("kept.wav"))
+        assertTrue(json.contains(survey.surveyId))
+        assertEquals(2, operations.stageCalls.get()) // failed disk write, then successful durable staging
+    }
+
+    @Test fun restart_rejects_an_older_immutable_export_and_keeps_current_answers() = runBlocking {
+        val operations = FakeOperations(directory)
+        val finalizer = finalizer(operations)
+        val original = snapshot().copy(status = SurveyCompletionStatus.INCOMPLETE)
+        assertTrue(finalizer.finalize(original, null, tag(), STAMP) is SurveyFinalizationResult.StagedPending)
+        val current = original.copy(answers = mapOf("Q1" to "new accepted answer"))
+        var exits = 0
+        val recovery = com.negi.survey.vm.SurveyRestartRecovery()
+        assertFalse(recovery.saveBeforeRestart(
+            save = { finalizer.finalizeForRestart(current, config(), tag(), STAMP) }, restart = { exits++ }))
+        assertEquals(0, exits)
+        assertEquals("new accepted answer", current.answers["Q1"])
+        assertEquals(1, operations.stageCalls.get())
+        assertFalse(File(directory, original.surveyId + ".json").readText().contains("new accepted answer"))
+    }
+
+    @Test fun restart_rejects_uploaded_state_without_a_verifiable_current_export() = runBlocking {
+        val operations = FakeOperations(directory).apply { uploaded = true }
+        val result = finalizer(operations).finalizeForRestart(snapshot(), config(), tag(), STAMP)
+        assertTrue(result is SurveyFinalizationResult.Failure)
+    }
+
+    @Test fun restart_cannot_bypass_pending_recording_on_uploaded_survey() = runBlocking {
+        val operations = FakeOperations(directory)
+        val finalizer = finalizer(operations)
+        val snapshot = snapshot()
+        assertTrue(finalizer.finalize(snapshot, null, tag(), STAMP) is SurveyFinalizationResult.StagedPending)
+        operations.uploaded = true
+        val recording = RecordingIdentity("pending", RecordingPrompt(snapshot.surveyId, "Q1", RecordingPrompt.Kind.ORIGINAL, "Question"))
+        assertTrue(SurveyRecordingGate.begin(recording))
+        try {
+            assertTrue(finalizer.finalizeForRestart(snapshot, null, tag(), STAMP) is SurveyFinalizationResult.Failure)
+        } finally { SurveyRecordingGate.end(recording) }
+    }
+
+    @Test fun restart_snapshot_comparison_preserves_all_respondent_fields() {
+        val json = SurveyExportJsonBuilder.build(snapshot(), STAMP)
+        assertTrue(sameRestartSnapshot(json, json.replace(STAMP, "new stamp")))
+        assertFalse(sameRestartSnapshot(json, json.replace("Answer", "changed answer")))
+        assertFalse(sameRestartSnapshot(json, json.replace("Question", "changed question")))
+    }
+
     private fun snapshot(surveyId: String = "survey-uuid") = SurveyFinalizationSnapshot(
         surveyId = surveyId,
         questions = mapOf("Q1" to "Question"),
@@ -499,6 +578,7 @@ class SurveyUploadFinalizerTest {
     private fun fingerprint(file: File) = SurveyUploadIdempotency.payloadFingerprint(file.readBytes())
 
     private class FakeOperations(private val directory: File) : SurveyFinalizationOperations {
+        var recordings: List<SurveyRecording> = emptyList()
         var uploaded = false
         var pendingFile: File? = null
         var reconciliationResult = reconciliation(SurveyUploadWork.SurveyWorkAction.ENQUEUE_NEW, enqueued = true)
@@ -549,9 +629,12 @@ class SurveyUploadFinalizerTest {
             stageFailure?.let { throw it }
             return File(directory, snapshot.surveyId + ".json").apply {
                 check(!exists()) { "duplicate stage" }
-                writeText(SurveyExportJsonBuilder.build(snapshot, stamp))
+                writeText(SurveyExportJsonBuilder.build(snapshot, stamp, recordings))
             }
         }
+
+        override fun matchesRestartSnapshot(file: File, snapshot: SurveyFinalizationSnapshot, tag: DeviceUploadTag, stamp: String): Boolean =
+            sameRestartSnapshot(SurveyExportJsonBuilder.build(snapshot, stamp, recordings), file.readText())
 
         override fun reconcileSurveyJson(
             config: GitHubUploader.GitHubConfig,

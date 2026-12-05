@@ -627,6 +627,8 @@ object SLM {
         systemMessage: Message? = null,
         tools: List<Any> = emptyList(),
     ) {
+        processNativeLifecycle.poisonErrorOrNull()?.let { onDone(it.message.orEmpty()); return }
+
         val appContext =
             context.applicationContext ?: context
 
@@ -675,6 +677,7 @@ object SLM {
         publicationHandoff: LiteRtPublicationHandoff? = null,
         enableResponseFormat: Boolean = false,
     ) {
+        processNativeLifecycle.requireAdmission()
         val appContext =
             context.applicationContext ?: context
 
@@ -817,7 +820,7 @@ object SLM {
      * Contract:
      * - resultListener receives DELTA chunks.
      * - done=true is logical completion.
-     * - cleanUpListener is the native termination safe-point callback.
+     * - cleanUpListener reports settled healthy managed completion, not native quiescence.
      */
     fun runInference(
         model: Model,
@@ -830,6 +833,7 @@ object SLM {
         onRunStarted: (Long) -> Unit = {},
         evalFormat: ExperimentalEvalFormat? = null,
     ) {
+        processNativeLifecycle.requireAdmission()
         d {
             "runInference: model='${model.name}' " +
                     "textLen=${input.length} " +
@@ -869,6 +873,7 @@ object SLM {
         onPartial: (String) -> Unit = {},
         maxOutputTokens: Int? = null,
     ): String {
+        processNativeLifecycle.requireAdmission()
         d {
             "generateText: model='${model.name}' " +
                     "textLen=${input.length} " +

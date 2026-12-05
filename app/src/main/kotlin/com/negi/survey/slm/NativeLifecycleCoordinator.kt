@@ -2,8 +2,13 @@ package com.negi.survey.slm
 
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
+
+/** One application lifecycle authority shared by the SDK wrapper, repository and recovery UI. */
+internal val processNativeLifecycle = NativeLifecycleCoordinator()
 
 internal const val NATIVE_RUNTIME_POISON_MESSAGE =
     "LiteRT-LM native runtime teardown could not be confirmed; process restart is required."
@@ -36,6 +41,7 @@ internal class NativeLifecycleCoordinator {
 
     internal enum class EngineLeaseRejection {
         ANOTHER_CREATION_IN_PROGRESS,
+        NATIVE_OPERATION_IN_PROGRESS,
         TEARDOWN_IN_PROGRESS,
         POISONED,
     }
@@ -192,6 +198,197 @@ internal class NativeLifecycleCoordinator {
     private val transitionLock = Any()
     private val state = AtomicReference<State>(Healthy(engineCreationLease = null))
 
+    /** Publicly observable, process-lifetime failure; UI recreation cannot clear it. */
+    private val recovery = MutableStateFlow<NativeRuntimePoisonedException?>(null)
+    internal val restartRequired = recovery.asStateFlow()
+
+    /** A deadline can affect only its still-active application operation. */
+    internal class DeadlineLease internal constructor() { internal var active = true }
+
+    internal fun beginDeadline(): DeadlineLease = synchronized(transitionLock) {
+        requireAdmission()
+        DeadlineLease()
+    }
+
+    internal fun finishDeadline(lease: DeadlineLease) {
+        synchronized(transitionLock) { lease.active = false }
+    }
+
+    internal fun quarantineDeadline(lease: DeadlineLease, cause: Throwable): NativeRuntimePoisonedException? =
+        quarantineOwned(cause, null, lease)
+
+    internal enum class OperationKind { DISPATCH, CALLBACK, INITIALIZE, CREATE, CLOSE, DIAGNOSTIC }
+    internal enum class OperationState { RESERVED, ENTERED, RETURNED, REVOKED }
+
+    /** Exact references pin resources from reservation through return, including quarantine. */
+    internal class OperationTicket internal constructor(
+        val generation: Any,
+        val resources: List<Any>,
+        val kind: OperationKind,
+    ) {
+        internal var state = OperationState.RESERVED
+    }
+
+    internal class ManagedRun internal constructor(
+        val generation: Any,
+        val resources: List<Any>,
+        val dispatch: OperationTicket,
+    ) {
+        internal var dispatchSucceeded = false
+        internal var normalTerminal = false
+        internal var callbacks = 0
+        internal val settled = CompletableDeferred<Unit>()
+    }
+
+    private val operations = mutableSetOf<OperationTicket>()
+    private val runs = mutableSetOf<ManagedRun>()
+
+    internal fun requireAdmission() {
+        poisonErrorOrNull()?.let { throw it }
+    }
+
+    /** Reservation and entry are separate linearization points. Neither invokes native code. */
+    internal fun reserveOperation(
+        generation: Any,
+        resources: List<Any>,
+        kind: OperationKind,
+        flight: TeardownFlight? = null,
+    ): OperationTicket = synchronized(transitionLock) {
+        requireAdmission()
+        if (kind == OperationKind.CREATE || kind == OperationKind.INITIALIZE) {
+            check(runs.isEmpty()) { "Inference still owns the native runtime." }
+        }
+        val pinnedResources = if (kind == OperationKind.CLOSE) {
+            val owner = flight?.let { exactFlightLocked(it) }
+            check(owner != null) { "Close lacks exact teardown ownership." }
+            check(resources.size == 1) { "One close reservation must identify exactly one close target." }
+            val target = owner.requiredCloseIdentities.indexOfIdentity(resources.single())
+            check(target >= 0 && target !in owner.confirmedCloseIndices) { "Close target is not owned or was already closed." }
+            // Conversation uncertainty pins its Engine as well, including failed replacements.
+            owner.requiredCloseIdentities
+        } else resources
+        if (kind == OperationKind.CLOSE) {
+            check(runs.none { run -> run.resources.any { r -> pinnedResources.any { it === r } } }) {
+                "Close conflicts with an outstanding inference operation."
+            }
+        }
+        check(operations.none { op ->
+            op.state in listOf(OperationState.RESERVED, OperationState.ENTERED) &&
+                (kind == OperationKind.CLOSE || op.kind == OperationKind.CLOSE) &&
+                op.resources.any { r -> pinnedResources.any { it === r } }
+        }) { "Native operation conflicts with reserved or entered close." }
+        OperationTicket(generation, pinnedResources.toList(), kind).also { operations.add(it) }
+    }
+
+    internal fun enterOperation(ticket: OperationTicket): Boolean = synchronized(transitionLock) {
+        if (poisonErrorOrNull() != null || ticket.state != OperationState.RESERVED) return@synchronized false
+        check(ticket in operations)
+        ticket.state = OperationState.ENTERED
+        true
+    }
+
+    internal fun returnOperation(ticket: OperationTicket) {
+        synchronized(transitionLock) {
+            check(ticket.state == OperationState.ENTERED)
+            ticket.state = OperationState.RETURNED
+            // Poison retains exact references even after a late return.
+            if (poisonErrorOrNull() == null) operations.remove(ticket)
+        }
+    }
+
+    internal fun beginManagedRun(generation: Any, resources: List<Any>): ManagedRun = synchronized(transitionLock) {
+        requireAdmission()
+        val healthy = state.get() as? Healthy
+        check(healthy != null && healthy.engineCreationLease == null && runs.isEmpty()) {
+            "Native lifecycle is unavailable for inference."
+        }
+        val dispatch = reserveOperation(generation, resources, OperationKind.DISPATCH)
+        ManagedRun(generation, resources.toList(), dispatch).also { runs.add(it) }
+    }
+
+    internal fun enterCallback(
+        run: ManagedRun,
+        deliveryFromAcceptedCallback: Boolean = false,
+    ): OperationTicket? = synchronized(transitionLock) {
+        // An already accepted message may enqueue its UI delivery while a concurrent
+        // normal terminal is being delivered. Its parent callback still pins the run.
+        if (poisonErrorOrNull() != null || run !in runs ||
+            (run.normalTerminal && !(deliveryFromAcceptedCallback && run.callbacks > 0))) return@synchronized null
+        reserveOperation(run.generation, run.resources, OperationKind.CALLBACK).also {
+            check(enterOperation(it))
+            run.callbacks++
+        }
+    }
+
+    internal fun leaveCallback(run: ManagedRun, ticket: OperationTicket) {
+        val ready = synchronized(transitionLock) {
+            returnOperation(ticket)
+            run.callbacks--
+            settleRunLocked(run)
+        }
+        if (ready) run.settled.complete(Unit)
+    }
+
+    internal fun normalTerminal(run: ManagedRun) {
+        synchronized(transitionLock) { if (poisonErrorOrNull() == null) run.normalTerminal = true }
+    }
+
+    internal fun dispatchReturned(run: ManagedRun) {
+        val ready = synchronized(transitionLock) {
+            returnOperation(run.dispatch)
+            run.dispatchSucceeded = true
+            settleRunLocked(run)
+        }
+        if (ready) run.settled.complete(Unit)
+    }
+
+    private fun settleRunLocked(run: ManagedRun): Boolean {
+        if (poisonErrorOrNull() != null || !run.dispatchSucceeded || !run.normalTerminal || run.callbacks != 0) return false
+        return run in runs
+    }
+
+    /** Final managed release follows completion diagnostics and precedes any teardown callback. */
+    internal fun finishManagedRun(run: ManagedRun): Boolean = synchronized(transitionLock) {
+        if (!settleRunLocked(run)) return@synchronized false
+        if (operations.any { op -> op.state in listOf(OperationState.RESERVED, OperationState.ENTERED) &&
+                op.resources.any { r -> run.resources.any { it === r } } }) return@synchronized false
+        runs.remove(run)
+    }
+
+    /** Quarantine precedes application completion and never initiates native destruction. */
+    internal fun quarantine(cause: Throwable): NativeRuntimePoisonedException =
+        checkNotNull(quarantineOwned(cause, null))
+
+    /** A delayed cancellation cannot quarantine a run that already completed or a successor. */
+    internal fun quarantineRun(run: ManagedRun, cause: Throwable): NativeRuntimePoisonedException? =
+        quarantineOwned(cause, run)
+
+    private fun quarantineOwned(cause: Throwable, expectedRun: ManagedRun?, deadline: DeadlineLease? = null): NativeRuntimePoisonedException? {
+        var signal: TerminalSignal? = null
+        val error = synchronized(transitionLock) {
+            if (expectedRun != null && expectedRun !in runs) return@synchronized null
+            if (deadline != null) {
+                if (!deadline.active) return@synchronized null
+                deadline.active = false
+            }
+            poisonErrorOrNull() ?: NativeRuntimePoisonedException(cause).also {
+                val current = state.get()
+                state.set(Poisoned(it))
+                revokeReservationsLocked()
+                recovery.value = it
+                if (current is TeardownInProgress) {
+                    signal = TerminalSignal(current.completion, TeardownOutcome.Poisoned(it))
+                }
+            }
+        }
+        signal?.notifyWaiters()
+        return error
+    }
+
+    private fun revokeReservationsLocked() {
+        operations.filter { it.state == OperationState.RESERVED }.forEach { it.state = OperationState.REVOKED }
+    }
+
     /** Lock-free poison observation for callers that must fail before taking other locks. */
     internal fun poisonErrorOrNull(): NativeRuntimePoisonedException? =
         (state.get() as? Poisoned)?.error
@@ -244,6 +441,9 @@ internal class NativeLifecycleCoordinator {
                 is Healthy -> {
                     val existing = current.engineCreationLease
                     when {
+                        existing == null && (runs.isNotEmpty() || operations.any {
+                            it.state == OperationState.RESERVED || it.state == OperationState.ENTERED
+                        }) -> EngineLeaseResult.Rejected(EngineLeaseRejection.NATIVE_OPERATION_IN_PROGRESS)
                         existing == null -> {
                             val lease = EngineCreationLease(initializationIdentity)
                             state.set(Healthy(engineCreationLease = lease))
@@ -328,6 +528,8 @@ internal class NativeLifecycleCoordinator {
 
             val error = NativeRuntimePoisonedException(cause)
             state.set(Poisoned(error))
+            revokeReservationsLocked()
+            recovery.value = error
             error
         }
 
@@ -374,7 +576,9 @@ internal class NativeLifecycleCoordinator {
         synchronized(transitionLock) {
             when (val current = state.get()) {
                 is Healthy -> {
-                    if (current.engineCreationLease != null) {
+                    if (runs.isNotEmpty()) {
+                        TeardownStartResult.BusyOtherRuntime
+                    } else if (current.engineCreationLease != null) {
                         TeardownStartResult.EngineCreationInProgress
                     } else {
                         startFlightLocked(mode, metadata, onStarted)
@@ -392,7 +596,7 @@ internal class NativeLifecycleCoordinator {
             }
         }
 
-    /** Record one exact native close returning successfully. */
+    /** Record one exact managed close returning successfully; no native quiescence is certified. */
     internal fun confirmClose(
         flight: TeardownFlight,
         closeIdentity: Any,
@@ -495,7 +699,7 @@ internal class NativeLifecycleCoordinator {
             signal
         }
 
-    /** Complete a full teardown only after every required close returned successfully. */
+    /** Complete managed teardown only after every required managed close returned successfully. */
     internal fun completeFullTeardown(
         flight: TeardownFlight,
     ): TerminalSignal? =
@@ -621,6 +825,8 @@ internal class NativeLifecycleCoordinator {
     ): TerminalSignal {
         val error = NativeRuntimePoisonedException(cause)
         state.set(Poisoned(error))
+        revokeReservationsLocked()
+        recovery.value = error
         return TerminalSignal(
             completion = current.completion,
             outcome = TeardownOutcome.Poisoned(error),

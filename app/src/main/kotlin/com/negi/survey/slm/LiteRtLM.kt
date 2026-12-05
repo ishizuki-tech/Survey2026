@@ -69,7 +69,7 @@ internal fun requireCpuFallbackAllowed(error: Exception, allowCpuFallback: Boole
 
 private const val TAG = "LiteRtLM"
 
-/** The existing terminal-owner CAS, shared by normal completion and hard-close. */
+/** One-shot managed terminal ownership, scoped to the current application run. */
 internal fun claimLiteRtTerminalRun(
     runId: AtomicLong,
     terminalRunId: AtomicLong,
@@ -313,20 +313,8 @@ private const val INIT_AWAIT_TIMEOUT_MS = 90_000L
 /** Streaming watchdog. */
 private const val STREAM_WATCHDOG_MS = 120_000L
 
-/** Emergency hard-close watchdog. */
+/** Upper bound for managed close completion; expiry quarantines without forced destruction. */
 private const val HARD_CLOSE_TIMEOUT_MS = 15_000L
-private const val HARD_CLOSE_POLL_MS = 750L
-private const val HARD_CLOSE_ENABLE = true
-
-/**
- * Upper bound used by synchronous recovery teardown.
- *
- * This covers the native hard-close watchdog plus a small scheduling cushion.
- */
-private const val FORCE_CLOSE_WAIT_TIMEOUT_MS =
-    HARD_CLOSE_TIMEOUT_MS + 2_000L
-
-private const val FORCE_CLOSE_WAIT_POLL_MS = 50L
 
 /** Persistent cache root dir name for LiteRT-LM serialized artifacts. */
 private const val LITERT_CACHE_SUBDIR = "litertlm_cache"
@@ -558,8 +546,30 @@ object LiteRtLM {
     private val ownedTeardownJobs:
             ConcurrentHashMap<NativeLifecycleCoordinator.TeardownFlight, Job> = ConcurrentHashMap()
 
+    /** Control never executes JNI and is independent of native worker availability. */
+    private val controlScope = CoroutineScope(SupervisorJob() +
+        Executors.newSingleThreadExecutor { Thread(it, "LiteRT-Control").apply { isDaemon = true } }.asCoroutineDispatcher())
+
     /** One coordinator for the process-wide LiteRT runtime. */
-    private val nativeLifecycle = NativeLifecycleCoordinator()
+    private val nativeLifecycle = processNativeLifecycle
+
+    internal fun quarantineNativeRuntime(cause: Throwable): NativeRuntimePoisonedException =
+        nativeLifecycle.quarantine(cause)
+
+    private inline fun <T> nativeOperation(
+        generation: Any,
+        resources: List<Any>,
+        kind: NativeLifecycleCoordinator.OperationKind,
+        block: () -> T,
+    ): T {
+        val ticket = nativeLifecycle.reserveOperation(generation, resources, kind)
+        if (!nativeLifecycle.enterOperation(ticket)) throw checkNotNull(nativeLifecycle.poisonErrorOrNull())
+        return try { block() } catch (error: Throwable) {
+            // Optional read-only diagnostics may be unavailable on a healthy SDK runtime.
+            if (kind != NativeLifecycleCoordinator.OperationKind.DIAGNOSTIC) nativeLifecycle.quarantine(error)
+            throw error
+        } finally { nativeLifecycle.returnOperation(ticket) }
+    }
 
     /** Global lock for instance map + lifecycle transitions. */
     private val stateMutex: Mutex = Mutex()
@@ -757,6 +767,7 @@ object LiteRtLM {
      */
     private data class RunState(
         val active: AtomicBoolean = AtomicBoolean(false),
+        val ownership: AtomicReference<NativeLifecycleCoordinator.ManagedRun?> = AtomicReference(null),
         val terminated: AtomicBoolean = AtomicBoolean(false),
         val logicalDone: AtomicBoolean = AtomicBoolean(false),
         val cancelRequested: AtomicBoolean = AtomicBoolean(false),
@@ -766,23 +777,14 @@ object LiteRtLM {
         val lastUseAtMs: AtomicLong = AtomicLong(0L),
         val lastMessageAtMs: AtomicLong = AtomicLong(0L),
         val logicalTerminator: AtomicReference<((Long) -> Unit)?> = AtomicReference(null),
-        val hardCloseRunId: AtomicLong = AtomicLong(0L),
         val terminalRunId: AtomicLong = AtomicLong(0L),
         val cleanupToken: AtomicLong = AtomicLong(0L),
 
         /**
-         * Hook invoked after native termination (onDone/onError), OR after hard-close watchdog.
+         * Hook invoked after normal terminal delivery and managed operation accounting settles.
          * Must be set per active run, and cleared after firing.
          */
         val nativeDoneHook: AtomicReference<NativeDoneHook?> = AtomicReference(null),
-    )
-
-    /** Exact active-run inputs captured for a generation-scoped close request. */
-    private data class GenerationCloseCancellation(
-        val runState: RunState,
-        val runId: Long,
-        val logicalTerminator: ((Long) -> Unit)?,
-        val conversation: Conversation,
     )
 
     private data class NativeDoneHook(
@@ -806,10 +808,7 @@ object LiteRtLM {
         val beforeScopedCancelValidation: suspend (Long) -> Unit = {},
         val beforeGenerationCloseCancellationSelection: suspend (LiteRtGenerationLease) -> Unit = {},
         val beforeFirstNativeMessage: (Long) -> Unit = {},
-        val armHardCloseOnRunStart: (Long) -> Boolean = { false },
-        val awaitHardCloseAction: (suspend (Long) -> Unit)? = null,
         val beforeTerminalClaim: (Long) -> Unit = {},
-        val afterHardCloseTerminalClaim: (Long) -> Unit = {},
         val beforeTerminalRelease: (Long) -> Unit = {},
         val afterTerminalReleaseBeforeCallbacks: (Long) -> Unit = {},
     )
@@ -844,12 +843,6 @@ object LiteRtLM {
         val prev = runStates.putIfAbsent(key, created)
         return prev ?: created
     }
-
-    /** Claim terminal processing for exactly one owner of the current run. */
-    private fun claimTerminalRun(
-        rs: RunState,
-        expectedRunId: Long,
-    ): Boolean = claimLiteRtTerminalRun(rs.runId, rs.terminalRunId, expectedRunId)
 
     /** Touch last-use time and invalidate any scheduled cleanup. */
     private fun markUsed(key: String) {
@@ -951,6 +944,8 @@ object LiteRtLM {
             )
         }
 
+    private val initializationDeadlines = ConcurrentHashMap<CompletableDeferred<String>, NativeLifecycleCoordinator.DeadlineLease>()
+
     /**
      * Complete an initialization signal without throwing on duplicate completion.
      */
@@ -958,6 +953,7 @@ object LiteRtLM {
         signal: CompletableDeferred<String>,
         error: String,
     ) {
+        initializationDeadlines.remove(signal)?.let { nativeLifecycle.finishDeadline(it) }
         if (!signal.isCompleted) {
             signal.complete(error)
         }
@@ -1500,11 +1496,7 @@ object LiteRtLM {
         }
     }
 
-    private sealed interface NativeCloseOutcome {
-        data object Returned : NativeCloseOutcome
-        data class Threw(val error: Throwable) : NativeCloseOutcome
-    }
-
+    /** Managed close completion only; this is not an independent native quiescence result. */
     private suspend fun closeNativeDetached(
         key: String,
         flight: NativeLifecycleCoordinator.TeardownFlight,
@@ -1513,70 +1505,26 @@ object LiteRtLM {
         onScheduled: (() -> Unit)? = null,
         close: () -> Unit,
     ): Boolean {
-        val finished = CompletableDeferred<NativeCloseOutcome>()
-        nativeTeardownScope.launch {
-            try {
-                nativeLifecycleTestHooks?.beforeNativeClose?.invoke(label)
-                close()
-                finished.complete(NativeCloseOutcome.Returned)
-            } catch (error: Throwable) {
-                finished.complete(NativeCloseOutcome.Threw(error))
-            }
-        }
+        val result = startManagedNativeClose(nativeLifecycle, flight, closeIdentity,
+            controlScope, nativeTeardownScope, HARD_CLOSE_TIMEOUT_MS,
+            beforeEntry = { nativeLifecycleTestHooks?.beforeNativeClose?.invoke(label) }, close = close)
         onScheduled?.invoke()
-
-        val result = withTimeoutOrNull(HARD_CLOSE_TIMEOUT_MS) { finished.await() }
-        if (result == null) {
-            nativeLifecycle.poisonIfCloseUnconfirmed(flight, closeIdentity)?.notifyWaiters()
-            RuntimeLogStore.e(TAG, "Native close confirmation timed out: key='$key' label='$label'")
-            return false
-        }
-        if (result is NativeCloseOutcome.Threw) {
-            nativeLifecycle.recordCloseException(flight, closeIdentity, result.error)?.notifyWaiters()
-            RuntimeLogStore.e(TAG, "Native close failed: key='$key' label='$label' err=${result.error.message}", result.error)
-            return false
-        }
-        nativeLifecycle.confirmClose(flight, closeIdentity)
-        return nativeLifecycle.snapshot().status != NativeLifecycleCoordinator.Status.POISONED
+        return result.await()
     }
 
     private fun notifySignal(signal: NativeLifecycleCoordinator.TerminalSignal?) {
         signal?.notifyWaiters()
     }
 
-    /** Close unpublished native state after poisoning; this never authorizes recovery. */
-    private fun closeUnpublishedConversationAfterPoison(
-        conversation: Conversation,
-        label: String,
-    ) {
-        nativeTeardownScope.launch {
-            runCatching { conversation.close() }
-                .onFailure { error ->
-                    RuntimeLogStore.e(
-                        TAG,
-                        "Best-effort close of unpublished Conversation failed: label='$label' err=${error.message}",
-                        error,
-                    )
-                }
-        }
+    /** Poison retains unpublished handles; no post-quarantine native destruction is authorized. */
+    private val quarantinedResources = java.util.concurrent.ConcurrentLinkedQueue<Any>()
+
+    private fun closeUnpublishedConversationAfterPoison(conversation: Conversation, label: String) {
+        quarantinedResources.add(conversation)
     }
 
-    /** Close an unpublished Engine after poisoning without changing lifecycle state. */
-    private fun closeUnpublishedEngineAfterPoison(
-        engine: Engine,
-        label: String,
-        onScheduled: (() -> Unit)? = null,
-    ) {
-        nativeTeardownScope.launch {
-            runCatching { engine.close() }
-                .onFailure { error ->
-                    RuntimeLogStore.e(
-                        TAG,
-                        "Best-effort close of unpublished Engine failed: label='$label' err=${error.message}",
-                        error,
-                    )
-                }
-        }
+    private fun closeUnpublishedEngineAfterPoison(engine: Engine, label: String, onScheduled: (() -> Unit)? = null) {
+        quarantinedResources.add(engine)
         onScheduled?.invoke()
     }
 
@@ -1945,7 +1893,9 @@ object LiteRtLM {
         while (true) {
             attempt++
             try {
-                val conv = engine.createConversation(cfg)
+                val conv = nativeOperation(engine, listOf(engine), NativeLifecycleCoordinator.OperationKind.CREATE) {
+                    engine.createConversation(cfg)
+                }
                 if (attempt > 1) {
                     RuntimeLogStore.w(
                         TAG,
@@ -2050,6 +2000,13 @@ object LiteRtLM {
         publicationHandoff: LiteRtPublicationHandoff? = null,
         allowCpuFallback: Boolean = true,
     ) {
+        val reportInitialization = onDone
+        val initializationReported = AtomicBoolean(false)
+        val onDone: (String) -> Unit = { message ->
+            if (initializationReported.compareAndSet(false, true)) {
+                reportInitialization(nativeLifecycle.poisonErrorOrNull()?.message ?: message)
+            }
+        }
         val tools = tools.toList()
         requireResponseFormatToolsAllowed(enableResponseFormat, tools)
 
@@ -2094,6 +2051,18 @@ object LiteRtLM {
             return
         }
 
+        val deadlineLease = nativeLifecycle.beginDeadline()
+        initializationDeadlines[signal] = deadlineLease
+        val initializationDeadline = controlScope.launch {
+            delay(INIT_AWAIT_TIMEOUT_MS)
+            val error = nativeLifecycle.quarantineDeadline(deadlineLease,
+                IllegalStateException("Initialization application deadline expired."))
+            if (error != null) {
+                completeInitSignal(signal, error.message.orEmpty())
+                postToMain { onDone(error.message.orEmpty()) }
+            }
+        }
+        signal.invokeOnCompletion { initializationDeadline.cancel() }
         nativeLifecycleScope.launch {
             val totalInitStartedAt =
                 SystemClock.elapsedRealtime()
@@ -2396,6 +2365,7 @@ object LiteRtLM {
                                     nativeLifecycle.finalizeReplacementPublication(
                                         authorization = warmAuthorization,
                                         onCommitted = { signal ->
+                                            nativeLifecycle.finishDeadline(deadlineLease)
                                             publicationSignal = signal
                                             publicationCommitted = true
                                             unpublishedReplacementConversation = null
@@ -2741,7 +2711,9 @@ object LiteRtLM {
                             engineConstructionStarted = true
                             val candidate = Engine(engineConfig)
                             engineToCloseOnFailure = candidate
-                            candidate.initialize()
+                            nativeOperation(generationIdentity, listOf(candidate), NativeLifecycleCoordinator.OperationKind.INITIALIZE) {
+                                candidate.initialize()
+                            }
                             candidate
                         } catch (firstError: Exception) {
                             requireCpuFallbackAllowed(firstError, allowCpuFallback)
@@ -2824,7 +2796,9 @@ object LiteRtLM {
                                 engineConstructionStarted = true
                                 val candidate = Engine(engineConfig)
                                 engineToCloseOnFailure = candidate
+                                nativeOperation(generationIdentity, listOf(candidate), NativeLifecycleCoordinator.OperationKind.INITIALIZE) {
                                 candidate.initialize()
+                            }
                                 candidate
                             } else {
                                 throw firstError
@@ -2895,6 +2869,7 @@ object LiteRtLM {
                                 )
                             }
                             val commitOwnership = {
+                                nativeLifecycle.finishDeadline(deadlineLease)
                                 publicationCommitted = true
                                 unpublishedEngineConversation = null
                                 engineToCloseOnFailure = null
@@ -3466,8 +3441,10 @@ object LiteRtLM {
                     INIT_AWAIT_TIMEOUT_MS
                 ) {
                     completion.await()
-                } ?: "Initialization timed out after " +
-                "${INIT_AWAIT_TIMEOUT_MS}ms."
+                } ?: throw (nativeLifecycle.poisonErrorOrNull()
+                    ?: initSignals[key]?.let { initializationDeadlines[it] }?.let {
+                        nativeLifecycle.quarantineDeadline(it, IllegalStateException("Initialization application deadline expired."))
+                    } ?: IllegalStateException("Initialization response deadline expired after managed publication."))
 
             if (error.isNotEmpty()) {
                 throw IllegalStateException(
@@ -3705,17 +3682,6 @@ object LiteRtLM {
         data class Join(val flight: NativeLifecycleCoordinator.TeardownFlight) : IdlePlanDecision
         data class Busy(val reason: String) : IdlePlanDecision
         data object Satisfied : IdlePlanDecision
-    }
-
-    private sealed interface HardClosePlanDecision {
-        data class Started(
-            val plan: FullClosePlan,
-            val deferredActions: List<() -> Unit>,
-        ) : HardClosePlanDecision
-        data class Join(val flight: NativeLifecycleCoordinator.TeardownFlight) : HardClosePlanDecision
-        data class Poison(val signal: NativeLifecycleCoordinator.TerminalSignal?) : HardClosePlanDecision
-        data class Busy(val reason: String) : HardClosePlanDecision
-        data object Stale : HardClosePlanDecision
     }
 
     /** Token + idleness guarded closer for idle cleanup. */
@@ -4276,10 +4242,8 @@ object LiteRtLM {
      * release its own serialization gate while a poisoned or unresponsive
      * Conversation may still exist.
      *
-     * If inference is active, cancellation is requested first. The method then
-     * waits for normal native termination or the wrapper's hard-close watchdog.
-     * Once the stream is inactive, any remaining Engine/Conversation instance
-     * is closed synchronously from the caller's perspective.
+     * This method accepts only an inactive managed run. An active or uncertain run is quarantined;
+     * this function never authorizes native destruction because a deadline expired.
      */
     suspend fun forceCleanUpAndWait(
         model: Model,
@@ -4304,73 +4268,7 @@ object LiteRtLM {
             getRunState(key)
 
         if (rs.active.get()) {
-            val expectedRunId = rs.runId.get()
-
-            val terminator =
-                rs.logicalTerminator.get()
-
-            if (terminator != null) {
-                runCatching {
-                    terminator.invoke(expectedRunId)
-                }.onFailure { error ->
-                    RuntimeLogStore.w(
-                        TAG,
-                        "forceCleanUpAndWait: logical terminator failed: " +
-                                "key='$key' err=${error.message}",
-                        error,
-                    )
-                }
-            } else {
-                val conversation =
-                    stateMutex.withLock {
-                        instances[key]?.conversation
-                    }
-
-                if (
-                    conversation != null &&
-                    rs.runId.get() == expectedRunId &&
-                    rs.active.get()
-                ) {
-                    runCatching {
-                        conversation.cancelProcess()
-                    }.onFailure { error ->
-                        RuntimeLogStore.w(
-                            TAG,
-                            "forceCleanUpAndWait: cancelProcess failed: " +
-                                    "key='$key' err=${error.message}",
-                            error,
-                        )
-                    }
-                }
-
-                if (HARD_CLOSE_ENABLE && conversation != null) {
-                    startHardCloseWatchdog(
-                        key = key,
-                        expectedRunId = expectedRunId,
-                        expectedConversation = conversation,
-                        reason = "forceCleanUpAndWait",
-                    )
-                }
-            }
-
-            val becameIdle =
-                withTimeoutOrNull(
-                    FORCE_CLOSE_WAIT_TIMEOUT_MS
-                ) {
-                    while (rs.active.get()) {
-                        delay(
-                            FORCE_CLOSE_WAIT_POLL_MS
-                        )
-                    }
-
-                    true
-                } ?: false
-
-            check(becameIdle) {
-                "forceCleanUpAndWait timed out while waiting for " +
-                        "native termination: key='$key' timeoutMs=" +
-                        FORCE_CLOSE_WAIT_TIMEOUT_MS
-            }
+            throw quarantineNativeRuntime(IllegalStateException("Cleanup requested before managed inference settled."))
         }
 
         closeInstanceNowBestEffort(
@@ -4448,83 +4346,20 @@ object LiteRtLM {
         lease: LiteRtGenerationLease,
         reason: String,
     ): GenerationCloseResult {
-        awaitInitIfInFlight(lease.key, reason = "closeGenerationIfCurrent:$reason")
-        val isCurrentGeneration = stateMutex.withLock {
-            instances[lease.key]?.runtimeIdentity === lease.runtimeIdentity
-        }
-        if (!isCurrentGeneration) return GenerationCloseResult.NOT_CURRENT
-
-        /*
-         * The initial check above is intentionally outside the session lock so a
-         * stale caller can return cheaply.  It is not authorization to touch the
-         * shared RunState: A may be replaced by B before cancellation selection.
-         * Capture the exact active run and Conversation only while the expected
-         * generation is still published under the normal session -> state lock
-         * order.  The captured run ID then makes delayed logical cancellation and
-         * hard-close work harmless after a successor starts on this key.
-         */
+        throwIfPoisoned(lease.key)
+        val current = stateMutex.withLock {
+            instances[lease.key]?.takeIf { it.runtimeIdentity === lease.runtimeIdentity }
+        } ?: return GenerationCloseResult.NOT_CURRENT
         runControlTestHooks?.beforeGenerationCloseCancellationSelection?.invoke(lease)
-        val cancellation = withSessionLock(
-            key = lease.key,
-            reason = "closeGenerationIfCurrent:select:$reason",
-        ) {
+        if (getRunState(lease.key).active.get()) {
+            // Recheck exact identity under state ownership before publishing process quarantine.
             stateMutex.withLock {
-                val instance = instances[lease.key]
-                    ?.takeIf { it.runtimeIdentity === lease.runtimeIdentity }
-                    ?: return@withLock null
-                val rs = getRunState(lease.key)
-                if (!rs.active.get()) return@withLock null
-                GenerationCloseCancellation(
-                    runState = rs,
-                    runId = rs.runId.get(),
-                    logicalTerminator = rs.logicalTerminator.get(),
-                    conversation = instance.conversation,
-                )
+                if (instances[lease.key] === current && getRunState(lease.key).active.get()) {
+                    throw quarantineNativeRuntime(IllegalStateException("Generation cleanup requested during inference."))
+                }
             }
         }
-        if (cancellation != null) {
-            if (cancellation.logicalTerminator != null) {
-                runCatching { cancellation.logicalTerminator.invoke(cancellation.runId) }
-                    .onFailure { error ->
-                        RuntimeLogStore.w(TAG, "closeGenerationIfCurrent: logical terminator failed: key='${lease.key}' err=${error.message}", error)
-                    }
-            } else {
-                if (
-                    cancellation.runState.runId.get() == cancellation.runId &&
-                    cancellation.runState.active.get()
-                ) {
-                    runCatching { cancellation.conversation.cancelProcess() }
-                        .onFailure { error ->
-                            RuntimeLogStore.w(TAG, "closeGenerationIfCurrent: cancelProcess failed: key='${lease.key}' err=${error.message}", error)
-                        }
-                }
-                if (HARD_CLOSE_ENABLE) {
-                    startHardCloseWatchdog(
-                        key = lease.key,
-                        expectedRunId = cancellation.runId,
-                        expectedConversation = cancellation.conversation,
-                        reason = "closeGenerationIfCurrent:$reason",
-                    )
-                }
-            }
-            val becameIdle = withTimeoutOrNull(FORCE_CLOSE_WAIT_TIMEOUT_MS) {
-                while (
-                    cancellation.runState.runId.get() == cancellation.runId &&
-                    cancellation.runState.active.get()
-                ) {
-                    delay(FORCE_CLOSE_WAIT_POLL_MS)
-                }
-                true
-            } ?: false
-            check(becameIdle) {
-                "closeGenerationIfCurrent timed out while waiting for native termination: key='${lease.key}'"
-            }
-        }
-        return closeInstanceNowBestEffort(
-            key = lease.key,
-            reason = "closeGenerationIfCurrent:$reason",
-            expectedRuntimeIdentity = lease.runtimeIdentity,
-        )
+        return closeInstanceNowBestEffort(lease.key, reason, lease.runtimeIdentity)
     }
 
     /**
@@ -4574,217 +4409,14 @@ object LiteRtLM {
         }
     }
 
-    /** Acquire watchdog ownership for a run. Caller must already hold sessionMutex. */
-    private suspend fun armHardCloseWatchdogLocked(
-        key: String,
-        expectedRunId: Long,
-        expectedConversation: Conversation,
-        reason: String,
-    ) {
-        val rs = getRunState(key)
-        if (rs.runId.get() != expectedRunId || !rs.active.get()) return
-
-        val currentConversation =
-            stateMutex.withLock {
-                instances[key]?.conversation
-            }
-
-        if (currentConversation !== expectedConversation) return
-
-        while (true) {
-            if (rs.runId.get() != expectedRunId || !rs.active.get()) return
-
-            val owner = rs.hardCloseRunId.get()
-            if (owner == expectedRunId) return
-
-            if (rs.hardCloseRunId.compareAndSet(owner, expectedRunId)) break
-        }
-
-        ioScope.launch {
-            try {
-                val start = SystemClock.elapsedRealtime()
-                RuntimeLogStore.w(
-                    TAG,
-                    "Hard-close watchdog started: key='$key' reason='$reason' timeout=${HARD_CLOSE_TIMEOUT_MS}ms"
-                )
-
-                val testTrigger = runControlTestHooks?.awaitHardCloseAction
-                if (testTrigger != null) {
-                    testTrigger(expectedRunId)
-                } else {
-                    while (true) {
-                        delay(HARD_CLOSE_POLL_MS)
-
-                        if (
-                            rs.hardCloseRunId.get() != expectedRunId ||
-                            rs.runId.get() != expectedRunId ||
-                            !rs.active.get() ||
-                            rs.terminated.get()
-                        ) {
-                            RuntimeLogStore.d(TAG, "Hard-close watchdog exit: key='$key' runId=$expectedRunId no longer active")
-                            return@launch
-                        }
-
-                        val now = SystemClock.elapsedRealtime()
-                        val elapsed = now - start
-                        val sinceMsg = now - rs.lastMessageAtMs.get()
-
-                        if (sinceMsg in 0..2_000L && elapsed < HARD_CLOSE_TIMEOUT_MS) continue
-                        if (elapsed >= HARD_CLOSE_TIMEOUT_MS) break
-                    }
-                }
-
-                if (
-                    rs.hardCloseRunId.get() != expectedRunId ||
-                    rs.runId.get() != expectedRunId ||
-                    !rs.active.get()
-                ) return@launch
-
-                val elapsed = SystemClock.elapsedRealtime() - start
-                val sinceMsg = SystemClock.elapsedRealtime() - rs.lastMessageAtMs.get()
-                RuntimeLogStore.e(TAG, "Hard-close watchdog firing: key='$key' runId=$expectedRunId elapsed=${elapsed}ms sinceMsg=${sinceMsg}ms")
-                debugState(key, rs, "hardClose:firing")
-
-                var startedPlan: HardClosePlanDecision.Started? = null
-                while (startedPlan == null) {
-                    val decision = withSessionLock(key, reason = "hardClose:$reason") {
-                        stateMutex.withLock {
-                            if (
-                                rs.hardCloseRunId.get() != expectedRunId ||
-                                rs.runId.get() != expectedRunId ||
-                                !rs.active.get()
-                            ) return@withLock HardClosePlanDecision.Stale
-
-                            val inst = instances[key]
-                            if (inst == null || inst.conversation !== expectedConversation) {
-                                return@withLock HardClosePlanDecision.Stale
-                            }
-                            when (val result = nativeLifecycle.startTeardown(
-                                mode = NativeLifecycleCoordinator.TeardownMode.FULL_TEARDOWN,
-                                metadata = NativeLifecycleCoordinator.TeardownMetadata(
-                                    runtimeIdentity = inst.runtimeIdentity,
-                                    closeIdentities = listOf(inst.conversation, inst.engine),
-                                ),
-                            )) {
-                                is NativeLifecycleCoordinator.TeardownStartResult.Started -> {
-                                    if (!claimTerminalRun(rs, expectedRunId)) {
-                                        return@withLock HardClosePlanDecision.Poison(
-                                            nativeLifecycle.poisonFlight(
-                                                result.flight,
-                                                IllegalStateException("Hard-close terminal ownership was lost."),
-                                            )
-                                        )
-                                    }
-                                    runControlTestHooks
-                                        ?.afterHardCloseTerminalClaim
-                                        ?.invoke(expectedRunId)
-                                    rs.terminated.set(true)
-                                    val hook = extractNativeDoneHook(rs, expectedRunId)
-                                    val actions =
-                                        pendingAfterStream
-                                            .remove(PendingRunKey(key, expectedRunId))
-                                            ?.toList()
-                                            ?: emptyList()
-                                    val association =
-                                        installFullTeardownAssociationLocked(
-                                            key = key,
-                                            flight = result.flight,
-                                            terminalHook = hook,
-                                        )
-                                    clearInitSignalIfIdle(key)
-                                    instances.remove(key)
-                                    rs.lastTerminateAtMs.set(SystemClock.elapsedRealtime())
-                                    rs.logicalDone.set(true)
-                                    rs.logicalTerminator.set(null)
-                                    rs.active.set(false)
-                                    HardClosePlanDecision.Started(
-                                        FullClosePlan(
-                                            inst,
-                                            result.flight,
-                                            "hardClose",
-                                            association,
-                                        ),
-                                        actions,
-                                    )
-                                }
-                                is NativeLifecycleCoordinator.TeardownStartResult.ExistingSameRuntime ->
-                                    HardClosePlanDecision.Join(result.flight)
-                                is NativeLifecycleCoordinator.TeardownStartResult.Poisoned -> throw result.error
-                                NativeLifecycleCoordinator.TeardownStartResult.EngineCreationInProgress ->
-                                    HardClosePlanDecision.Busy("Engine creation is in progress.")
-                                NativeLifecycleCoordinator.TeardownStartResult.BusyOtherRuntime ->
-                                    HardClosePlanDecision.Busy("Another LiteRT native runtime lifecycle operation is in progress.")
-                                NativeLifecycleCoordinator.TeardownStartResult.InvalidOwner ->
-                                    HardClosePlanDecision.Busy("LiteRT native teardown ownership is unavailable.")
-                            }
-                        }
-                    }
-                    when (decision) {
-                        HardClosePlanDecision.Stale -> return@launch
-                        is HardClosePlanDecision.Join -> awaitFlight(decision.flight)
-                        is HardClosePlanDecision.Busy -> {
-                            RuntimeLogStore.w(
-                                TAG,
-                                "Hard-close deferred because lifecycle ownership is busy: " +
-                                        "key='$key' runId=$expectedRunId reason='${decision.reason}'",
-                            )
-                            return@launch
-                        }
-                        is HardClosePlanDecision.Poison -> {
-                            notifySignal(decision.signal)
-                            return@launch
-                        }
-                        is HardClosePlanDecision.Started -> startedPlan = decision
-                    }
-                }
-                val ownedPlan = checkNotNull(startedPlan)
-                launchFullTeardownOwner(key, ownedPlan.plan)
-                awaitFlight(ownedPlan.plan.flight)
-
-                ownedPlan.deferredActions.forEach { action ->
-                    runCatching { action.invoke() }
-                        .onFailure {
-                            RuntimeLogStore.w(
-                                TAG,
-                                "Hard-close deferred action failed: key='$key' err=${it.message}",
-                                it,
-                            )
-                        }
-                }
-
-                RuntimeLogStore.e(TAG, "Hard-close completed: key='$key' runId=$expectedRunId")
-            } finally {
-                rs.hardCloseRunId.compareAndSet(expectedRunId, 0L)
-            }
-        }
-    }
-
-    /** Acquire session ownership before arming a hard-close watchdog. */
-    private fun startHardCloseWatchdog(
-        key: String,
-        expectedRunId: Long,
-        expectedConversation: Conversation,
-        reason: String,
-    ) {
-        ioScope.launch {
-            withSessionLock(key, reason = "armHardClose:$reason") {
-                armHardCloseWatchdogLocked(
-                    key = key,
-                    expectedRunId = expectedRunId,
-                    expectedConversation = expectedConversation,
-                    reason = reason,
-                )
-            }
-        }
-    }
-
     /**
      * Low-level callback-based streaming API.
      *
      * Contract:
      * - resultListener(..., done=true) is "logical completion" (UI completion).
-     * - cleanUpListener() is invoked ONLY after native termination (onDone/onError),
-     *   or after hard-close watchdog if enabled.
+     * - cleanUpListener() reports healthy managed completion after dispatch and application
+     *   callbacks settle. It is not an independent certificate of native quiescence.
+     * - Abnormal completion quarantines resources and reports restart-required failure.
      */
     fun runInference(
         model: Model,
@@ -5083,7 +4715,8 @@ object LiteRtLM {
             var conversation: Conversation? = null
             var engineTokenCapacity = -1
             var rejectMsg: String? = null
-            var notAliveRecoveryInstance: LiteRtLmInstance? = null
+            var nativeRun: NativeLifecycleCoordinator.ManagedRun? = null
+            var startNative: (() -> Unit)? = null
 
             withSessionLock(key, reason = "runInference-start") {
                 stateMutex.withLock {
@@ -5137,6 +4770,14 @@ object LiteRtLM {
                         return@withLock
                     }
 
+                    try {
+                        nativeRun = nativeLifecycle.beginManagedRun(i.runtimeIdentity, listOf(i.engine, i.conversation))
+                        rs.ownership.set(nativeRun)
+                    } catch (error: Throwable) {
+                        rs.active.set(false)
+                        rejectMsg = cleanError(error.message)
+                        return@withLock
+                    }
                     myRunId = rs.runId.incrementAndGet()
                     rs.terminated.set(false)
                     rs.logicalDone.set(false)
@@ -5180,13 +4821,23 @@ object LiteRtLM {
                     cancelRequested = rs.cancelRequested,
                     terminalRunId = rs.terminalRunId,
                     expectedRunId = myRunId,
-                    dispatch = ::postToMain,
+                    dispatch = { action ->
+                        val ownedRun = checkNotNull(nativeRun)
+                        val delivery = nativeLifecycle.enterCallback(ownedRun, deliveryFromAcceptedCallback = true)
+                        if (delivery != null) postToMain {
+                            try {
+                                if (nativeLifecycle.poisonErrorOrNull() == null) action()
+                            } finally {
+                                nativeLifecycle.leaveCallback(ownedRun, delivery)
+                            }
+                        }
+                    },
                 )
 
                 /*
                  * Inference timing probes:
                  * - TTFT measures sendMessageAsync -> first visible output.
-                 * - totalMs measures sendMessageAsync -> native termination.
+                 * - totalMs measures dispatch -> settled managed normal completion.
                  *
                  * These numbers make prefill latency distinguishable from
                  * steady-state decode latency without exposing prompt content.
@@ -5196,9 +4847,6 @@ object LiteRtLM {
 
                 val firstOutputAtMs =
                     AtomicLong(0L)
-
-                val nativeStarted =
-                    AtomicBoolean(false)
 
                 val firstNativeMessage =
                     AtomicBoolean(false)
@@ -5245,44 +4893,6 @@ object LiteRtLM {
                     )
                 )
 
-                fun cancelProcessBestEffort(
-                    expectedRunId: Long,
-                    expectedConversation: Conversation,
-                    stage: String,
-                ) {
-                    ioScope.launch cancelDispatch@{
-                        if (
-                            rs.runId.get() != expectedRunId ||
-                            !rs.active.get()
-                        ) {
-                            RuntimeLogStore.d(
-                                TAG,
-                                "cancelProcess skipped: stale run key='$key' runId=$expectedRunId stage='$stage'",
-                            )
-                            return@cancelDispatch
-                        }
-
-                        val identityMatches =
-                            stateMutex.withLock {
-                                instances[key]?.conversation === expectedConversation
-                            }
-
-                        if (
-                            !identityMatches ||
-                            rs.runId.get() != expectedRunId ||
-                            !rs.active.get()
-                        ) return@cancelDispatch
-
-                        runCatching { expectedConversation.cancelProcess() }
-                            .onFailure { t ->
-                                RuntimeLogStore.w(TAG, "cancelProcess() failed: key='$key' stage='$stage' err=${t.message}", t)
-                            }
-                    }
-                }
-
-                var watchdog: Job? = null
-                val watchdogTimeoutTriggered = AtomicBoolean(false)
-
                 fun captureLogicalDoneOnce(
                     errorMessage: String? = null,
                     isCancel: Boolean = false,
@@ -5314,17 +4924,19 @@ object LiteRtLM {
                     captureLogicalDoneOnce(errorMessage, isCancel)?.invoke()
                 }
 
-                fun markNativeDoneOnce(
+                val completionCounts = AtomicReference<CompletionTokenCounts?>(null)
+                val nativeBenchmark = AtomicReference<String?>(null)
+
+                fun markManagedDoneOnce(
                     errorMessage: String? = null,
                     isCancel: Boolean = false,
                 ) {
                     runControlTestHooks?.beforeTerminalClaim?.invoke(myRunId)
                     if (!callbackOwner.claimTerminal()) return
 
+                    if (nativeLifecycle.poisonErrorOrNull() != null) return
+                    // Managed normal terminal and application callback/dispatch accounting settled.
                     rs.terminated.set(true)
-
-                    watchdog?.cancel()
-                    watchdog = null
 
                     val now =
                         SystemClock.elapsedRealtime()
@@ -5383,8 +4995,6 @@ object LiteRtLM {
                         }
 
                     val terminalCategory = when {
-                        watchdogTimeoutTriggered.get() ->
-                            InferenceTerminalCategory.WATCHDOG_TIMEOUT
                         isCancel -> InferenceTerminalCategory.CANCELLED
                         !errorMessage.isNullOrBlank() -> InferenceTerminalCategory.ERROR
                         else -> InferenceTerminalCategory.NORMAL_ON_DONE
@@ -5399,7 +5009,7 @@ object LiteRtLM {
                     val completionDiagnostics =
                         if (terminalCategory == InferenceTerminalCategory.NORMAL_ON_DONE) {
                             runCatching {
-                                val tokenCounts = readCompletionTokenCounts(checkNotNull(conv))
+                                val tokenCounts = checkNotNull(completionCounts.get())
                                 formatCompletionDiagnostics(
                                     runId = myRunId,
                                     engineTokenCapacity = engineTokenCapacity,
@@ -5466,14 +5076,7 @@ object LiteRtLM {
                          */
                         val benchmarkResult =
                             runCatching {
-                                buildNativeBenchmarkMessage(
-                                    conversation = checkNotNull(conv) {
-                                        "Conversation became unavailable before benchmark collection."
-                                    },
-                                    key = key,
-                                    runId = myRunId,
-                                    effectiveTextLength = effectiveText.length,
-                                )
+                                checkNotNull(nativeBenchmark.get())
                             }
 
                         benchmarkResult
@@ -5514,7 +5117,9 @@ object LiteRtLM {
                      * This is the final shared RunState write by the terminal owner.
                      * All remaining work below uses values captured for this run.
                      */
+                    if (nativeLifecycle.poisonErrorOrNull() != null) return
                     rs.active.set(false)
+                    rs.ownership.compareAndSet(nativeRun, null)
 
                     runControlTestHooks
                         ?.afterTerminalReleaseBeforeCallbacks
@@ -5528,98 +5133,13 @@ object LiteRtLM {
                     invokeNativeDoneHook(key, nativeDoneHook)
                 }
 
-                suspend fun requestLogicalCancelLocked(
-                    expectedRunId: Long,
-                    reason: String,
-                ) {
-                    if (
-                        rs.runId.get() != expectedRunId ||
-                        !rs.active.get()
-                    ) return
-
-                    val expectedConversation = conv ?: return
-
-                    rs.cancelRequested.set(true)
-                    rs.pendingCancel.set(false)
-                    deliverLogicalDoneOnce(errorMessage = reason, isCancel = true)
-
-                    cancelProcessBestEffort(
-                        expectedRunId = expectedRunId,
-                        expectedConversation = expectedConversation,
-                        stage = "logicalCancel",
-                    )
-
-                    if (HARD_CLOSE_ENABLE) {
-                        armHardCloseWatchdogLocked(
-                            key = key,
-                            expectedRunId = expectedRunId,
-                            expectedConversation = expectedConversation,
-                            reason = "logicalCancel",
-                        )
-                    }
-                }
-
-                fun requestLogicalCancel(
-                    expectedRunId: Long,
-                    reason: String,
-                ) {
-                    ioScope.launch {
-                        withSessionLock(
-                            key = key,
-                            reason = "logicalCancel:$reason",
-                        ) {
-                            requestLogicalCancelLocked(
-                                expectedRunId = expectedRunId,
-                                reason = reason,
-                            )
-                        }
-                    }
-                }
-
                 rs.logicalTerminator.set { expectedRunId ->
-                    requestLogicalCancel(
-                        expectedRunId = expectedRunId,
-                        reason = "Cancelled",
-                    )
+                    if (rs.runId.get() == expectedRunId && rs.active.get()) {
+                        nativeLifecycle.quarantineRun(checkNotNull(nativeRun),
+                            CancellationException("Inference cancelled; resources retained."))
+                    }
                 }
-
-                if (
-                    runControlTestHooks
-                        ?.armHardCloseOnRunStart
-                        ?.invoke(myRunId) == true
-                ) {
-                    armHardCloseWatchdogLocked(
-                        key = key,
-                        expectedRunId = myRunId,
-                        expectedConversation = conv,
-                        reason = "test-run-start",
-                    )
-                }
-
                 onRunStarted(myRunId)
-
-                if (rs.cancelRequested.get()) {
-                    RuntimeLogStore.d(TAG, "LiteRT-LM start cancelled before sendMessageAsync: key='$key'")
-                    markNativeDoneOnce(errorMessage = "Cancelled", isCancel = true)
-                    return@withSessionLock
-                }
-
-                watchdog = ioScope.launch streamWatchdog@{
-                    delay(STREAM_WATCHDOG_MS)
-                    if (rs.runId.get() != myRunId) return@streamWatchdog
-                    if (rs.terminated.get()) return@streamWatchdog
-
-                    RuntimeLogStore.e(TAG, "Stream watchdog fired: key='$key' runId=$myRunId timeout=${STREAM_WATCHDOG_MS}ms")
-                    debugState(key, rs, "watchdog:fired")
-
-                    watchdogTimeoutTriggered.set(true)
-
-                    requestLogicalCancel(
-                        expectedRunId = myRunId,
-                        reason = "Timeout: inference did not complete in ${STREAM_WATCHDOG_MS}ms",
-                    )
-                    if (!nativeStarted.get()) markNativeDoneOnce("Timeout before native start")
-                }
 
                 val callback = callbackOwner.callback(
                     onAcceptedMessage = message@{ message ->
@@ -5716,148 +5236,83 @@ object LiteRtLM {
 
                         callbackOwner.postPartial(delta, resultListener)
                     },
-                    onCurrentDone = {
-                        markNativeDoneOnce(null)
-                    },
-                    onCurrentError = error@{ throwable ->
-                        val rawMsg = throwable.message ?: throwable.toString()
-                        val msg = cleanError(rawMsg)
-                        val code = extractStatusCodeBestEffort(throwable)
-
-                        if (DEBUG_ERROR_THROWABLE) {
-                            val cls = throwable::class.java.name
-                            val codeStr = code?.toString() ?: "n/a"
-                            RuntimeLogStore.e(
-                                TAG,
-                                "LiteRT-LM onError(Throwable): key='$key' runId=$myRunId type=$cls code=$codeStr msg='$msg'\n" +
-                                        shortStack(throwable),
-                                throwable
-                            )
-                        }
-
-                        val cancelled = rs.cancelRequested.get() || isCancellationThrowable(throwable, msg)
-                        if (cancelled) {
-                            RuntimeLogStore.d(TAG, "LiteRT-LM inference cancelled: key='$key' runId=$myRunId")
-                            markNativeDoneOnce(errorMessage = "Cancelled", isCancel = true)
-                            return@error
-                        }
-
-                        val decorated = if (code != null) "Error($code): $msg" else "Error: $msg"
-                        RuntimeLogStore.e(TAG, "LiteRT-LM inference error: key='$key' runId=$myRunId $decorated")
-                        markNativeDoneOnce(decorated)
-                    },
+                    onCurrentDone = {},
+                    onCurrentError = {},
                 )
 
-                try {
-                    if (!hasMm) {
-                        /*
-                         * Do not log prompt content. Diagnostics may outlive the
-                         * process and can be uploaded by the host application.
-                         */
-                        RuntimeLogStore.d(
-                            TAG,
-                            "LiteRT-LM sendMessageAsync(text): key='$key' runId=$myRunId len=${effectiveText.length} maxOutputTokens=$effectiveMaxOutputTokens"
-                        )
-                        conv.sendMessageAsync(
-                            effectiveText,
-                            callback,
-                            maxOutputToken = effectiveMaxOutputTokens,
-                            responseFormat = evalFormat?.toResponseFormat(),
-                        )
-                    } else {
-                        RuntimeLogStore.d(
-                            TAG,
-                            "LiteRT-LM sendMessageAsync(mm): key='$key' runId=$myRunId textLen=${effectiveText.length} images=${images.size} audio=${audioClips.size} maxOutputTokens=$effectiveMaxOutputTokens"
-                        )
-                        val contentList = buildContentList(input = effectiveText, images = images, audioClips = audioClips)
-                        val contentsObj = buildContentsObject(contentList)
-                        conv.sendMessageAsync(
-                            contentsObj,
-                            callback,
-                            maxOutputToken = effectiveMaxOutputTokens,
-                            responseFormat = evalFormat?.toResponseFormat(),
-                        )
-                    }
-                    val acceptedAt =
-                        SystemClock.elapsedRealtime()
-
-                    sendAcceptedAtMs.set(acceptedAt)
-                    nativeStarted.set(true)
-
-                    val dispatchTimingMessage =
-                        "sendMessageAsync accepted: " +
-                                "key='$key' runId=$myRunId " +
-                                "dispatchMs=${acceptedAt - inferenceStartedAtMs}"
-
-                    RuntimeLogStore.d(TAG, dispatchTimingMessage)
-
-                    if (
-                        isAndroidEmulator &&
-                        EMULATOR_NATIVE_BENCHMARK_LOGGING
-                    ) {
-                        Log.w(TAG, dispatchTimingMessage)
-                    }
-                } catch (e: Exception) {
-                    val recoverable = isConversationNotAliveError(e)
-                    RuntimeLogStore.e(TAG, "LiteRT-LM sendMessageAsync failed: key='$key' msg=${e.message}", e)
-
-                    if (recoverable) {
-                        RuntimeLogStore.w(
-                            TAG,
-                            "Scheduling not-alive Conversation recovery after releasing session ownership: " +
-                                    "key='$key' runId=$myRunId",
-                        )
-                        notAliveRecoveryInstance =
-                            stateMutex.withLock {
-                                instances[key]?.takeIf { it.conversation === conv }
+                startNative = {
+                    ManagedNativeInference(nativeLifecycle, checkNotNull(nativeRun), controlScope, ioScope, STREAM_WATCHDOG_MS).start(
+                        send = { sdkCallback ->
+                            if (!hasMm) {
+                                /*
+                                 * Do not log prompt content. Diagnostics may outlive the
+                                 * process and can be uploaded by the host application.
+                                 */
+                                RuntimeLogStore.d(
+                                    TAG,
+                                    "LiteRT-LM sendMessageAsync(text): key='$key' runId=$myRunId len=${effectiveText.length} maxOutputTokens=$effectiveMaxOutputTokens"
+                                )
+                                conv.sendMessageAsync(
+                                    effectiveText,
+                                    sdkCallback,
+                                    maxOutputToken = effectiveMaxOutputTokens,
+                                    responseFormat = evalFormat?.toResponseFormat(),
+                                )
+                            } else {
+                                RuntimeLogStore.d(
+                                    TAG,
+                                    "LiteRT-LM sendMessageAsync(mm): key='$key' runId=$myRunId textLen=${effectiveText.length} images=${images.size} audio=${audioClips.size} maxOutputTokens=$effectiveMaxOutputTokens"
+                                )
+                                val contentList = buildContentList(input = effectiveText, images = images, audioClips = audioClips)
+                                val contentsObj = buildContentsObject(contentList)
+                                conv.sendMessageAsync(
+                                    contentsObj,
+                                    sdkCallback,
+                                    maxOutputToken = effectiveMaxOutputTokens,
+                                    responseFormat = evalFormat?.toResponseFormat(),
+                                )
                             }
+                            val acceptedAt =
+                                SystemClock.elapsedRealtime()
 
-                        /*
-                         * End this run before starting recovery. The replacement path
-                         * reacquires sessionMutex, so awaiting it here would recursively
-                         * acquire the non-reentrant mutex held by runInference.
-                         */
-                        markNativeDoneOnce("Conversation is not alive")
-                    } else {
-                        markNativeDoneOnce(cleanError(e.message))
-                    }
+                            sendAcceptedAtMs.set(acceptedAt)
+
+                            val dispatchTimingMessage =
+                                "sendMessageAsync accepted: " +
+                                        "key='$key' runId=$myRunId " +
+                                        "dispatchMs=${acceptedAt - inferenceStartedAtMs}"
+
+                            RuntimeLogStore.d(TAG, dispatchTimingMessage)
+
+                            if (
+                                isAndroidEmulator &&
+                                EMULATOR_NATIVE_BENCHMARK_LOGGING
+                            ) {
+                                Log.w(TAG, dispatchTimingMessage)
+                            }
+                        },
+                        beforeManagedRelease = {
+                            runCatching {
+                                nativeOperation(checkNotNull(nativeRun).generation, checkNotNull(nativeRun).resources,
+                                    NativeLifecycleCoordinator.OperationKind.DIAGNOSTIC) {
+                                    completionCounts.set(readCompletionTokenCounts(conv))
+                                    if (EMULATOR_NATIVE_BENCHMARK_LOGGING && isAndroidEmulator) {
+                                        nativeBenchmark.set(buildNativeBenchmarkMessage(conv, key, myRunId, effectiveText.length))
+                                    }
+                                }
+                            }
+                        },
+                        onMessage = { callback.onMessage(it) },
+                        onHealthyTerminal = { markManagedDoneOnce() },
+                        onFailure = { error ->
+                            deliverLogicalDoneOnce(error.message)
+                        },
+                    )
                 }
+
             }
 
-            val recoveryInstance = notAliveRecoveryInstance
-            if (recoveryInstance != null) {
-                val recoveryStillApplies =
-                    stateMutex.withLock {
-                        val runState = rsLocal
-                        runState != null &&
-                                runState.runId.get() == myRunId &&
-                                !runState.active.get() &&
-                                instances[key] === recoveryInstance &&
-                                recoveryInstance.conversation === conversation
-                    }
-
-                if (recoveryStillApplies) {
-                    runCatching {
-                        resetConversationInternal(
-                            key = key,
-                            model = model,
-                            supportImage = recoveryInstance.supportImage,
-                            supportAudio = recoveryInstance.supportAudio,
-                            systemMessage = recoveryInstance.systemMessageSnapshot,
-                            tools = recoveryInstance.toolsSnapshot,
-                            reason = "runInference-recover",
-                        )
-                    }.onFailure { recoveryError ->
-                        RuntimeLogStore.e(
-                            TAG,
-                            "Not-alive Conversation recovery failed: key='$key' runId=$myRunId " +
-                                    "err=${cleanError(recoveryError.message)}",
-                            recoveryError,
-                        )
-                    }
-                }
-            }
-
+            startNative?.invoke()
             val reject = rejectMsg
             if (reject != null) {
                 RuntimeLogStore.w(TAG, reject)
@@ -5952,77 +5407,12 @@ object LiteRtLM {
 
         throwIfPoisoned(key)
 
-        ioScope.launch {
-            runControlTestHooks
-                ?.beforeScopedCancelValidation
-                ?.invoke(expectedRunId)
-
-            val rs =
-                getRunState(key)
-
-            if (
-                rs.runId.get() != expectedRunId ||
-                !rs.active.get()
-            ) {
-                RuntimeLogStore.d(
-                    TAG,
-                    "cancel ignored: stale/inactive run for key='$key' expectedRunId=$expectedRunId",
-                )
-
-                if (DEBUG_STATE) {
-                    debugState(
-                        key,
-                        rs,
-                        "cancel:idle",
-                    )
-                }
-
-                return@launch
-            }
-
-            val terminator =
-                rs.logicalTerminator.get()
-
-            if (terminator != null) {
-                runCatching {
-                    terminator.invoke(expectedRunId)
-                }.onFailure { error ->
-                    RuntimeLogStore.w(
-                        TAG,
-                        "logical terminator failed in cancel(): " +
-                                "key='$key' err=${error.message}",
-                        error,
-                    )
-
-                    if (HARD_CLOSE_ENABLE) {
-                        val conversation =
-                            stateMutex.withLock {
-                                instances[key]?.conversation
-                            }
-
-                        if (conversation != null) {
-                            startHardCloseWatchdog(
-                                key = key,
-                                expectedRunId = expectedRunId,
-                                expectedConversation = conversation,
-                                reason = "cancel()-terminator-failed",
-                            )
-                        }
-                    }
-                }
-            } else {
-                RuntimeLogStore.d(
-                    TAG,
-                    "cancel ignored: terminator unavailable for key='$key' expectedRunId=$expectedRunId",
-                )
-            }
-
-            if (DEBUG_STATE) {
-                debugState(
-                    key,
-                    rs,
-                    "cancel",
-                )
+        controlScope.launch {
+            runControlTestHooks?.beforeScopedCancelValidation?.invoke(expectedRunId)
+            val rs = getRunState(key)
+            val owner = rs.ownership.get()
+            if (owner != null && rs.runId.get() == expectedRunId && rs.active.get()) {
+                nativeLifecycle.quarantineRun(owner, CancellationException("Inference cancelled; restart required."))
             }
         }
     }

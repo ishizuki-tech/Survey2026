@@ -154,6 +154,7 @@ import com.negi.survey.screens.toggleSpeechRecordingWithTtsInterlock
 import com.negi.survey.runtime.HeavyRuntimeHandoff
 import com.negi.survey.runtime.NoOpHeavyRuntimeHandoff
 import com.negi.survey.slm.LiteRtLM
+import com.negi.survey.slm.processNativeLifecycle
 import com.negi.survey.slm.LiteRtPublicationHandoff
 import com.negi.survey.slm.LiteRtRepository
 import com.negi.survey.slm.Model
@@ -358,8 +359,13 @@ fun InitGate(
      * can never recover from (see the SLM init call site for an example).
      */
     onRetry: (error: Throwable, defaultRetry: () -> Unit) -> Unit = { _, defaultRetry -> defaultRetry() },
+    bypassInitialization: Boolean = false,
     content: @Composable () -> Unit
 ) {
+    if (bypassInitialization) {
+        content()
+        return
+    }
     val gate = remember(key) { InitializationUiState(progressOnStart) }
     val error = gate.error
     var initJob by remember(key) { mutableStateOf<Job?>(null) }
@@ -814,7 +820,7 @@ fun AppNav() {
     val cfg = config!!
 
     val gateContext = LocalContext.current
-    if (!SurveyTtsReadinessGate(cfg, sessionKey, sessionStore, onExit = {
+    if (processNativeLifecycle.poisonErrorOrNull() == null && !SurveyTtsReadinessGate(cfg, sessionKey, sessionStore, onExit = {
             chosenId = null
             (gateContext as? android.app.Activity)?.finishAndRemoveTask()
         })) return
@@ -878,27 +884,22 @@ fun AppNav() {
         }
 
         val heavyRuntimeCoordinator = (appContext as SurveyApp).heavyRuntimeCoordinator
-        val initRetryScope = rememberCoroutineScope()
+        val nativeRestartRequired by processNativeLifecycle.restartRequired.collectAsStateWithLifecycle()
 
         InitGate(
             key = "slm_init@$sessionKey@${modelFile.absolutePath}",
+            bypassInitialization = nativeRestartRequired != null,
             progressOnStart = !BuildConfig.CROSS_SURVEY_REUSE,
             progressText = "Initializing Small Language Model…",
             subText = "Setting up accelerated runtime and buffers",
             onErrorMessage = { "Failed to initialize model: ${it.message}" },
             retryLabel = { error ->
-                if (AppViewModel.requiresNativeRuntimeRestart(error)) "Restart app" else "Retry"
-            },
-            onRetry = { error, defaultRetry ->
-                if (AppViewModel.requiresNativeRuntimeRestart(error)) {
-                    // A new process resets poisoned native state; verified model bytes are retained.
-                    initRetryScope.launch { restartApp(appContext) }
-                } else {
-                    defaultRetry()
-                }
+                if (AppViewModel.requiresNativeRuntimeRestart(error)) "Continue to save" else "Retry"
             },
             init = { showProgress ->
-                withContext(Dispatchers.Default) {
+                // A recreated UI must reach the retained survey's save/restart recovery.
+                // This bypass admits UI only; every native entry still rejects quarantine.
+                if (processNativeLifecycle.poisonErrorOrNull() == null) withContext(Dispatchers.Default) {
                     try {
                         if (BuildConfig.CROSS_SURVEY_REUSE) {
                             com.negi.survey.slm.initializeSurveyRuntime(
@@ -939,10 +940,7 @@ fun AppNav() {
                     } catch (ce: CancellationException) {
                         throw ce
                     } catch (e: Throwable) {
-                        // Runtime poisoning is not evidence of artifact corruption.
-                        if (AppViewModel.requiresNativeRuntimeRestart(e) && installedModel != null) {
-                            appVm.prepareNativeRuntimeRestart(installedModel)
-                        }
+                        if (processNativeLifecycle.poisonErrorOrNull() != null) return@withContext
                         throw e
                     }
                 }
@@ -1311,9 +1309,39 @@ internal fun SurveyNavHost(
     }
 
     val speechTranscribing by speechController.isTranscribing.collectAsStateWithLifecycle()
+    val speechRecording by speechController.isRecording.collectAsStateWithLifecycle()
     val slmLoading by vmAI.loading.collectAsStateWithLifecycle()
     val slmRunning by vmAI.executionRunning.collectAsStateWithLifecycle()
     val submissionPending by vmAI.submissionPending.collectAsStateWithLifecycle()
+    val restartRequired by processNativeLifecycle.restartRequired.collectAsStateWithLifecycle()
+    val restartSave by finalizationVm.restartRecovery.state.collectAsStateWithLifecycle()
+    LaunchedEffect(restartRequired) {
+        if (restartRequired != null) {
+            // Cancel transient AI work only. Accepted survey data remains owned by vmSurvey.
+            vmAI.cancel()
+            vmAI.setSubmissionPending(false)
+            if (speechController.isRecording.value) speechController.stopRecording()
+        }
+    }
+    if (restartRequired != null) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Restart required") },
+            text = { Text(restartSave.error ?: "AI processing stopped. Save your survey before restarting the app.") },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    enabled = !restartSave.saving && !speechTranscribing && !speechRecording,
+                    onClick = {
+                        finalizationVm.saveAndRestart(
+                            vmSurvey.createFinalizationSnapshot(SurveyCompletionStatus.INCOMPLETE),
+                            buildGitHubConfigOrNull(appContext), finishTag,
+                            SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date()),
+                        ) { restartApp(appContext) }
+                    },
+                ) { Text(if (restartSave.saving) "Saving…" else "Save and restart") }
+            },
+        )
+    }
     val navigationLocked = speechTranscribing || slmLoading || slmRunning || submissionPending
     SideEffect {
         vmSurvey.bindNavigationToProcessing(speechController.isTranscribing, vmAI::blocksNavigation)

@@ -53,6 +53,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.isActive
@@ -138,8 +140,10 @@ internal suspend fun initializeSurveyRuntime(
     coordinator: com.negi.survey.runtime.HeavyRuntimeCoordinator,
     onInitializationRequired: () -> Unit = {},
 ) {
+    processNativeLifecycle.requireAdmission()
     withTimeout(60_000L) {
         AI_INFERENCE_GATE.withPermit {
+            processNativeLifecycle.requireAdmission()
             val handoff = LiteRtPublicationHandoff()
             suspend fun initialize() = LiteRtLM.initializeIfNeeded(
                 context, model, false, false, publicationHandoff = handoff,
@@ -156,6 +160,7 @@ internal suspend fun initializeSurveyRuntime(
                     },
                 )
             } catch (error: Throwable) {
+                processNativeLifecycle.quarantine(error)
                 handoff.abandon()?.let { lease ->
                     withContext(NonCancellable) {
                         try { LiteRtLM.retireGenerationAndWait(lease, "survey-selection-abandoned") }
@@ -216,6 +221,21 @@ sealed interface RepositoryTraceEvent {
  * - We also reuse this gate for warm-up to guarantee strict serialization.
  */
 private val AI_INFERENCE_GATE = Semaphore(1)
+
+/** A released application permit never makes a quarantined native generation reusable. */
+internal class QuarantineAwareInferencePermit(private val gate: Semaphore) {
+    private val state = java.util.concurrent.atomic.AtomicInteger(0)
+    suspend fun acquire() {
+        gate.acquire()
+        if (!state.compareAndSet(0, 1)) {
+            gate.release()
+            throw CancellationException("Application inference ownership already settled.")
+        }
+    }
+    fun release() {
+        if (state.getAndSet(2) == 1) gate.release()
+    }
+}
 
 /**
  * Request-bound listener entry and channel delivery. The supplied flags are the
@@ -437,7 +457,7 @@ private object PromptDefaults {
 /*  LiteRtLM backend                                                      */
 /* ====================================================================== */
 
-class LiteRtRepository(
+class LiteRtRepository internal constructor(
     private val model: Model,
     private val config: SurveyConfig,
     private val appContext: Context? = null,
@@ -446,6 +466,8 @@ class LiteRtRepository(
     private val supportAudio: Boolean = false,
     private val systemMessage: Message? = null,
     tools: List<Any> = emptyList(),
+    private val lifecycle: NativeLifecycleCoordinator = processNativeLifecycle,
+    private val awaitApplicationDeadline: suspend () -> Unit = { delay(HARD_WATCHDOG_MS) },
 ) : Repository {
     private val tools = tools.toList()
     private val sessionBoundary = RepositorySessionBoundary(AI_INFERENCE_GATE)
@@ -499,6 +521,7 @@ class LiteRtRepository(
     /** Ends admission, cancels collectors, then awaits existing post-native cleanup. */
     internal suspend fun endSurveySession() {
         sessionBoundary.closeAndAwait {
+            if (lifecycle.poisonErrorOrNull() != null) return@closeAndAwait
             val lease = LiteRtLM.generationAtSessionSafepoint(model) ?: return@closeAndAwait
             runOnSlmThread {
                 LiteRtLM.resetConversationForGenerationAndWait(
@@ -642,14 +665,8 @@ class LiteRtRepository(
         private const val PROMPT_KEEP_HEAD_CHARS: Int = 48_000
         private const val PROMPT_KEEP_TAIL_CHARS: Int = 24_000
 
-        /**
-         * Shared recovery flag.
-         *
-         * When set, Conversation reuse is not trusted. The next safe recovery
-         * path performs a full Engine/Conversation teardown before allowing a
-         * fresh initialization.
-         */
-        private val FORCE_REINIT = AtomicBoolean(false)
+        private val applicationControlScope = CoroutineScope(SupervisorJob() +
+            Executors.newSingleThreadExecutor { Thread(it, "AI-Control").apply { isDaemon = true } }.asCoroutineDispatcher())
 
         /**
          * Single-thread dispatcher for core SLM/JNI calls.
@@ -882,6 +899,7 @@ class LiteRtRepository(
      *   CancellationException is rethrown so a later lifecycle attempt may retry.
      */
     override suspend fun warmUp() {
+        lifecycle.requireAdmission()
         sessionBoundary.requireOpen()
         val warmUpJob = currentCoroutineContext().job
         sessionBoundary.register(warmUpJob)
@@ -897,6 +915,7 @@ class LiteRtRepository(
 
         val initialized =
             AI_INFERENCE_GATE.withPermit {
+                lifecycle.requireAdmission()
                 sessionBoundary.requireOpen()
                 val gateMs =
                     SystemClock.elapsedRealtime() -
@@ -1022,7 +1041,8 @@ class LiteRtRepository(
                             PREFILL_WARMUP_TIMEOUT_MS
                         ) {
                             AI_INFERENCE_GATE.withPermit {
-                sessionBoundary.requireOpen()
+                                lifecycle.requireAdmission()
+                                sessionBoundary.requireOpen()
                                 heavyRuntimeHandoff.withLiteRt(
                                     releaseLiteRt = ::closeLiteRtGeneration,
                                     generationLease = ::currentLiteRtLease,
@@ -1121,12 +1141,12 @@ class LiteRtRepository(
                 val cleanupAttempt: Result<Unit> =
                     runCatchingSuspend {
                         AI_INFERENCE_GATE.withPermit {
-                sessionBoundary.requireOpen()
+                            lifecycle.requireAdmission()
+                            sessionBoundary.requireOpen()
                             runOnSlmThread {
                                 forceCleanUpAndInvalidate()
                             }
                         }
-                        Unit
                     }
 
                 cleanupAttempt.onFailure { cleanupError ->
@@ -1390,6 +1410,11 @@ class LiteRtRepository(
             val responseStreamClosed = AtomicBoolean(false)
             val collectorClosed = AtomicBoolean(false)
             val gateActive = AtomicBoolean(false)
+            val applicationPermit = QuarantineAwareInferencePermit(AI_INFERENCE_GATE)
+            val deadlineLease = AtomicReference<NativeLifecycleCoordinator.DeadlineLease?>(null)
+
+            fun quarantineCurrentRequest(cause: Throwable): NativeRuntimePoisonedException? =
+                deadlineLease.get()?.let { lifecycle.quarantineDeadline(it, cause) }
             val inferenceStarted = AtomicBoolean(false)
             val cancelIssued = AtomicBoolean(false)
             val scopedCancelDispatched = AtomicBoolean(false)
@@ -1400,17 +1425,11 @@ class LiteRtRepository(
              * Installed after gate acquisition so awaitClose can arm a bounded
              * termination grace period without reaching into driver-local state.
              */
-            val cancelGraceHook =
+            val abnormalCompletionHook =
                 AtomicReference<((String, Throwable?) -> Unit)?>(null)
 
-            fun markForceReinit(reason: String) {
-                if (LiteRtLM.nativeRuntimePoisonErrorOrNull() != null) {
-                    RuntimeLogStore.w(TAG, "[$requestId] runtime poisoned; skipping FORCE_REINIT reason='$reason'")
-                    return
-                }
-                FORCE_REINIT.set(true)
-                RuntimeLogStore.w(TAG, "[$requestId] FORCE_REINIT=true reason='$reason'")
-                AiTrace.ringW(TAG, "[$requestId] FORCE_REINIT=true reason='$reason'")
+            fun quarantineUncertainRuntime(reason: String) {
+                quarantineCurrentRequest(IllegalStateException(reason))
             }
 
             fun dispatchScopedCancelIfReady() {
@@ -1450,24 +1469,33 @@ class LiteRtRepository(
              * Driver is intentionally repository-scoped.
              *
              * If the collector disappears while this request owns the native engine,
-             * callbackFlow cancellation must NOT immediately release AI_INFERENCE_GATE.
-             * We keep the gate until native cleanup or a bounded cancellation grace.
+             * application ownership is released only after healthy managed cleanup or
+             * after sticky quarantine has independently barred every native successor.
              */
             val driverJob = repoScope.launch(Dispatchers.Default) {
                 try {
-                    AI_INFERENCE_GATE.withPermit {
-                sessionBoundary.requireOpen()
+                    applicationPermit.acquire()
+                    try {
+                        lifecycle.requireAdmission()
+                        sessionBoundary.requireOpen()
+                        deadlineLease.set(lifecycle.beginDeadline())
                         gateActive.set(true)
 
                         val completion = CompletableDeferred<String>()
                         val closed = AtomicBoolean(false)
                         val finalized = AtomicBoolean(false)
-                        val nativeFinishScheduled = AtomicBoolean(false)
-                        val cancelGraceScheduled = AtomicBoolean(false)
+                        val managedFinishScheduled = AtomicBoolean(false)
 
                         val terminalFailure = AtomicReference<Throwable?>(null)
                         val terminalFailureReason = AtomicReference<String?>(null)
 
+                        val applicationDeadline = applicationControlScope.launch {
+                            awaitApplicationDeadline()
+                            quarantineCurrentRequest(
+                                IllegalStateException("Repository application deadline expired, including setup/cleanup."))
+                        }
+                        completion.invokeOnCompletion { applicationDeadline.cancel() }
+                        currentCoroutineContext().job.invokeOnCompletion { applicationDeadline.cancel() }
                         val requestStartedAt = SystemClock.elapsedRealtime()
                         val inferenceStartedAt = AtomicLong(-1L)
                         val firstTokenAt = AtomicLong(-1L)
@@ -1477,7 +1505,7 @@ class LiteRtRepository(
 
                         val logicalDone = AtomicBoolean(false)
                         val channelDelivery = RepositoryChannelDelivery(out, closed, collectorClosed, logicalDone)
-                        val nativeTerminated = AtomicBoolean(false)
+                        val managedInferenceSettled = AtomicBoolean(false)
                         val capturedAll = AtomicBoolean(true)
 
                         val chunks = AtomicLong(0L)
@@ -1584,7 +1612,7 @@ class LiteRtRepository(
                                     "[$requestId] finalize reason='$reason' totalMs=$totalMs inferenceMs=$inferenceMs " +
                                             "firstTokenMs=$firstMs chunks=${chunks.get()} emittedChars=${emittedChars.get()} " +
                                             "out.len=${outText.length} capturedAll=${capturedAll.get()} " +
-                                            "logicalDone=${logicalDone.get()} nativeTerminated=${nativeTerminated.get()} " +
+                                            "logicalDone=${logicalDone.get()} managedInferenceSettled=${managedInferenceSettled.get()} " +
                                             "cancelTag='${cancelTag.get()}' lastDeltaMsAgo=$lastDeltaAgo " +
                                             "lastEventMsAgo=$lastEventAgo"
                                 )
@@ -1594,7 +1622,7 @@ class LiteRtRepository(
                                     appendLine("rid=$requestId model='${model.name}' reason=$reason")
                                     appendLine("totalMs=$totalMs inferenceMs=$inferenceMs firstTokenMs=$firstMs")
                                     appendLine("logicalDone=${logicalDone.get()} logicalDoneAt=${logicalDoneAt.get()}")
-                                    appendLine("nativeTerminated=${nativeTerminated.get()} cancelTag='${cancelTag.get()}'")
+                                    appendLine("managedInferenceSettled=${managedInferenceSettled.get()} cancelTag='${cancelTag.get()}'")
                                     appendLine("lastDeltaMsAgo=$lastDeltaAgo lastEventMsAgo=$lastEventAgo")
                                     appendLine(
                                         "chunks=${chunks.get()} emittedChars=${emittedChars.get()} " +
@@ -1634,7 +1662,9 @@ class LiteRtRepository(
                         }
 
                         fun closeOnce(reason: String, cause: Throwable? = null) {
+                            if (cause != null && gateActive.get()) quarantineCurrentRequest(cause)
                             if (!closed.compareAndSet(false, true)) return
+                            deadlineLease.get()?.let { lifecycle.finishDeadline(it) }
 
                             internalClose.set(true)
                             finalizeOnce(reason, cause)
@@ -1650,106 +1680,22 @@ class LiteRtRepository(
                             }
                         }
 
-                        fun scheduleCancelGrace(
-                            reason: String,
-                            cause: Throwable? = null
-                        ) {
-                            if (cause != null) {
-                                recordTerminalFailure(reason, cause)
-                            }
-
-                            if (!cancelGraceScheduled.compareAndSet(false, true)) return
-
-                            repoScope.launch cancelGrace@{
-                                delay(CANCEL_GRACE_TIMEOUT_MS)
-
-                                if (closed.get() || nativeTerminated.get()) {
-                                    return@cancelGrace
-                                }
-
-                                /*
-                                 * Do not release AI_INFERENCE_GATE while the
-                                 * native runtime may still be alive. After the
-                                 * short grace period, escalate to the bounded
-                                 * synchronous recovery teardown. This waits for
-                                 * normal cancellation or LiteRtLM's hard-close
-                                 * watchdog before returning.
-                                 */
-                                markForceReinit(
-                                    "$reason-cancel-grace-expired"
-                                )
-
-                                val forceResult =
-                                    runCatchingSuspend {
-                                        runOnSlmThread {
-                                            forceCleanUpAndInvalidate()
-                                        }
-                                    }
-
-                                if (nativeFinishScheduled.get()) {
-                                    /*
-                                     * The native safepoint callback won the
-                                     * race and owns final reset/close.
-                                     */
-                                    return@cancelGrace
-                                }
-
-                                val forceFailure =
-                                    forceResult.exceptionOrNull()
-
-                                if (forceFailure == null) {
-                                    nativeTerminated.set(true)
-                                    FORCE_REINIT.set(false)
-
-                                    RuntimeLogStore.w(
-                                        TAG,
-                                        "[$requestId] forced recovery teardown " +
-                                                "completed after grace timeout"
-                                    )
-                                    AiTrace.ringW(
-                                        TAG,
-                                        "[$requestId] forced recovery teardown " +
-                                                "completed after grace timeout"
-                                    )
-                                } else {
-                                    RuntimeLogStore.e(
-                                        TAG,
-                                        "[$requestId] forced recovery teardown " +
-                                                "failed: ${DiagnosticContentPolicy.errorDescription(forceFailure)}",
-                                        forceFailure
-                                    )
-                                    AiTrace.ringE(
-                                        TAG,
-                                        "[$requestId] forced recovery teardown " +
-                                                "failed err=${DiagnosticContentPolicy.errorDescription(forceFailure)}",
-                                        forceFailure
-                                    )
-
-                                    if (terminalFailure.get() == null) {
-                                        recordTerminalFailure(
-                                            "$reason-force-cleanup-failed",
-                                            forceFailure
-                                        )
-                                    }
-                                }
-
-                                closeOnce(
-                                    terminalFailureReason.get()
-                                        ?: "$reason-cancel-grace-expired",
-                                    terminalFailure.get()
-                                )
-                            }
+                        fun settleAbnormalRequest(reason: String, cause: Throwable? = null) {
+                            if (closed.get()) return
+                            val error = quarantineCurrentRequest(cause ?: CancellationException(reason))
+                                ?: lifecycle.poisonErrorOrNull() ?: return
+                            closeOnce(reason, error)
                         }
 
-                        cancelGraceHook.set(::scheduleCancelGrace)
+                        abnormalCompletionHook.set(::settleAbnormalRequest)
 
                         /**
-                         * Native cleanup is our preferred serialization safepoint.
+                         * Healthy managed completion permits the existing Conversation replacement policy.
                          * Reset while still holding the global gate, then release it.
                          */
-                        fun finishAfterNativeSafepoint() {
+                        fun finishAfterManagedCompletion() {
                             if (
-                                !nativeFinishScheduled.compareAndSet(
+                                !managedFinishScheduled.compareAndSet(
                                     false,
                                     true
                                 )
@@ -1757,73 +1703,46 @@ class LiteRtRepository(
                                 return
                             }
 
-                            nativeTerminated.set(true)
+                            managedInferenceSettled.set(true)
 
                             repoScope.launch {
-                                val fullRecoveryRequired =
-                                    FORCE_REINIT.get()
-
                                 var repairFailed = false
-
                                 try {
-                                    if (fullRecoveryRequired) {
-                                        /*
-                                         * Cancellation and native errors can
-                                         * poison a LiteRT-LM Conversation.
-                                         * Close the entire runtime instead of
-                                         * trying to reuse its Engine.
-                                         */
-                                        runOnSlmThread {
-                                            forceCleanUpAndInvalidate()
-                                        }
-
-                                        FORCE_REINIT.set(false)
-
-                                        RuntimeLogStore.d(
-                                            TAG,
-                                            "[$requestId] full runtime teardown " +
-                                                    "completed after safepoint"
-                                        )
-                                        AiTrace.ringD(
-                                            TAG,
-                                            "[$requestId] full runtime teardown " +
-                                                    "completed after safepoint"
-                                        )
-                                    } else {
-                                        /*
-                                         * Normal successful completion keeps
-                                         * the warm Engine but recreates the
-                                         * Conversation. The await variant is
-                                         * mandatory here: the global inference
-                                         * gate must remain held until the new
-                                         * session is actually ready.
-                                         */
-                                        runOnSlmThread {
-                                            SLM.resetConversationAndWait(
-                                                model = model,
-                                                supportImage = supportImage,
-                                                supportAudio = supportAudio,
-                                                systemMessage = systemMessage,
-                                                tools = tools,
-                                            )
-                                        }
-
-                                        RuntimeLogStore.d(
-                                            TAG,
-                                            "[$requestId] Conversation reset " +
-                                                    "completed after safepoint"
-                                        )
-                                        AiTrace.ringD(
-                                            TAG,
-                                            "[$requestId] Conversation reset " +
-                                                    "completed after safepoint"
+                                    lifecycle.requireAdmission()
+                                    /*
+                                     * Normal successful completion keeps
+                                     * the warm Engine but recreates the
+                                     * Conversation. The await variant is
+                                     * mandatory here: the global inference
+                                     * gate must remain held until the new
+                                     * session is actually ready.
+                                     */
+                                    runOnSlmThread {
+                                        SLM.resetConversationAndWait(
+                                            model = model,
+                                            supportImage = supportImage,
+                                            supportAudio = supportAudio,
+                                            systemMessage = systemMessage,
+                                            tools = tools,
                                         )
                                     }
+
+                                    RuntimeLogStore.d(
+                                        TAG,
+                                        "[$requestId] Conversation reset " +
+                                                "completed after safepoint"
+                                    )
+                                    AiTrace.ringD(
+                                        TAG,
+                                        "[$requestId] Conversation reset " +
+                                                "completed after safepoint"
+                                    )
                                 } catch (ce: CancellationException) {
                                     throw ce
                                 } catch (t: Throwable) {
                                     repairFailed = true
-                                    markForceReinit(
+                                    quarantineCurrentRequest(t)
+                                    quarantineUncertainRuntime(
                                         "post-safepoint-repair-failed"
                                     )
 
@@ -1843,9 +1762,9 @@ class LiteRtRepository(
                                     closeOnce(
                                         terminalFailureReason.get()
                                             ?: if (repairFailed) {
-                                                "native-terminated-repair-failed"
+                                                "managed-completion-repair-failed"
                                             } else {
-                                                "native-terminated"
+                                                "managed-completion"
                                             },
                                         /*
                                          * A post-response repair failure does
@@ -1856,49 +1775,6 @@ class LiteRtRepository(
                                         terminalFailure.get()
                                     )
                                 }
-                            }
-                        }
-
-                        /**
-                         * Repair a backend that previously failed before a trusted native
-                         * termination point.
-                         */
-                        if (FORCE_REINIT.getAndSet(false)) {
-                            /*
-                             * The previous request failed before a trusted
-                             * native safepoint. A Conversation-only reset is
-                             * not sufficient because cancelProcess() may leave
-                             * the session poisoned. Fully tear down the runtime;
-                             * the normal initializeIfNeeded() path below will
-                             * create a fresh Engine/Conversation.
-                             */
-                            val repairResult =
-                                runCatchingSuspend {
-                                    runOnSlmThread {
-                                        forceCleanUpAndInvalidate()
-                                    }
-                                }
-
-                            val repairFailure =
-                                repairResult.exceptionOrNull()
-
-                            if (repairFailure != null) {
-                                markForceReinit(
-                                    "pre-run-repair-failed"
-                                )
-                                closeOnce(
-                                    "pre-run-repair-failed",
-                                    repairFailure
-                                )
-                            } else {
-                                RuntimeLogStore.d(
-                                    TAG,
-                                    "[$requestId] pre-run full teardown completed"
-                                )
-                                AiTrace.ringD(
-                                    TAG,
-                                    "[$requestId] pre-run full teardown completed"
-                                )
                             }
                         }
 
@@ -1979,7 +1855,7 @@ class LiteRtRepository(
                                             RuntimeException(
                                                 "SLM.initializeIfNeeded timed out after ${INIT_TIMEOUT_MS}ms"
                                             )
-                                        markForceReinit("init-timeout")
+                                        quarantineUncertainRuntime("init-timeout")
                                         closeOnce("init-timeout", e)
                                     }
 
@@ -1987,7 +1863,7 @@ class LiteRtRepository(
                                         val e =
                                             initAttempt.exceptionOrNull()
                                                 ?: RuntimeException("init-error")
-                                        markForceReinit("init-error")
+                                        quarantineUncertainRuntime("init-error")
                                         closeOnce("init-error", e)
                                     }
 
@@ -2015,7 +1891,7 @@ class LiteRtRepository(
                         }
 
                         if (collectorClosed.get() && !closed.get()) {
-                            markForceReinit("collector-cancelled-during-setup")
+                            quarantineUncertainRuntime("collector-cancelled-during-setup")
                             closeOnce("collector-cancelled-before-inference")
                         }
 
@@ -2031,7 +1907,7 @@ class LiteRtRepository(
                              * Watchdogs start AFTER initialization. Otherwise a slow cold
                              * initialization can incorrectly trip first-token timeout.
                              */
-                            repoScope.launch {
+                            val progressWatchdog = repoScope.launch {
                                 while (isActive && !closed.get()) {
                                     val now = SystemClock.elapsedRealtime()
                                     val elapsed = now - inferenceStartedAt.get()
@@ -2045,8 +1921,8 @@ class LiteRtRepository(
                                                     "Inference exceeded ${HARD_WATCHDOG_MS}ms"
                                                 )
                                             issueBackendCancel(r)
-                                            markForceReinit(r)
-                                            scheduleCancelGrace(r, e)
+                                            quarantineUncertainRuntime(r)
+                                            settleAbnormalRequest(r, e)
                                             break
                                         }
 
@@ -2058,8 +1934,8 @@ class LiteRtRepository(
                                                     "No first token within ${FIRST_TOKEN_TIMEOUT_MS}ms"
                                                 )
                                             issueBackendCancel(r)
-                                            markForceReinit(r)
-                                            scheduleCancelGrace(r, e)
+                                            quarantineUncertainRuntime(r)
+                                            settleAbnormalRequest(r, e)
                                             break
                                         }
 
@@ -2072,8 +1948,8 @@ class LiteRtRepository(
                                                     "Inference stream stalled for ${EVENT_STALL_TIMEOUT_MS}ms"
                                                 )
                                             issueBackendCancel(r)
-                                            markForceReinit(r)
-                                            scheduleCancelGrace(r, e)
+                                            quarantineUncertainRuntime(r)
+                                            settleAbnormalRequest(r, e)
                                             break
                                         }
 
@@ -2082,8 +1958,8 @@ class LiteRtRepository(
                                                 now - logicalDoneAt.get() >= POST_DONE_TIMEOUT_MS -> {
                                             val r = "post-done-termination-timeout"
                                             issueBackendCancel(r)
-                                            markForceReinit(r)
-                                            scheduleCancelGrace(r)
+                                            quarantineUncertainRuntime(r)
+                                            settleAbnormalRequest(r)
                                             break
                                         }
                                     }
@@ -2092,6 +1968,7 @@ class LiteRtRepository(
                                 }
                             }
 
+                            currentCoroutineContext().job.invokeOnCompletion { progressWatchdog.cancel() }
                             var messageCount = 0L
 
                             try {
@@ -2120,8 +1997,8 @@ class LiteRtRepository(
                                                                     "${repeatedDeltaCount.get()} times"
                                                         )
                                                     issueBackendCancel(r)
-                                                    markForceReinit(r)
-                                                    scheduleCancelGrace(r, e)
+                                                    quarantineUncertainRuntime(r)
+                                                    settleAbnormalRequest(r, e)
                                                     return@listener
                                                 }
 
@@ -2137,8 +2014,8 @@ class LiteRtRepository(
                                                                     "$OUTPUT_CHAR_HARD_CAP characters"
                                                         )
                                                     issueBackendCancel(r)
-                                                    markForceReinit(r)
-                                                    scheduleCancelGrace(r, e)
+                                                    quarantineUncertainRuntime(r)
+                                                    settleAbnormalRequest(r, e)
                                                     return@listener
                                                 }
 
@@ -2157,8 +2034,8 @@ class LiteRtRepository(
                                                 if (!channelDelivery.trySend(accepted)) {
                                                     collectorClosed.set(true)
                                                     issueBackendCancel("channel-closed")
-                                                    markForceReinit("channel-closed")
-                                                    scheduleCancelGrace("channel-closed")
+                                                    quarantineUncertainRuntime("channel-closed")
+                                                    settleAbnormalRequest("channel-closed")
                                                     return@listener
                                                 }
 
@@ -2170,8 +2047,8 @@ class LiteRtRepository(
                                                                     "$OUTPUT_CHAR_HARD_CAP characters"
                                                         )
                                                     issueBackendCancel(r)
-                                                    markForceReinit(r)
-                                                    scheduleCancelGrace(r, e)
+                                                    quarantineUncertainRuntime(r)
+                                                    settleAbnormalRequest(r, e)
                                                     return@listener
                                                 }
                                             }
@@ -2218,8 +2095,8 @@ class LiteRtRepository(
                                                 }
 
                                                 /*
-                                                 * LiteRtLM emits done=true from its native
-                                                 * terminal callback. For a normal response,
+                                                 * LiteRtLM emits done=true after healthy
+                                                 * managed dispatch/callback accounting settles. For a normal response,
                                                  * finish the caller-visible Flow immediately
                                                  * instead of making UI completion wait for
                                                  * post-safepoint Conversation recreation. The
@@ -2257,7 +2134,7 @@ class LiteRtRepository(
                                                 TAG,
                                                 "[$requestId] native cleanup safepoint"
                                             )
-                                            finishAfterNativeSafepoint()
+                                            finishAfterManagedCompletion()
                                         },
                                         onError = { message ->
                                             if (closed.get()) {
@@ -2288,7 +2165,7 @@ class LiteRtRepository(
                                                             "tag='$tag' msg='$msg'"
                                                 )
 
-                                                scheduleCancelGrace(
+                                                settleAbnormalRequest(
                                                     reason = tag,
                                                 )
                                                 return@runInference
@@ -2314,7 +2191,7 @@ class LiteRtRepository(
                                                 reason = "error",
                                                 cause = error,
                                             )
-                                            markForceReinit("onError")
+                                            quarantineUncertainRuntime("onError")
 
                                             if (
                                                 logicalDone.compareAndSet(
@@ -2327,7 +2204,7 @@ class LiteRtRepository(
                                                 )
                                             }
 
-                                            scheduleCancelGrace(
+                                            settleAbnormalRequest(
                                                 reason = "error",
                                                 cause = error,
                                             )
@@ -2363,7 +2240,7 @@ class LiteRtRepository(
                                     "[$requestId] runInference threw err=${DiagnosticContentPolicy.errorDescription(t)}",
                                     t
                                 )
-                                markForceReinit("exception")
+                                quarantineUncertainRuntime("exception")
                                 closeOnce("exception", t)
                             }
                         }
@@ -2373,6 +2250,9 @@ class LiteRtRepository(
                          * bounded cancellation fallback calls closeOnce().
                          */
                         completion.await()
+                    } finally {
+                        deadlineLease.get()?.let { lifecycle.finishDeadline(it) }
+                        applicationPermit.release()
                     }
                 } catch (ce: CancellationException) {
                     if (!collectorClosed.get()) {
@@ -2394,10 +2274,22 @@ class LiteRtRepository(
                 } finally {
                     gateActive.set(false)
                     inferenceStarted.set(false)
-                    cancelGraceHook.set(null)
+                    abnormalCompletionHook.set(null)
                 }
             }
 
+            val recoveryJob = applicationControlScope.launch {
+                val error = lifecycle.restartRequired.filterNotNull().first()
+                // Quarantine is already published. Release application admission even if a
+                // native cleanup owner or setup coroutine cannot unwind yet.
+                deadlineLease.get()?.let { lifecycle.finishDeadline(it) }
+                applicationPermit.release()
+                internalClose.set(true)
+                out.close(error)
+                driverJob.cancel(CancellationException("Native runtime quarantined", error))
+            }
+
+            driverJob.invokeOnCompletion { recoveryJob.cancel() }
             awaitClose {
                 /**
                  * Driver-initiated response close (normal logical completion or
@@ -2438,8 +2330,8 @@ class LiteRtRepository(
                      */
                     inferenceStarted.get() -> {
                         issueBackendCancel("collector-cancelled")
-                        markForceReinit("collector-cancelled")
-                        cancelGraceHook.get()?.invoke(
+                        quarantineUncertainRuntime("collector-cancelled")
+                        abnormalCompletionHook.get()?.invoke(
                             "collector-cancelled",
                             null
                         )
@@ -2456,7 +2348,7 @@ class LiteRtRepository(
                      * another thread; the driver checks collectorClosed before inference.
                      */
                     else -> {
-                        markForceReinit("collector-cancelled-during-setup")
+                        quarantineCurrentRequest(CancellationException("Collector cancelled during native setup."))
 
                         RuntimeLogStore.w(
                             TAG,

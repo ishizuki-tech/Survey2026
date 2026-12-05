@@ -38,6 +38,7 @@ internal interface SurveyFinalizationOperations {
     fun reserveCanonicalSurveyRoute(surveyId: String): Boolean
     fun hasCanonicalSurveyRoute(surveyId: String): Boolean
     fun stageSurveyJson(snapshot: SurveyFinalizationSnapshot, tag: DeviceUploadTag, stamp: String): File
+    fun matchesRestartSnapshot(file: File, snapshot: SurveyFinalizationSnapshot, tag: DeviceUploadTag, stamp: String): Boolean = false
     fun reconcileSurveyJson(
         config: GitHubUploader.GitHubConfig,
         file: File,
@@ -74,12 +75,29 @@ class SurveyUploadFinalizer private constructor(
         exportedAtStamp: String,
     ): SurveyFinalizationResult = finalize(snapshot, config, deviceTag, exportedAtStamp, abandoned = false)
 
+    /** Restart may reuse an immutable export only when it contains the current accepted data. */
+    internal suspend fun finalizeForRestart(
+        snapshot: SurveyFinalizationSnapshot,
+        config: GitHubUploader.GitHubConfig?,
+        deviceTag: DeviceUploadTag,
+        exportedAtStamp: String,
+    ): SurveyFinalizationResult = finalize(snapshot, config, deviceTag, exportedAtStamp,
+        abandoned = false, requireCurrentSnapshot = true)
+
+    private fun verifyRestartSnapshot(file: File, snapshot: SurveyFinalizationSnapshot,
+                                      tag: DeviceUploadTag, stamp: String): Boolean {
+        if (!SurveyRecordingGate.beginFinalization(snapshot.surveyId)) return false
+        return try { operations.matchesRestartSnapshot(file, snapshot, tag, stamp) }
+        finally { SurveyRecordingGate.endFinalization(snapshot.surveyId) }
+    }
+
     private suspend fun finalize(
         snapshot: SurveyFinalizationSnapshot,
         config: GitHubUploader.GitHubConfig?,
         deviceTag: DeviceUploadTag,
         exportedAtStamp: String,
         abandoned: Boolean,
+        requireCurrentSnapshot: Boolean = false,
     ): SurveyFinalizationResult {
         val surveyId = snapshot.surveyId.trim()
         if (!operations.acceptsSurveyId(surveyId)) return SurveyFinalizationResult.Failure("Survey ID is invalid.")
@@ -87,12 +105,20 @@ class SurveyUploadFinalizer private constructor(
             var staged = false
             try {
                 if (operations.isUploaded(surveyId)) {
+                    if (requireCurrentSnapshot) {
+                        val saved = operations.findPendingSurveyFile(surveyId)
+                        if (saved == null || !verifyRestartSnapshot(saved, snapshot, deviceTag, exportedAtStamp)) {
+                            return@withLock SurveyFinalizationResult.Failure("Current survey data could not be verified against the saved export. Your answers have been kept.")
+                        }
+                    }
                     return@withLock SurveyFinalizationResult.AlreadyUploaded
                 }
                 val existing = operations.findPendingSurveyFile(surveyId)
                 staged = existing != null
                 if (existing != null && !operations.hasCanonicalSurveyRoute(surveyId)) {
                     // An upgraded process must not relabel a historical staged artifact.
+                    if (requireCurrentSnapshot) return@withLock SurveyFinalizationResult.Failure(
+                        "The existing export has no verified survey route. Your answers have been kept.", staged = true)
                     return@withLock SurveyFinalizationResult.StagedPending(existing, reused = true)
                 }
                 val pending = existing ?: run {
@@ -109,6 +135,19 @@ class SurveyUploadFinalizer private constructor(
                     }
                 }
                 staged = true
+                if (requireCurrentSnapshot) {
+                    if (!SurveyRecordingGate.beginFinalization(surveyId)) {
+                        return@withLock SurveyFinalizationResult.Failure("Wait for the recording to finish saving, then retry.", staged = true)
+                    }
+                    try {
+                        if (!operations.matchesRestartSnapshot(pending, snapshot, deviceTag, exportedAtStamp)) {
+                            return@withLock SurveyFinalizationResult.Failure(
+                                "The saved export differs from the current survey. Your answers have been kept; restart is blocked.", staged = true)
+                        }
+                    } finally {
+                        SurveyRecordingGate.endFinalization(surveyId)
+                    }
+                }
                 if (existing == null && !abandoned) {
                     SurveyTraceRegistry.finalizeAsync(surveyId)
                     WhisperTraceRegistry.finalizeAsync(surveyId)
@@ -239,22 +278,29 @@ private class AndroidSurveyFinalizationOperations(context: Context) : SurveyFina
             V2ArtifactStore.surveyKey(paths.surveyUuid), V2ArtifactStore.Kind.SURVEY,
             paths.surveyUuid, V2ArtifactStore.profile, paths.surveyJson(),
         ) { output ->
-            val recordings = try {
-                SurveyRecordings(artifacts).inventory(paths, V2ArtifactStore.profile).also { inventory ->
-                    val files = inventory.associateBy { it.file }
-                    check(snapshot.audioRefs.all { ref ->
-                        files[ref.fileName]?.identity?.prompt?.questionId == ref.questionId
-                    })
-                }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (failure: Exception) {
-                throw IllegalStateException("Recording data could not be verified. The survey has been kept for retry.", failure)
-            }
-            val json = SurveyExportJsonBuilder.build(snapshot, stamp, recordings)
-            output.write(json.toByteArray(Charsets.UTF_8))
+            output.write(snapshotJson(snapshot, tag, stamp).toByteArray(Charsets.UTF_8))
         }.payload
     }
+
+    private fun snapshotJson(snapshot: SurveyFinalizationSnapshot, tag: DeviceUploadTag, stamp: String): String {
+        val paths = artifacts.paths(appContext, snapshot.surveyId, tag)
+        val recordings = try {
+            SurveyRecordings(artifacts).inventory(paths, V2ArtifactStore.profile).also { inventory ->
+                val files = inventory.associateBy { it.file }
+                check(snapshot.audioRefs.all { ref ->
+                    files[ref.fileName]?.identity?.prompt?.questionId == ref.questionId
+                })
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            throw IllegalStateException("Recording data could not be verified. The survey has been kept for retry.", failure)
+        }
+        return SurveyExportJsonBuilder.build(snapshot, stamp, recordings)
+    }
+
+    override fun matchesRestartSnapshot(file: File, snapshot: SurveyFinalizationSnapshot, tag: DeviceUploadTag, stamp: String): Boolean =
+        sameRestartSnapshot(snapshotJson(snapshot, tag, stamp), file.readText())
 
     override fun reconcileSurveyJson(
         config: GitHubUploader.GitHubConfig,
@@ -304,4 +350,13 @@ private class AndroidSurveyFinalizationOperations(context: Context) : SurveyFina
         config: GitHubUploader.GitHubConfig,
         surveyId: String
     ) = Unit
+}
+
+/** Only export bookkeeping may differ; accepted answers, metadata and recording inventory must match. */
+internal fun sameRestartSnapshot(expected: String, saved: String): Boolean {
+    fun content(json: String): kotlinx.serialization.json.JsonObject {
+        val root = kotlinx.serialization.json.Json.parseToJsonElement(json) as kotlinx.serialization.json.JsonObject
+        return kotlinx.serialization.json.JsonObject(root.filterKeys { it !in setOf("exported_at", "build", "status") })
+    }
+    return content(expected) == content(saved)
 }
