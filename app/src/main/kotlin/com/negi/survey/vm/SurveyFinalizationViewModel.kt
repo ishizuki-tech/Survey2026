@@ -38,6 +38,19 @@ class SurveyFinalizationViewModel(app: Application) : AndroidViewModel(app) {
     private val finalizer = SurveyUploadFinalizer(app.applicationContext)
     private val _state = MutableStateFlow<SurveyFinalizationState>(SurveyFinalizationState.Idle)
     val state: StateFlow<SurveyFinalizationState> = _state.asStateFlow()
+    internal val restartRecovery = SurveyRestartRecovery()
+
+    /** Keeps the current survey and its recording references alive until durable staging succeeds. */
+    internal fun saveAndRestart(snapshot: SurveyFinalizationSnapshot, config: GitHubUploader.GitHubConfig?,
+                                tag: DeviceUploadTag, stamp: String, restart: () -> Unit) {
+        if (restartRecovery.state.value.saving) return
+        viewModelScope.launch {
+            restartRecovery.saveBeforeRestart(
+                save = { withContext(Dispatchers.IO) { finalizer.finalizeForRestart(snapshot, config, tag, stamp) } },
+                restart = restart,
+            )
+        }
+    }
 
     // Once staging succeeds, retries must keep the snapshot and timestamp of the immutable export.
     private var stagedExit: Pair<SurveyFinalizationSnapshot, String>? = null

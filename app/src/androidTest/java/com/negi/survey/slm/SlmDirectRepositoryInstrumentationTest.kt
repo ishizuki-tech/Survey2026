@@ -52,7 +52,7 @@ import org.junit.runner.RunWith
  * - [LiteRtRepository.request] returns a cold streaming Flow.
  * - Collection starts inference.
  * - Normal collection completes only after repository-side termination handling.
- * - Cancelling the collector must not poison the next request.
+ * - Cancelling active inference quarantines the runtime and rejects the next request.
  * - Process-wide inference serialization is owned by [LiteRtRepository].
  *
  * We intentionally do NOT test:
@@ -353,7 +353,7 @@ class SlmDirectRepositoryInstrumentationTest {
             .trim()
 
     /**
-     * Read the first non-blank streaming chunk.
+     * Capture the first non-blank chunk while collecting through healthy managed completion.
      *
      * Using a non-blank predicate avoids treating a terminal empty callback as
      * evidence that generation produced useful output.
@@ -361,11 +361,10 @@ class SlmDirectRepositoryInstrumentationTest {
     private suspend fun firstNonBlank(
         prompt: String,
     ): String {
-        return repo
-            .request(prompt)
-            .first {
-                it.isNotBlank()
-            }
+        var first = ""
+        repo.request(prompt).collect { if (first.isEmpty() && it.isNotBlank()) first = it }
+        check(first.isNotBlank()) { "No non-blank output before managed completion." }
+        return first
     }
 
     // =====================================================================
@@ -419,42 +418,25 @@ class SlmDirectRepositoryInstrumentationTest {
      * made the backend usable again.
      */
     @Test
-    fun request_cancel_allows_next_request() =
-        runBlocking {
-            withTimeout(TEST_TIMEOUT_MS) {
-                val first =
-                    firstNonBlank(
-                        "Return a short JSON object with one field."
-                    )
-
-                Logx.i(
-                    TAG,
-                    "FIRST REQUEST firstChunk.len=${first.length}"
-                )
-
-                /**
-                 * Give awaitClose/cancel signaling a tiny scheduling window.
-                 * Correctness does not depend on this delay because the next
-                 * request still has to pass the repository's process-wide gate.
-                 */
-                delay(CANCEL_SETTLE_MS)
-
-                val second =
-                    firstNonBlank(
-                        "Return the word READY and nothing else."
-                    )
-
-                Logx.i(
-                    TAG,
-                    "SECOND REQUEST firstChunk.len=${second.length}"
-                )
-
-                assertTrue(
-                    "Second request should produce output after first() cancellation",
-                    second.isNotBlank(),
-                )
-            }
+    fun request_cancel_requires_restart_and_rejects_successor() = runBlocking {
+        val callbackEntered = CountDownLatch(1)
+        val releaseCallback = CountDownLatch(1)
+        LiteRtLM.runControlTestHooks = LiteRtLM.RunControlTestHooks(beforeFirstNativeMessage = {
+            callbackEntered.countDown()
+            check(releaseCallback.await(TEST_TIMEOUT_MS, TimeUnit.MILLISECONDS))
+        })
+        try {
+            val collector = launch(Dispatchers.Default) { repo.request("Return a short answer.").collect {} }
+            assertTrue(callbackEntered.await(TEST_TIMEOUT_MS, TimeUnit.MILLISECONDS))
+            collector.cancelAndJoin()
+            withTimeout(TEST_TIMEOUT_MS) { processNativeLifecycle.restartRequired.first { it != null } }
+            assertTrue(runCatching { repo.request("rejected successor").collect {} }
+                .exceptionOrNull() is NativeRuntimePoisonedException)
+        } finally {
+            releaseCallback.countDown()
+            LiteRtLM.runControlTestHooks = null
         }
+    }
 
     /**
      * Empty prompt:
@@ -504,7 +486,7 @@ class SlmDirectRepositoryInstrumentationTest {
     /**
      * Sequential use:
      *
-     * R1 is cancelled by first(), then R2 starts. R2 must still return output.
+     * R1 completes normally, then R2 starts. R2 must still return output.
      * This validates the intended no-concurrent-use behavior without relying on
      * the obsolete Model.instance / isBusy test hooks.
      */

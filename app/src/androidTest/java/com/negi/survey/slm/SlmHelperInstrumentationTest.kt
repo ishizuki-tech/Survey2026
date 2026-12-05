@@ -25,6 +25,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
@@ -621,73 +622,37 @@ class SlmHelperInstrumentationTest {
      * Start inference, optionally wait for the first partial, cancel, and then
      * wait for native cleanup.
      */
-    private fun cancelRunAndAwaitNativeCleanup(
-        prompt: String,
-        waitForFirstPartial: Boolean,
-    ) {
-        val firstPartialLatch =
-            CountDownLatch(1)
-
-        val nativeCleanLatch =
-            CountDownLatch(1)
-
-        val errorRef =
-            AtomicReference<String?>(null)
-
-        SLM.runInference(
-            model = model,
-            input = prompt,
-            resultListener = { delta, _ ->
-                if (delta.isNotEmpty()) {
-                    firstPartialLatch.countDown()
-                }
+    private fun cancelRunAndRequireRestart(prompt: String, waitForNativeCallback: Boolean) = runBlocking {
+        val callbackEntered = CountDownLatch(1)
+        val releaseCallback = CountDownLatch(1)
+        val releaseStart = CountDownLatch(1)
+        val generation = checkNotNull(SLM.currentGenerationLease(model))
+        if (waitForNativeCallback) LiteRtLM.runControlTestHooks = LiteRtLM.RunControlTestHooks(
+            beforeFirstNativeMessage = {
+                callbackEntered.countDown()
+                check(releaseCallback.await(GENERATION_TIMEOUT_MS, TimeUnit.MILLISECONDS))
             },
-            cleanUpListener = {
-                nativeCleanLatch.countDown()
-            },
-            onError = { message ->
-                errorRef.compareAndSet(
-                    null,
-                    message,
-                )
-            },
-            images = emptyList(),
-            audioClips = emptyList(),
         )
-
-        if (waitForFirstPartial) {
-            firstPartialLatch.await(
-                FIRST_PARTIAL_WAIT_MS,
-                TimeUnit.MILLISECONDS,
-            )
+        try {
+            val run = startObservedRun(prompt, releaseRunStart = if (waitForNativeCallback) null else releaseStart)
+            assertTrue(run.started.await(GENERATION_TIMEOUT_MS, TimeUnit.MILLISECONDS))
+            if (waitForNativeCallback) assertTrue(callbackEntered.await(GENERATION_TIMEOUT_MS, TimeUnit.MILLISECONDS))
+            SLM.cancel(model, run.runId.get())
+            withTimeout(CANCEL_TIMEOUT_MS) {
+                processNativeLifecycle.restartRequired.first { it != null }
+            }
+            releaseStart.countDown()
+            assertTrue(run.logicalDone.await(CANCEL_TIMEOUT_MS, TimeUnit.MILLISECONDS))
+            assertTrue(run.error.get()?.contains(NATIVE_RUNTIME_POISON_MESSAGE) == true)
+            assertEquals("Quarantine must not report managed cleanup", 1L, run.nativeClean.count)
+            assertTrue(SLM.currentGenerationLease(model)?.sameGeneration(generation) == true)
+            assertTrue(runCatching { SLM.runInference(model, "rejected successor", { _, _ -> }, {}) }
+                .exceptionOrNull() is NativeRuntimePoisonedException)
+        } finally {
+            releaseStart.countDown()
+            releaseCallback.countDown()
+            LiteRtLM.runControlTestHooks = null
         }
-
-        val cancelAt =
-            SystemClock.elapsedRealtime()
-
-        SLM.cancel(model)
-
-        val cleaned =
-            nativeCleanLatch.await(
-                CANCEL_TIMEOUT_MS,
-                TimeUnit.MILLISECONDS,
-            )
-
-        val elapsed =
-            SystemClock.elapsedRealtime() -
-                    cancelAt
-
-        Log.i(
-            TAG,
-            "cancel -> native cleanup elapsed=${elapsed}ms " +
-                    "firstPartial=${firstPartialLatch.count == 0L} " +
-                    "error=${errorRef.get()}"
-        )
-
-        assertTrue(
-            "native cleanup was not observed after cancel within ${CANCEL_TIMEOUT_MS}ms",
-            cleaned,
-        )
     }
 
     private fun longPrompt(): String =
@@ -726,22 +691,8 @@ class SlmHelperInstrumentationTest {
     }
 
     @Test
-    fun cancel_stops_generation_and_allows_next() {
-        cancelRunAndAwaitNativeCleanup(
-            prompt = longPrompt(),
-            waitForFirstPartial = true,
-        )
-
-        val next =
-            ask(
-                prompt = "Confirm you can respond after a cancel.",
-                logPrefix = "[post-cancel] ",
-            )
-
-        assertTrue(
-            "output after cancel should not be blank",
-            next.isNotBlank(),
-        )
+    fun cancel_during_native_callback_requires_restart_without_cleanup() {
+        cancelRunAndRequireRestart(longPrompt(), waitForNativeCallback = true)
     }
 
     @Test
@@ -806,90 +757,6 @@ class SlmHelperInstrumentationTest {
                 } finally {
                     releaseFirstRunStart.countDown()
                     releaseCancel.complete(Unit)
-                    LiteRtLM.runControlTestHooks = null
-                }
-            }
-        }
-
-    @Test
-    fun stale_hard_close_does_not_close_newer_run(): Unit =
-        runBlocking {
-            withTimeout(GENERATION_TIMEOUT_MS) {
-                val hardClosePaused = CompletableDeferred<Unit>()
-                val releaseHardClose = CompletableDeferred<Unit>()
-                val secondHardClosePaused = CompletableDeferred<Unit>()
-                val releaseSecondHardClose = CompletableDeferred<Unit>()
-
-                try {
-                    val firstRunId = AtomicLong(0L)
-                    val secondRunId = AtomicLong(0L)
-
-                    LiteRtLM.runControlTestHooks =
-                        LiteRtLM.RunControlTestHooks(
-                            armHardCloseOnRunStart = { runId ->
-                                when {
-                                    firstRunId.compareAndSet(0L, runId) -> true
-                                    secondRunId.compareAndSet(0L, runId) -> true
-                                    else -> false
-                                }
-                            },
-                            awaitHardCloseAction = { expectedRunId ->
-                                when (expectedRunId) {
-                                    firstRunId.get() -> {
-                                        hardClosePaused.complete(Unit)
-                                        releaseHardClose.await()
-                                    }
-
-                                    secondRunId.get() -> {
-                                        secondHardClosePaused.complete(Unit)
-                                        releaseSecondHardClose.await()
-                                    }
-                                }
-                            },
-                        )
-
-                    val first =
-                        startObservedRun(
-                            "R1 watchdog: answer ONE briefly.",
-                        )
-                    assertTrue(
-                        "R1 did not publish its run ID",
-                        first.started.await(GENERATION_TIMEOUT_MS, TimeUnit.MILLISECONDS),
-                    )
-                    assertTrue("R1 run ID must be positive", firstRunId.get() > 0L)
-
-                    hardClosePaused.await()
-                    assertObservedRunCompleted("R1 watchdog owner", first)
-
-                    SLM.resetConversationAndWait(
-                        model = model,
-                        supportImage = false,
-                        supportAudio = false,
-                    )
-
-                    val second = startObservedRun("R2 watchdog: answer TWO briefly.")
-                    assertTrue(
-                        "R2 did not publish its run ID",
-                        second.started.await(GENERATION_TIMEOUT_MS, TimeUnit.MILLISECONDS),
-                    )
-                    assertTrue(
-                        "R2 must have a different run ID",
-                        second.runId.get() != firstRunId.get(),
-                    )
-                    assertEquals(
-                        "R2 watchdog must own R2's run ID",
-                        second.runId.get(),
-                        secondRunId.get(),
-                    )
-
-                    secondHardClosePaused.await()
-
-                    releaseHardClose.complete(Unit)
-                    assertObservedRunCompleted("R2 watchdog successor", second)
-                    releaseSecondHardClose.complete(Unit)
-                } finally {
-                    releaseHardClose.complete(Unit)
-                    releaseSecondHardClose.complete(Unit)
                     LiteRtLM.runControlTestHooks = null
                 }
             }
@@ -995,95 +862,6 @@ class SlmHelperInstrumentationTest {
                 }
             }
         }
-
-    @Test
-    fun force_cleanup_joins_hard_close_flight_after_instance_removal() {
-        val releaseNativeClose = CompletableDeferred<Unit>()
-        val nativeCloseEntered = CompletableDeferred<Unit>()
-        val cleanupJoined = CompletableDeferred<Unit>()
-        val hardCloseClaimed = CountDownLatch(1)
-
-        try {
-            runBlocking {
-                withTimeout(GENERATION_TIMEOUT_MS) {
-                    LiteRtLM.nativeLifecycleTestHooks =
-                        LiteRtLM.NativeLifecycleTestHooks(
-                            beforeNativeClose = { label ->
-                                if (label == "hardClose-conversation") {
-                                    nativeCloseEntered.complete(Unit)
-                                    releaseNativeClose.await()
-                                }
-                            },
-                            onCleanupJoin = { _, _ ->
-                                cleanupJoined.complete(Unit)
-                            },
-                        )
-                    LiteRtLM.runControlTestHooks =
-                        LiteRtLM.RunControlTestHooks(
-                            armHardCloseOnRunStart = { true },
-                            awaitHardCloseAction = {},
-                            beforeTerminalClaim = {
-                                check(
-                                    hardCloseClaimed.await(
-                                        GENERATION_TIMEOUT_MS,
-                                        TimeUnit.MILLISECONDS,
-                                    )
-                                )
-                            },
-                            afterHardCloseTerminalClaim = {
-                                hardCloseClaimed.countDown()
-                            },
-                        )
-
-                    val run = startObservedRun(longPrompt())
-                    assertTrue(
-                        "Hard-close run did not publish its run ID",
-                        run.started.await(GENERATION_TIMEOUT_MS, TimeUnit.MILLISECONDS),
-                    )
-                    nativeCloseEntered.await()
-                    assertEquals(
-                        "Native cleanup hook must wait for terminal teardown",
-                        1L,
-                        run.nativeClean.count,
-                    )
-
-                    val cleanup =
-                        async {
-                            runCatching {
-                                SLM.forceCleanUpAndWait(model)
-                            }
-                        }
-                    cleanupJoined.await()
-                    assertFalse(
-                        "forceCleanUpAndWait must not report success while close is blocked",
-                        cleanup.isCompleted,
-                    )
-                    assertEquals(
-                        "Native cleanup hook must remain blocked with native close",
-                        1L,
-                        run.nativeClean.count,
-                    )
-
-                    releaseNativeClose.complete(Unit)
-                    val cleanupResult = cleanup.await()
-                    assertTrue(
-                        "forceCleanUpAndWait should succeed after confirmed close",
-                        cleanupResult.isSuccess,
-                    )
-                    assertTrue(
-                        "Hard-close native cleanup hook did not fire after teardown",
-                        run.nativeClean.await(NATIVE_CLEANUP_TIMEOUT_MS, TimeUnit.MILLISECONDS),
-                    )
-                }
-            }
-        } finally {
-            releaseNativeClose.complete(Unit)
-            hardCloseClaimed.countDown()
-            LiteRtLM.runControlTestHooks = null
-            LiteRtLM.nativeLifecycleTestHooks = null
-            initializeModelBlocking(model)
-        }
-    }
 
     @Test
     fun warm_initialize_revalidates_active_before_teardown() =
@@ -1249,7 +1027,6 @@ class SlmHelperInstrumentationTest {
                     assertTrue(SLM.currentGenerationLease(model)?.sameGeneration(leaseB) == true)
 
                     releaseBFirstNativeMessage.countDown()
-                    SLM.cancel(model)
                     assertObservedRunCompleted("replacement B", run)
                 } finally {
                     resumeStaleClose.complete(Unit)
@@ -1339,7 +1116,6 @@ class SlmHelperInstrumentationTest {
                     assertTrue(SLM.currentGenerationLease(model)?.sameGeneration(leaseG) == true)
 
                     releaseBFirstNativeMessage.countDown()
-                    SLM.cancel(model)
                     assertObservedRunCompleted("warm adopter B", run)
                 } finally {
                     releasePublication.complete(Unit)
@@ -1423,22 +1199,8 @@ class SlmHelperInstrumentationTest {
     }
 
     @Test
-    fun cancel_before_first_partial() {
-        cancelRunAndAwaitNativeCleanup(
-            prompt = longPrompt(),
-            waitForFirstPartial = false,
-        )
-
-        val next =
-            ask(
-                prompt = "Ping after immediate cancel.",
-                logPrefix = "[after-immediate-cancel] ",
-            )
-
-        assertTrue(
-            "model should remain usable after immediate cancel",
-            next.isNotBlank(),
-        )
+    fun cancel_before_dispatch_requires_restart_without_successor() {
+        cancelRunAndRequireRestart(longPrompt(), waitForNativeCallback = false)
     }
 
     @Test
