@@ -87,6 +87,26 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
         if (!strictRuntime) return repo
         val catalogs = config.graph.nodes.associate { node -> node.id to node.requiredComponentCatalog.map { it.id } }
         return object : Repository by repo {
+            override suspend fun warmUp() {
+                if (strictSession.budgeted) strictSession.checked("unsupported warm-up") {
+                    error("Warm-up is outside the strict request budget")
+                }
+                repo.warmUp()
+            }
+
+            override suspend fun request(
+                prompt: String, traceContext: RepositoryTraceContext?, samplingProfile: SamplingProfile?,
+                evalFormat: com.negi.survey.slm.ExperimentalEvalFormat?,
+            ): Flow<String> {
+                if (!strictSession.budgeted) return repo.request(prompt, traceContext, samplingProfile, evalFormat)
+                // Explicit format requests are not part of this fixture runner's budget adapter.
+                return flow {
+                    strictSession.checked("unsupported explicit-format request") {
+                        error("Explicit-format overload is outside the strict budget adapter")
+                    }
+                }
+            }
+
             override suspend fun request(prompt: String, traceContext: RepositoryTraceContext?): Flow<String> =
                 request(prompt, traceContext, null)
 
@@ -94,6 +114,11 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
                 prompt: String, traceContext: RepositoryTraceContext?, samplingProfile: SamplingProfile?,
             ): Flow<String> = flow {
                 strictSession.checked("request phase=${traceContext?.phase} temperature=${samplingProfile?.temperature ?: model.getFloatConfigValue(ConfigKey.TEMPERATURE, -1f)}") {
+                    val ticket = strictSession.reserveRequest(
+                        InstrumentationRegistry.getArguments().getString("RESULT_RUN_ID"),
+                        traceContext?.phase?.name,
+                        samplingProfile?.temperature ?: model.getFloatConfigValue(ConfigKey.TEMPERATURE, -1f),
+                    )
                     val generation = checkNotNull(LiteRtLM.generationAtSessionSafepoint(model))
                     val terminal = CompletableDeferred<RepositoryTraceEvent.Finished>()
                     val trace = RepositoryTraceContext(
@@ -110,7 +135,7 @@ class RealLiteRtAiFollowupFlowInstrumentationTest : AiViewModelSurveyBase() {
                     repo.request(prompt, trace, samplingProfile, format).collect { emit(it) }
                     // Flow completion is logical; the existing Finished event follows native repair.
                     val finished = withTimeout(60_000L) { terminal.await() }
-                    strictSession.confirmTerminal(finished.terminalStatus, finished.error) {
+                    strictSession.confirmTerminal(finished.terminalStatus, finished.error, ticket) {
                         val current = checkNotNull(LiteRtLM.generationAtSessionSafepoint(model))
                         check(current.runtimeIdentity === generation.runtimeIdentity) {
                             "Unexpected Engine replacement during strict inference"

@@ -1,0 +1,86 @@
+{
+  "version": 2,
+  "run_id": "issue100-A0-A2-illustration",
+  "serial": "ILLUSTRATIVE_SERIAL",
+  "approved": false,
+  "package": "com.negi.survey.local.issue98",
+  "artifacts": {
+    "model": {
+      "path": "files/models/illustrative.litertlm",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "arms": [
+    {
+      "name": "A0",
+      "eval_temperature": 1.0,
+      "followup_temperature": 1.0,
+      "fixtures": {
+        "PARTIAL": 2,
+        "UNHELPFUL": 2,
+        "COMPLETE": 1
+      },
+      "artifacts": {
+        "apk": {
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "test_apk": {
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "config": {
+          "path": "assets/illustrative_A0.yaml",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "fixture_order": [
+        "PARTIAL",
+        "PARTIAL",
+        "UNHELPFUL",
+        "UNHELPFUL",
+        "COMPLETE"
+      ]
+    },
+    {
+      "name": "A2",
+      "eval_temperature": 1.0,
+      "followup_temperature": 0.3,
+      "fixtures": {
+        "PARTIAL": 2,
+        "UNHELPFUL": 2,
+        "COMPLETE": 1
+      },
+      "artifacts": {
+        "apk": {
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "test_apk": {
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "config": {
+          "path": "assets/illustrative_A2.yaml",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "fixture_order": [
+        "PARTIAL",
+        "PARTIAL",
+        "UNHELPFUL",
+        "UNHELPFUL",
+        "COMPLETE"
+      ]
+    }
+  ],
+  "budget": {
+    "eval": 10,
+    "followup": 8
+  },
+  "timeout_seconds": 900,
+  "retries": 0,
+  "expected_source_commit": "a6fb10ef59a10eb739bec5e4b35c26f06938844b",
+  "device_authorization": {
+    "dedicated_device": false,
+    "serial": "ILLUSTRATIVE_SERIAL",
+    "device_id": "ILLUSTRATIVE_DEVICE_ID",
+    "mode": "bootstrap"
+  }
+}
