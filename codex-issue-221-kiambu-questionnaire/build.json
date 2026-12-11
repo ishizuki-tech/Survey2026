@@ -1,12 +1,12 @@
 {
   "original_branch": "codex/issue-221-kiambu-questionnaire",
   "branch_slug": "codex-issue-221-kiambu-questionnaire",
-  "commit_sha": "d15934e34a1043be365ec3cb3ff8e379ef07868f",
-  "short_sha": "d15934e",
-  "apk_name": "Survey2026-codex-issue-221-kiambu-questionnaire-d15934e.apk",
-  "apk_sha256": "781f6c308760f088f3025f37011f3bbf6aaa8d0c5750ce6cc551bbde6d07b992",
-  "apk_download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/branch-preview-codex-issue-221-kiambu-questionnaire-d15934e-run-250/Survey2026-codex-issue-221-kiambu-questionnaire-d15934e.apk",
+  "commit_sha": "e6556eb3f8e8849db0a7dd3a8f17704856630cab",
+  "short_sha": "e6556eb",
+  "apk_name": "Survey2026-codex-issue-221-kiambu-questionnaire-e6556eb.apk",
+  "apk_sha256": "1ad2102ed3dbbcf1d9e10e894fb33bdc34d3e95d806e5ad5df556d283dbcd12e",
+  "apk_download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/branch-preview-codex-issue-221-kiambu-questionnaire-e6556eb-run-252/Survey2026-codex-issue-221-kiambu-questionnaire-e6556eb.apk",
   "page_url": "https://ishizuki-tech.github.io/Survey2026/codex-issue-221-kiambu-questionnaire/",
-  "run_url": "https://github.com/ishizuki-tech/Survey2026/actions/runs/48688096258",
-  "generated_utc": "2026-12-11T01:17:35Z"
+  "run_url": "https://github.com/ishizuki-tech/Survey2026/actions/runs/48843888056",
+  "generated_utc": "2026-12-11T18:15:25Z"
 }
