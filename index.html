@@ -8,30 +8,30 @@
   <script id="release-metadata" type="application/json">{
   "repository": "ishizuki-tech/Survey2026",
   "stable_tag": "",
-  "source_commit_sha": "9245273b70b9b90574f1dde84ecbe261efae7e8f",
-  "release_tag": "build-200-9245273",
+  "source_commit_sha": "0a4360ce3c26c90233812168e7e149383419b565",
+  "release_tag": "build-201-0a4360c",
   "branch": "main",
-  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-200-9245273",
-  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/Survey2026-9245273-release.apk",
+  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-201-0a4360c",
+  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-201-0a4360c/Survey2026-0a4360c-release.apk",
   "config_files": {
     "english": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/9245273b70b9b90574f1dde84ecbe261efae7e8f/app/src/main/assets/survey_config10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/survey_config10.yaml",
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/0a4360ce3c26c90233812168e7e149383419b565/app/src/main/assets/survey_config10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-201-0a4360c/survey_config10.yaml",
       "sha256": "7bea43656f26016796dd4dde129f24e7c89aaa443c18e624a59e8d49fba12098"
     },
     "swahili": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/9245273b70b9b90574f1dde84ecbe261efae7e8f/app/src/main/assets/survey_config_sw_10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/survey_config_sw_10.yaml",
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/0a4360ce3c26c90233812168e7e149383419b565/app/src/main/assets/survey_config_sw_10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-201-0a4360c/survey_config_sw_10.yaml",
       "sha256": "7e38e70934ed64e4a449f19fe804d3335eb6801c18c84e5f055df70753251763"
     }
   },
-  "apk_name": "Survey2026-9245273-release.apk",
-  "apk_sha256": "9820e0dc4dab1b90b366d4bf23fcc45799f2dba2d316fe61de5366d84f099d2d",
+  "apk_name": "Survey2026-0a4360c-release.apk",
+  "apk_sha256": "7b50e1d100bb9625bce91953cf8e7706a914b3e9845122f7e96a30bd11c86307",
   "signing_cert_sha256": "d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea",
-  "short_sha": "9245273",
-  "run_id": "48846795071",
-  "run_number": "200",
-  "generated_utc": "2026-12-11T18:33:36Z",
+  "short_sha": "0a4360c",
+  "run_id": "48892129250",
+  "run_number": "201",
+  "generated_utc": "2026-12-11T22:59:02Z",
   "deployment_status": "Field validated",
   "verified_device": {
     "model": "Samsung SM-S731U",
@@ -80,121 +80,91 @@
         <h2>Build provenance</h2>
         
         <p>
-        <strong>Source:</strong> <code>9245273b70b9b90574f1dde84ecbe261efae7e8f</code></p>
+        <strong>Source:</strong> <code>0a4360ce3c26c90233812168e7e149383419b565</code></p>
         <p><strong>Deployment status:</strong> <code>Field validated</code></p>
         <p><strong>Verified device:</strong> <code>Samsung SM-S731U, Android 16 (API 36)</code></p>
       </section>
-      <section class="config-files"><h2>What's New</h2><h3>Align Kiambu questionnaire with December 9, 2026 revision</h3><pre class="whats-new-body">## Summary
+      <section class="config-files"><h2>What's New</h2><h3>fix(survey): invalidate unreachable state after Q6 screening edits</h3><pre class="whats-new-body">## Summary
 
-Align Survey2026 with the December 9, 2026 Kiambu bilingual farmer questionnaire.
+Resolve the pre-existing Q6 screening data-integrity defect identified during Issue #221 acceptance.
 
 Related to #221.
 
 ## Changes
 
-- Update Q8 wording in English and Kiswahili.
-- Update English Q13 and Q15 wording.
-- Add optional Respondent Category selection for Farmer and Agrodealer.
-- Display interviewer-only guidance separately from spoken and assessment content.
-- Disable autoplay and manual replay for interviewer-only Q1/Q2 content.
-- Enable transcription-only voice input for Q4/Q5 using the existing Whisper infrastructure.
-- Improve introduction telephone-number speech markup in both languages.
-- Add focused configuration, JVM, and instrumentation regression coverage.
+- Keep conditional numeric answer edits as drafts until Next commits the answer.
+- Reuse existing durable branch transactions for numeric screening and localized refusal answers.
+- Invalidate unreachable downstream answers, follow-ups, AI outcomes, traces, and audio associations.
+- Preserve valid downstream data when screening eligibility remains unchanged.
+- Preserve nested inactive branch state, including previously invalidated Q14b state.
+- Reject stale asynchronous completions after branch invalidation and re-entry.
+- Preserve exact retry behavior after durable transaction failures.
 
 ## Preserved behavior
 
-- Existing EVAL and FOLLOWUP prompts.
-- Canonical component IDs and scoring.
-- Consent, Q6 screening, and Q14 branching.
+- Existing Q14a/Q14b branch invalidation.
+- Ordinary Q3 numeric input and navigation.
+- Approved bilingual questionnaire wording.
+- EVAL and FOLLOWUP prompts, scoring, and canonical component IDs.
+- Immutable finalized artifacts and audio-file ownership.
+- Existing upload and recovery contracts.
 - Session-level TTS disabling.
-- Existing upload and recovery behavior.
-- Whisper and LiteRT-LM dependency versions.
 
 ## Validation
 
-- 97 focused JVM tests passed.
-- Debug APK assembly passed.
-- Instrumentation test compilation passed.
-- `git diff --check` passed.
-- Full JVM suite: 760 of 761 tests passed.
-
-The remaining failure is:
-
-`ManagedNativeInferenceTest.settled_terminal_keeps_resource_ownership_while_completion_diagnostics_are_blocked`
-
-The exact failure was reproduced on both unchanged baseline `a6fb10ef` and the current implementation at the same synchronization assertion. The test and its owning lifecycle sources are unchanged.
-
-Classification: `BASELINE_FAILURE_REPRODUCED`.
-
-The underlying cause remains unresolved.
-
-## Integration baseline
-
-Implementation baseline: `a6fb10ef`.
-
-Main subsequently advanced to `bf91629c` through PR #222. Its eight changed files do not overlap this PR&#x27;s thirteen changed files.
-
-Integrated validation remains required.
-
-## Remaining acceptance items
-
-- Approved recorded introduction audio and playback requirements.
-- Audible telephone-number pronunciation verification.
-- Age-analysis ownership.
-- Downstream Respondent Category export compatibility.
-- Separate investigation of the pre-existing Q6 downstream invalidation issue.
-- Real-device questionnaire acceptance.
-
-Instrumentation tests were compiled but not executed. No real-device inference was performed.
-
-This PR delivers the currently implementable questionnaire requirements. Issue #221 should remain open until the remaining acceptance requirements are resolved.
-
-## Transcript admission safety
-
-Independent review identified a reachable timing window between Whisper transcription completion and answer admission.
-
-The implementation now retains uniquely owned pending transcript admission in SurveyViewModel before recording starts.
-
-Navigation, editing, and additional recording remain guarded until the transcript is accepted, rejected, or explicitly discarded.
-
-Answer publication precedes navigation unlock. Stale completions cannot release a newer recording&#x27;s admission guard.
-
-Additional validation:
-
-- 11 focused JVM tests passed.
-- Affected instrumentation tests compiled successfully.
-- Debug APK assembly passed.
+- Complete JVM suite: 804 passed, zero failures, errors, or skips.
+- Focused JVM subset: 89 passed.
+- Refreshed Q6 and recovery instrumentation: 3 passed on Pixel 9a.
+- Debug and instrumentation assembly passed.
 - `git diff --check` passed.
 
-Deterministic instrumentation coverage was added for the completion-before-admission timing window. Instrumentation execution and real-device acceptance remain outstanding.</pre></section>
-      <a class="download" href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/Survey2026-9245273-release.apk">Download APK</a>
+The original Q6 defect was reproduced in both languages before correction.
+
+An additional nested-branch ownership defect was reproduced during review and corrected.
+
+Earlier instrumentation results are retained as historical evidence; the refreshed tests cover the final affected implementation.
+
+## Scope
+
+Four modified Kotlin files: two production files and two test files.
+
+No questionnaire configuration, AI prompt, model, dependency, or release workflow changes.
+
+No production uploads or real-model inference were performed.
+
+## Remaining acceptance
+
+Signed-release field acceptance, audible TTS pronunciation, qualified bilingual review, and deployed downstream acceptance remain outstanding.
+
+Issue #221 should remain open until its remaining acceptance requirements are resolved.</pre></section>
+      <a class="download" href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-201-0a4360c/Survey2026-0a4360c-release.apk">Download APK</a>
       <p class="note">Direct GitHub Release asset. No ZIP extraction is required.</p>
       <section class="config-files">
         <h2>Config files included in this APK</h2>
         <p class="note">These config files were extracted from the exact APK build shown on this page.</p>
-        <p><strong>English — survey_config10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/9245273b70b9b90574f1dde84ecbe261efae7e8f/app/src/main/assets/survey_config10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/survey_config10.yaml">Download</a><br><code>SHA-256: 7bea43656f26016796dd4dde129f24e7c89aaa443c18e624a59e8d49fba12098</code></p>
-        <p><strong>Swahili — survey_config_sw_10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/9245273b70b9b90574f1dde84ecbe261efae7e8f/app/src/main/assets/survey_config_sw_10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/survey_config_sw_10.yaml">Download</a><br><code>SHA-256: 7e38e70934ed64e4a449f19fe804d3335eb6801c18c84e5f055df70753251763</code></p>
+        <p><strong>English — survey_config10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/0a4360ce3c26c90233812168e7e149383419b565/app/src/main/assets/survey_config10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-201-0a4360c/survey_config10.yaml">Download</a><br><code>SHA-256: 7bea43656f26016796dd4dde129f24e7c89aaa443c18e624a59e8d49fba12098</code></p>
+        <p><strong>Swahili — survey_config_sw_10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/0a4360ce3c26c90233812168e7e149383419b565/app/src/main/assets/survey_config_sw_10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-201-0a4360c/survey_config_sw_10.yaml">Download</a><br><code>SHA-256: 7e38e70934ed64e4a449f19fe804d3335eb6801c18c84e5f055df70753251763</code></p>
       </section>
       <div class="qr-panel">
-        <div class="qr-box"><img src="qr.png" alt="QR code that downloads the Survey2026 APK for build-200-9245273" width="300" height="300"></div>
-        <div><h2>Scan with Android</h2><p class="subtitle">This QR code downloads the APK for this build (build-200-9245273).</p><code>https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/Survey2026-9245273-release.apk</code></div>
+        <div class="qr-box"><img src="qr.png" alt="QR code that downloads the Survey2026 APK for build-201-0a4360c" width="300" height="300"></div>
+        <div><h2>Scan with Android</h2><p class="subtitle">This QR code downloads the APK for this build (build-201-0a4360c).</p><code>https://github.com/ishizuki-tech/Survey2026/releases/download/build-201-0a4360c/Survey2026-0a4360c-release.apk</code></div>
       </div>
       <div class="grid">
-        <div class="item"><span class="label">Release tag</span><code>build-200-9245273</code></div>
+        <div class="item"><span class="label">Release tag</span><code>build-201-0a4360c</code></div>
         <div class="item"><span class="label">Branch</span><code>main</code></div>
-        <div class="item"><span class="label">Commit SHA</span><code>9245273</code></div>
-        <div class="item"><span class="label">APK filename</span><code>Survey2026-9245273-release.apk</code></div>
-        <div class="item"><span class="label">Workflow run number</span><code>200</code></div>
-        <div class="item"><span class="label">APK SHA-256</span><code>9820e0dc4dab1b90b366d4bf23fcc45799f2dba2d316fe61de5366d84f099d2d</code></div>
+        <div class="item"><span class="label">Commit SHA</span><code>0a4360c</code></div>
+        <div class="item"><span class="label">APK filename</span><code>Survey2026-0a4360c-release.apk</code></div>
+        <div class="item"><span class="label">Workflow run number</span><code>201</code></div>
+        <div class="item"><span class="label">APK SHA-256</span><code>7b50e1d100bb9625bce91953cf8e7706a914b3e9845122f7e96a30bd11c86307</code></div>
         <div class="item"><span class="label">Signing certificate SHA-256</span><code>d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea</code></div>
-        <div class="item"><span class="label">Generated timestamp</span><code>2026-12-11T18:33:36Z</code></div>
+        <div class="item"><span class="label">Generated timestamp</span><code>2026-12-11T22:59:02Z</code></div>
       </div>
       <div class="links">
-        <a href="https://github.com/ishizuki-tech/Survey2026/releases/tag/build-200-9245273">GitHub Release</a>
-        <a href="https://github.com/ishizuki-tech/Survey2026/actions/runs/48846795071">GitHub Actions run</a>
+        <a href="https://github.com/ishizuki-tech/Survey2026/releases/tag/build-201-0a4360c">GitHub Release</a>
+        <a href="https://github.com/ishizuki-tech/Survey2026/actions/runs/48892129250">GitHub Actions run</a>
         <a href="https://github.com/ishizuki-tech/Survey2026">Repository</a>
       </div>
-      <footer>Survey2026 release metadata generated 2026-12-11T18:33:36Z.</footer>
+      <footer>Survey2026 release metadata generated 2026-12-11T22:59:02Z.</footer>
     </section>
   </main>
 </body>
