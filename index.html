@@ -8,30 +8,30 @@
   <script id="release-metadata" type="application/json">{
   "repository": "ishizuki-tech/Survey2026",
   "stable_tag": "",
-  "source_commit_sha": "a6fb10ef59a10eb739bec5e4b35c26f06938844b",
-  "release_tag": "build-198-a6fb10e",
+  "source_commit_sha": "9245273b70b9b90574f1dde84ecbe261efae7e8f",
+  "release_tag": "build-200-9245273",
   "branch": "main",
-  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-198-a6fb10e",
-  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-198-a6fb10e/Survey2026-a6fb10e-release.apk",
+  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-200-9245273",
+  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/Survey2026-9245273-release.apk",
   "config_files": {
     "english": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/a6fb10ef59a10eb739bec5e4b35c26f06938844b/app/src/main/assets/survey_config10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-198-a6fb10e/survey_config10.yaml",
-      "sha256": "9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2"
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/9245273b70b9b90574f1dde84ecbe261efae7e8f/app/src/main/assets/survey_config10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/survey_config10.yaml",
+      "sha256": "7bea43656f26016796dd4dde129f24e7c89aaa443c18e624a59e8d49fba12098"
     },
     "swahili": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/a6fb10ef59a10eb739bec5e4b35c26f06938844b/app/src/main/assets/survey_config_sw_10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-198-a6fb10e/survey_config_sw_10.yaml",
-      "sha256": "8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32"
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/9245273b70b9b90574f1dde84ecbe261efae7e8f/app/src/main/assets/survey_config_sw_10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/survey_config_sw_10.yaml",
+      "sha256": "7e38e70934ed64e4a449f19fe804d3335eb6801c18c84e5f055df70753251763"
     }
   },
-  "apk_name": "Survey2026-a6fb10e-release.apk",
-  "apk_sha256": "86472870936841bac67c4a7b7f74d457d0cad512f7fd624c74344dd8284648ed",
+  "apk_name": "Survey2026-9245273-release.apk",
+  "apk_sha256": "9820e0dc4dab1b90b366d4bf23fcc45799f2dba2d316fe61de5366d84f099d2d",
   "signing_cert_sha256": "d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea",
-  "short_sha": "a6fb10e",
-  "run_id": "47488861914",
-  "run_number": "198",
-  "generated_utc": "2026-12-05T06:35:20Z",
+  "short_sha": "9245273",
+  "run_id": "48846795071",
+  "run_number": "200",
+  "generated_utc": "2026-12-11T18:33:36Z",
   "deployment_status": "Field validated",
   "verified_device": {
     "model": "Samsung SM-S731U",
@@ -80,111 +80,121 @@
         <h2>Build provenance</h2>
         
         <p>
-        <strong>Source:</strong> <code>a6fb10ef59a10eb739bec5e4b35c26f06938844b</code></p>
+        <strong>Source:</strong> <code>9245273b70b9b90574f1dde84ecbe261efae7e8f</code></p>
         <p><strong>Deployment status:</strong> <code>Field validated</code></p>
         <p><strong>Verified device:</strong> <code>Samsung SM-S731U, Android 16 (API 36)</code></p>
       </section>
-      <section class="config-files"><h2>What's New</h2><h3>Guard LiteRT lifecycle ownership and save-before-restart recovery</h3><pre class="whats-new-body">## Behavior
-Blocked LiteRT dispatch or managed cleanup no longer prevents application deadlines from settling a request. Uncertain generations enter sticky process-level quarantine, retain their resources, and reject subsequent inference, initialization, warm-up and model switching. Healthy managed Conversation replacement remains available after successful dispatch return, normal terminal delivery and settled application callback/operation accounting.
+      <section class="config-files"><h2>What's New</h2><h3>Align Kiambu questionnaire with December 9, 2026 revision</h3><pre class="whats-new-body">## Summary
 
-Active uncertain cancellation conservatively requires restart; idle and stale cancellation remain harmless. Restart first stages/verifies the **current** survey JSON and preserves the existing upload reconciliation path, without waiting for remote delivery. Saving or snapshot verification failure prevents exit and keeps the accepted answers in memory.
+Align Survey2026 with the December 9, 2026 Kiambu bilingual farmer questionnaire.
 
-References #204. This PR must not close the issue or merge without Shu&#x27;s separate approval. Issues #201 and #218 remain independent; no contamination root-cause or native-quiescence claim is made.
+Related to #221.
 
-## Architecture and ownership
-- The existing `NativeLifecycleCoordinator` remains the single authority. Exact generation/resource tickets transition `RESERVED → ENTERED → RETURNED`, or `RESERVED → REVOKED`.
-- Reservation, entry, quarantine, teardown authorization and publication decisions use short coordinator transitions. No SDK dispatch executes under the application session/state locks.
-- Independent process-owned control workers never execute JNI or await native workers. Application deadline leases are retired before normal permit release; run and close deadlines validate exact ownership atomically, so an already-running old timer cannot quarantine a successor.
-- Quarantine precedes application permit settlement, revokes unentered tickets, pins committed/outstanding resources, and cannot be cleared by late callbacks or returns.
-- The managed close boundary retains the entire flight&#x27;s resources. It rejects use/close conflicts, requires exclusive teardown ownership, and quarantines on uncertain close return/exception. Expiry never initiates a forced active-stream close.
-- Native dispatch return, terminal delivery, managed accounting and managed cleanup completion remain distinct from SDK-internal quiescence.
-- Persistent recovery uses the process StateFlow, retained survey ViewModels and existing finalizer. Recreated initialization UI admits the save/restart screen without admitting native work.
-- Restart-specific finalization compares respondent content and recording inventory against the persisted JSON; only export bookkeeping may differ. It does not overwrite immutable routes or add a worker enqueue path. An incompatible old export or unverifiable uploaded state blocks restart.
+## Changes
 
-## Independent review corrections
-| Severity | Verified problem | Correction |
-|---|---|---|
-| High | Deadline checks could race healthy completion and poison a successor. | Scoped application/initialization deadline leases, exact-run expiry and exact unconfirmed-close expiry; regression tests exercise late expiry. |
-| High | Restart could accept an older staged export or uploaded-state result without proving it contained current accepted data. | Strict restart-only snapshot verification, including the recording gate on uploaded-state paths; failures preserve the current survey and block exit. |
-| Medium | Five device tests were ignored and the repository handoff tests used the no-op HeavyRuntime adapter. | Three device tests updated, two obsolete forced-close tests replaced with host coverage, and the blocked-dispatch repository regression now exercises the real HeavyRuntimeCoordinator with fake native operations and Whisper handoff. |
+- Update Q8 wording in English and Kiswahili.
+- Update English Q13 and Q15 wording.
+- Add optional Respondent Category selection for Farmer and Agrodealer.
+- Display interviewer-only guidance separately from spoken and assessment content.
+- Disable autoplay and manual replay for interviewer-only Q1/Q2 content.
+- Enable transcription-only voice input for Q4/Q5 using the existing Whisper infrastructure.
+- Improve introduction telephone-number speech markup in both languages.
+- Add focused configuration, JVM, and instrumentation regression coverage.
 
-No unresolved Critical/High/material Medium application defect was identified in the reviewed scope after these corrections.
+## Preserved behavior
 
-## F1–F9 evidence
-| Finding | Application correction and deterministic evidence |
-|---|---|
-| F1 | Dispatch outside session locks; `ManagedNativeInferenceTest.blocked_dispatch_does_not_block_deadline_or_manufacture_termination`. |
-| F2 | Dispatch return, normal terminal, accepted callback/UI delivery and diagnostics must settle; inline-terminal and blocked-diagnostics tests. No watchdog manufactures termination. |
-| F3 | Removed watchdog forced teardown and post-quarantine destruction; cancellation/error tests assert no healthy-cleanup callback. |
-| F4 | Repository recovery observer settles Flow/application permits independently; real repository deadline test holds cleanup blocked while a successor is rejected. |
-| F5 | Exact resource tickets and exclusive flights; entered-use/close conflict, duplicate-close and stale-cancellation tests. Active application cancellation does not invoke SDK cancel or close. |
-| F6 | Reservation revocation and sticky quarantine; queued dispatch/close, successor, initialization, warm-up and model-switch rejection tests. |
-| F7 | Process-level StateFlow survives logical session replacement; recreated UI reaches retained survey recovery. Host persistence/admission tests; Android sources compile. |
-| F8 | Existing finalizer stages current answers, follow-ups, notes, survey ID and recording inventory; disk/reconciliation failure, old export mismatch, unverifiable uploaded state and pending-recording tests prevent restart. |
-| F9 | All 15 original new tests reviewed. Final focused selection: 44 passing tests; 21 newly added JVM tests relative to main. Existing lifecycle/ownership/upload regression suites also pass. |
-
-The production-path tests run the actual managed dispatch/close boundary and actual repository Flow/permit/recovery code using controlled fake public SDK operations. They do not prove JNI/device behavior. The real HeavyRuntimeCoordinator is exercised; Whisper acquisition/release callbacks are fake, not native transcription.
-
-## Disposition of all five previously ignored device tests
-| Original test | Why its expectation is obsolete | Final disposition / replacement |
-|---|---|---|
-| `cancel_stops_generation_and_allows_next` | Uncertain active cancellation no longer promises same-process successor admission or native cleanup. | Updated to `cancel_during_native_callback_requires_restart_without_cleanup`; asserts sticky quarantine, logical completion, no cleanup confirmation and successor rejection. Host blocked-dispatch/cancellation tests cover the same application policy. |
-| `cancel_before_first_partial` | Immediate cancellation no longer promises automatic reuse. | Updated to `cancel_before_dispatch_requires_restart_without_successor`; controlled pre-dispatch cancellation. Host reserved-dispatch revocation test verifies no send. |
-| `stale_hard_close_does_not_close_newer_run` | The active hard-close watchdog path was removed. | Retired rather than testing a nonexistent unsafe path. Replaced by `late_close_deadline_cannot_quarantine_successor_after_managed_close_return`, stale-run cancellation/deadline tests and queued-close revocation coverage. |
-| `force_cleanup_joins_hard_close_flight_after_instance_removal` | Watchdog-driven active-stream removal/forced-close ownership no longer exists. | Retired. Replaced by blocked managed-close, entered-use/close contention, duplicate-close and actual repository blocked-cleanup tests; existing exact-flight owner/join tests remain. |
-| `request_cancel_allows_next_request` | Collector cancellation of active inference now requires quarantine instead of a same-process retry. | Updated to `request_cancel_requires_restart_and_rejects_successor`, with a controlled native callback. Real repository host tests verify independent completion and successor rejection. |
-
-No ignored tests remain in either modified instrumentation file. The device tests were compiled, not executed. Ordinary sequential device helpers now collect through healthy managed completion instead of implicitly cancelling via `first()`.
+- Existing EVAL and FOLLOWUP prompts.
+- Canonical component IDs and scoring.
+- Consent, Q6 screening, and Q14 branching.
+- Session-level TTS disabling.
+- Existing upload and recovery behavior.
+- Whisper and LiteRT-LM dependency versions.
 
 ## Validation
-All Gradle commands used Java 17 with:
-`--no-daemon -PskipModelDownload=true -Pdebug.embedSecrets=false -Prelease.allowSecrets=false`
 
-| Check | Result |
-|---|---|
-| Focused lifecycle/repository/finalizer JVM selection | 44 passed |
-| `:app:testDebugUnitTest` | 754 passed; 0 failed/errors/skips |
-| `:app:lintDebug`, `:app:lintRelease` | Passed; 0 errors, 86 warnings each |
-| `:app:assembleDebug` | Passed |
-| `:app:assembleRelease` | Passed; unsigned release APK, no signing-policy change |
-| `:app:compileDebugAndroidTestKotlin` | Passed; no device execution |
-| `git diff --check` | Passed |
+- 97 focused JVM tests passed.
+- Debug APK assembly passed.
+- Instrumentation test compilation passed.
+- `git diff --check` passed.
+- Full JVM suite: 760 of 761 tests passed.
 
-Final scope: 14 Kotlin files (9 production, 5 tests). No model/APK/build output is committed. LiteRT-LM remains 0.20.0; the original AAR SHA-256 is unchanged:
-`9cd2699d796a7120ff567316de85e797250cc10b2b67cb616c48567b719e7ed8`.
+The remaining failure is:
 
-## Remaining limits
-No SDK, JNI bridge, native source/library, dependency, submodule, ABI or toolchain modifications. Quarantine does not certify or force native termination; uncertain resources may remain active/resident until process exit. Healthy cleanup uses supported managed SDK APIs and does not independently prove native quiescence. No manual physical-device, real-model semantic-quality, reboot/reconnect or release-publication validation was performed on this branch.
+`ManagedNativeInferenceTest.settled_terminal_keeps_resource_ownership_while_completion_diagnostics_are_blocked`
 
-Branch CI is triggered by the feature-branch push; its current status is reported separately. No merge or issue closure is authorized by this PR.</pre></section>
-      <a class="download" href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-198-a6fb10e/Survey2026-a6fb10e-release.apk">Download APK</a>
+The exact failure was reproduced on both unchanged baseline `a6fb10ef` and the current implementation at the same synchronization assertion. The test and its owning lifecycle sources are unchanged.
+
+Classification: `BASELINE_FAILURE_REPRODUCED`.
+
+The underlying cause remains unresolved.
+
+## Integration baseline
+
+Implementation baseline: `a6fb10ef`.
+
+Main subsequently advanced to `bf91629c` through PR #222. Its eight changed files do not overlap this PR&#x27;s thirteen changed files.
+
+Integrated validation remains required.
+
+## Remaining acceptance items
+
+- Approved recorded introduction audio and playback requirements.
+- Audible telephone-number pronunciation verification.
+- Age-analysis ownership.
+- Downstream Respondent Category export compatibility.
+- Separate investigation of the pre-existing Q6 downstream invalidation issue.
+- Real-device questionnaire acceptance.
+
+Instrumentation tests were compiled but not executed. No real-device inference was performed.
+
+This PR delivers the currently implementable questionnaire requirements. Issue #221 should remain open until the remaining acceptance requirements are resolved.
+
+## Transcript admission safety
+
+Independent review identified a reachable timing window between Whisper transcription completion and answer admission.
+
+The implementation now retains uniquely owned pending transcript admission in SurveyViewModel before recording starts.
+
+Navigation, editing, and additional recording remain guarded until the transcript is accepted, rejected, or explicitly discarded.
+
+Answer publication precedes navigation unlock. Stale completions cannot release a newer recording&#x27;s admission guard.
+
+Additional validation:
+
+- 11 focused JVM tests passed.
+- Affected instrumentation tests compiled successfully.
+- Debug APK assembly passed.
+- `git diff --check` passed.
+
+Deterministic instrumentation coverage was added for the completion-before-admission timing window. Instrumentation execution and real-device acceptance remain outstanding.</pre></section>
+      <a class="download" href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/Survey2026-9245273-release.apk">Download APK</a>
       <p class="note">Direct GitHub Release asset. No ZIP extraction is required.</p>
       <section class="config-files">
         <h2>Config files included in this APK</h2>
         <p class="note">These config files were extracted from the exact APK build shown on this page.</p>
-        <p><strong>English — survey_config10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/a6fb10ef59a10eb739bec5e4b35c26f06938844b/app/src/main/assets/survey_config10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-198-a6fb10e/survey_config10.yaml">Download</a><br><code>SHA-256: 9c6e8f8959b7d5bd7370bc1dc9af4833d8b81a8c2f9e025bb0ec5dbddab171d2</code></p>
-        <p><strong>Swahili — survey_config_sw_10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/a6fb10ef59a10eb739bec5e4b35c26f06938844b/app/src/main/assets/survey_config_sw_10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-198-a6fb10e/survey_config_sw_10.yaml">Download</a><br><code>SHA-256: 8dc233b93569de815ad36257019e2418839c3351a77e87bb84f8421eff33cc32</code></p>
+        <p><strong>English — survey_config10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/9245273b70b9b90574f1dde84ecbe261efae7e8f/app/src/main/assets/survey_config10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/survey_config10.yaml">Download</a><br><code>SHA-256: 7bea43656f26016796dd4dde129f24e7c89aaa443c18e624a59e8d49fba12098</code></p>
+        <p><strong>Swahili — survey_config_sw_10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/9245273b70b9b90574f1dde84ecbe261efae7e8f/app/src/main/assets/survey_config_sw_10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/survey_config_sw_10.yaml">Download</a><br><code>SHA-256: 7e38e70934ed64e4a449f19fe804d3335eb6801c18c84e5f055df70753251763</code></p>
       </section>
       <div class="qr-panel">
-        <div class="qr-box"><img src="qr.png" alt="QR code that downloads the Survey2026 APK for build-198-a6fb10e" width="300" height="300"></div>
-        <div><h2>Scan with Android</h2><p class="subtitle">This QR code downloads the APK for this build (build-198-a6fb10e).</p><code>https://github.com/ishizuki-tech/Survey2026/releases/download/build-198-a6fb10e/Survey2026-a6fb10e-release.apk</code></div>
+        <div class="qr-box"><img src="qr.png" alt="QR code that downloads the Survey2026 APK for build-200-9245273" width="300" height="300"></div>
+        <div><h2>Scan with Android</h2><p class="subtitle">This QR code downloads the APK for this build (build-200-9245273).</p><code>https://github.com/ishizuki-tech/Survey2026/releases/download/build-200-9245273/Survey2026-9245273-release.apk</code></div>
       </div>
       <div class="grid">
-        <div class="item"><span class="label">Release tag</span><code>build-198-a6fb10e</code></div>
+        <div class="item"><span class="label">Release tag</span><code>build-200-9245273</code></div>
         <div class="item"><span class="label">Branch</span><code>main</code></div>
-        <div class="item"><span class="label">Commit SHA</span><code>a6fb10e</code></div>
-        <div class="item"><span class="label">APK filename</span><code>Survey2026-a6fb10e-release.apk</code></div>
-        <div class="item"><span class="label">Workflow run number</span><code>198</code></div>
-        <div class="item"><span class="label">APK SHA-256</span><code>86472870936841bac67c4a7b7f74d457d0cad512f7fd624c74344dd8284648ed</code></div>
+        <div class="item"><span class="label">Commit SHA</span><code>9245273</code></div>
+        <div class="item"><span class="label">APK filename</span><code>Survey2026-9245273-release.apk</code></div>
+        <div class="item"><span class="label">Workflow run number</span><code>200</code></div>
+        <div class="item"><span class="label">APK SHA-256</span><code>9820e0dc4dab1b90b366d4bf23fcc45799f2dba2d316fe61de5366d84f099d2d</code></div>
         <div class="item"><span class="label">Signing certificate SHA-256</span><code>d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea</code></div>
-        <div class="item"><span class="label">Generated timestamp</span><code>2026-12-05T06:35:20Z</code></div>
+        <div class="item"><span class="label">Generated timestamp</span><code>2026-12-11T18:33:36Z</code></div>
       </div>
       <div class="links">
-        <a href="https://github.com/ishizuki-tech/Survey2026/releases/tag/build-198-a6fb10e">GitHub Release</a>
-        <a href="https://github.com/ishizuki-tech/Survey2026/actions/runs/47488861914">GitHub Actions run</a>
+        <a href="https://github.com/ishizuki-tech/Survey2026/releases/tag/build-200-9245273">GitHub Release</a>
+        <a href="https://github.com/ishizuki-tech/Survey2026/actions/runs/48846795071">GitHub Actions run</a>
         <a href="https://github.com/ishizuki-tech/Survey2026">Repository</a>
       </div>
-      <footer>Survey2026 release metadata generated 2026-12-05T06:35:20Z.</footer>
+      <footer>Survey2026 release metadata generated 2026-12-11T18:33:36Z.</footer>
     </section>
   </main>
 </body>
