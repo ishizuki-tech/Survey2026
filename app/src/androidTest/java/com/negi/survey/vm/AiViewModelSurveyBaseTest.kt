@@ -79,8 +79,24 @@ open class AiViewModelSurveyBase {
 
     @get:Rule(order = Int.MIN_VALUE)
     val strictMethodRule = StrictRuntimeMethodRule(
-        strict = { strictRuntime },
-        supported = { strictMethodSupported(it.methodName) },
+        strict = {
+            strictRuntime || StrictHarnessSession.RequestBudget.ARGUMENTS.any {
+                InstrumentationRegistry.getArguments().containsKey(it)
+            }
+        },
+        supported = { description ->
+            val args = InstrumentationRegistry.getArguments()
+            val supported = strictMethodSupported(description.methodName)
+            val budget = StrictHarnessSession.RequestBudget.fromArguments(
+                (StrictHarnessSession.RequestBudget.ARGUMENTS + listOf("RESULT_RUN_ID", "ITERATIONS"))
+                    .filter { args.containsKey(it) }.associateWith { args.getString(it) },
+                strict = strictRuntime,
+                supported = supported && description.className ==
+                    "com.negi.survey.screens.RealLiteRtAiFollowupFlowInstrumentationTest",
+            )
+            strictSession.configureBudget(budget)
+            supported
+        },
         record = { android.util.Log.i("Issue98Runtime", it) },
     )
 
