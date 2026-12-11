@@ -5,6 +5,7 @@ import android.text.style.TtsSpan
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
@@ -17,6 +18,9 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.test.platform.app.InstrumentationRegistry
 import com.negi.survey.config.SurveyConfigLoader
+import com.negi.survey.net.SurveyBranchStateStore
+import com.negi.survey.net.SurveyExportJsonBuilder
+import com.negi.survey.net.V2ArtifactStore
 import com.negi.survey.screens.SpeechController
 import com.negi.survey.slm.Repository
 import com.negi.survey.slm.RepositoryTraceContext
@@ -29,6 +33,9 @@ import kotlinx.coroutines.flow.flowOf
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
+import java.io.IOException
+import java.nio.file.Files
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** Host wiring with deterministic speech and repository; never loads a native model. */
 class QuestionnaireInputInstrumentationTest {
@@ -39,6 +46,7 @@ class QuestionnaireInputInstrumentationTest {
     private lateinit var backDispatcher: OnBackPressedDispatcher
     private var mounted by mutableStateOf(true)
     private var requests = 0
+    private var lastSnack: String? = null
     private val spoken = mutableListOf<String>()
     private val speaker = mockk<TtsController>(relaxed = true).also {
         every { it.isReady } returns MutableStateFlow(true)
@@ -46,10 +54,11 @@ class QuestionnaireInputInstrumentationTest {
         every { it.errorMessage } returns MutableStateFlow<String?>(null)
         every { it.speak(any(), any()) } answers { spoken += firstArg<String>() }
     }
-    private fun host(asset: String, nodeId: String, granted: Boolean = true, silent: Boolean = false) {
+    private fun host(asset: String, nodeId: String, granted: Boolean = true, silent: Boolean = false,
+                     branches: SurveyBranchStateStore? = null) {
         val config = SurveyConfigLoader.fromAssetsStrictValidated(context, asset)
         val stack = NavBackStack<NavKey>(FlowHome)
-        survey = SurveyViewModel(stack, config).apply { goto(nodeId) }
+        survey = SurveyViewModel(stack, config, branchStateStore = branches).apply { goto(nodeId) }
         val ai = AiViewModel(object : Repository {
             override fun buildPrompt(userPrompt: String) = userPrompt
             override suspend fun request(prompt: String, traceContext: RepositoryTraceContext?) =
@@ -60,6 +69,9 @@ class QuestionnaireInputInstrumentationTest {
             override fun <T : ViewModel> create(modelClass: Class<T>): T = speaker as T
         }
         rule.setContent {
+            if (branches != null) LaunchedEffect(survey) {
+                survey.events.collect { event -> if (event is UiEvent.Snack) lastSnack = event.message }
+            }
             if (!mounted) return@setContent
             backDispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
             SurveyNavTheme {
@@ -224,6 +236,72 @@ class QuestionnaireInputInstrumentationTest {
         rule.onNodeWithText("Agrodealer").performClick()
         rule.onNodeWithText("Next").performClick()
         rule.runOnIdle { assertEquals("Agrodealer", survey.getAnswer("RespondentCategory")) }
+    }
+
+    @Test fun englishNumericScreeningCommitsAndRetriesWithoutAbandonedExports() = numericScreening("survey_config10.yaml", "Prefer not to say")
+
+    @Test fun swahiliNumericScreeningCommitsAndRetriesWithoutAbandonedExports() = numericScreening("survey_config_sw_10.yaml", "Sipendi kusema")
+
+    private fun numericScreening(asset: String, refusal: String) {
+        val directory = Files.createTempDirectory(context.cacheDir.toPath(), "q6-branches-").toFile()
+        val fail = AtomicBoolean(false)
+        val branches = SurveyBranchStateStore(directory) { target, text ->
+            if (fail.get()) throw IOException("Synthetic branch persistence failure")
+            V2ArtifactStore.writeAtomically(target, text)
+        }
+        try {
+            host(asset, "Q06", branches = branches)
+            rule.onNode(hasSetTextAction()).performTextReplacement("3")
+            rule.onNodeWithText("Next").performScrollTo().performClick()
+            rule.waitUntil { survey.currentNodeId == "Q07" }
+            rule.runOnIdle { survey.setAnswer("Retain eligible answer", "Q07") }
+            rule.onNodeWithText("Back").performScrollTo().performClick()
+            waitForNumberInput()
+            rule.onNode(hasSetTextAction()).performTextReplacement("2")
+            rule.runOnIdle { assertEquals("3", survey.getAnswer("Q06")) }
+            rule.onNode(hasSetTextAction()).performTextReplacement("20")
+            rule.onNodeWithText("Next").performScrollTo().performClick()
+            rule.waitUntil { survey.currentNodeId == "Q07" }
+            rule.runOnIdle { assertEquals("Retain eligible answer", survey.getAnswer("Q07")) }
+            for (answer in listOf("2", refusal)) {
+                rule.runOnIdle { survey.goto("Q06") }
+                waitForNumberInput()
+                if (answer == "2") rule.onNode(hasSetTextAction()).performTextReplacement(answer)
+                else rule.onNodeWithText(refusal).performScrollTo().performClick()
+                fail.set(true)
+                rule.runOnIdle { lastSnack = null }
+                rule.onNodeWithText("Next").performScrollTo().performClick()
+                rule.waitUntil { lastSnack?.contains("Could not save") == true }
+                rule.runOnIdle {
+                    assertEquals("Q06", survey.currentNodeId)
+                    assertTrue(survey.navigationLocked())
+                    assertEquals("Retain eligible answer", survey.getAnswer("Q07"))
+                    assertThrows(IllegalStateException::class.java) { survey.createFinalizationSnapshot() }
+                }
+                fail.set(false)
+                rule.onNodeWithText("Next").performScrollTo().performClick()
+                rule.waitUntil { survey.currentNodeId == "Done" }
+                rule.runOnIdle {
+                    assertEquals(answer, survey.getAnswer("Q06"))
+                    val json = SurveyExportJsonBuilder.build(survey.createFinalizationSnapshot(SurveyCompletionStatus.INCOMPLETE), "synthetic")
+                    assertFalse(json, json.contains("Q07"))
+                    survey.goto("Q06")
+                }
+                waitForNumberInput()
+                rule.onNode(hasSetTextAction()).performTextReplacement("3")
+                rule.onNodeWithText("Next").performScrollTo().performClick()
+                rule.waitUntil { survey.currentNodeId == "Q07" }
+                rule.runOnIdle {
+                    assertEquals("", survey.getAnswer("Q07"))
+                    survey.setAnswer("Retain eligible answer", "Q07")
+                }
+            }
+            rule.runOnIdle { assertEquals(0, requests) }
+        } finally { directory.deleteRecursively() }
+    }
+
+    private fun waitForNumberInput() = rule.waitUntil {
+        survey.currentNodeId == "Q06" && rule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size == 1
     }
 
     @Test fun introductionSpeechMarksTelephoneOnlyInBothLanguagesAndPlaybackPaths() {

@@ -114,6 +114,10 @@ internal fun Node.isValidNumberAnswer(answer: String): Boolean =
     answer in specialOptions ||
             (answer.isNotEmpty() && answer.all(Char::isDigit) && answer.toIntOrNull() != null)
 
+private fun Node.hasConditionalAnswerRoutes(): Boolean =
+    (type == NodeType.SINGLE_CHOICE && nextIdByAnswer.isNotEmpty()) ||
+        (type == NodeType.NUMBER && (numericRoutes.isNotEmpty() || nextIdByAnswer.isNotEmpty()))
+
 internal fun shouldShowOtherDetails(selected: String?, otherTextOption: String?): Boolean =
     otherTextOption != null && selected == otherTextOption
 
@@ -499,11 +503,38 @@ open class SurveyViewModel(
     private var branchCommitFailed = false
     private var failedBranchChoice: Pair<String, String>? = null
 
+    private val _numberDrafts = MutableStateFlow<Map<String, String>>(emptyMap())
+    internal val numberDrafts = _numberDrafts.asStateFlow()
+
+    /** Numeric screening edits become route changes only when Next commits the draft. */
+    @Synchronized
+    internal fun updateNumberDraft(text: String, key: String) {
+        val id = key.trim()
+        val node = graph[id] ?: return
+        if (node.type != NodeType.NUMBER || navigationLocked() || id in inactiveBranchNodes) return
+        if (node.hasConditionalAnswerRoutes()) _numberDrafts.update { it + (id to text) }
+        else setAnswer(text, id)
+    }
+
+    @Synchronized
+    internal fun submitNumberAnswer(key: String): Job? {
+        val id = key.trim()
+        val node = graph[id] ?: return null
+        val text = _numberDrafts.value[id] ?: getAnswer(id)
+        if (node.type != NodeType.NUMBER || !node.isValidNumberAnswer(text)) return null
+        return submitConditionalAnswer(text, key)
+    }
+
     /** Owns the disk transaction across Activity recreation; writes finish before route publication. */
     @Synchronized
-    fun submitSingleChoiceAnswer(text: String, key: String, advance: Boolean = true): Job? {
+    fun submitSingleChoiceAnswer(text: String, key: String, advance: Boolean = true): Job? =
+        submitConditionalAnswer(text, key, advance)
+
+    @Synchronized
+    private fun submitConditionalAnswer(text: String, key: String, advance: Boolean = true): Job? {
         val id = key.trim()
-        if (branchCommitPending || transcriptionState?.value == true || aiNavigationLocked()) return null
+        if (branchCommitPending || _pendingTextTranscript.value != null ||
+            transcriptionState?.value == true || aiNavigationLocked()) return null
         val node = graph[id] ?: return null
         // A failed rename/fsync may already have committed the attempted choice. Finish that
         // exact transaction before accepting a different choice; never roll its revision back.
@@ -511,7 +542,7 @@ open class SurveyViewModel(
             emitSnack("Retry Next with the previous choice before changing it.")
             return null
         }
-        if (branchStateStore == null || node.nextIdByAnswer.isEmpty()) {
+        if (branchStateStore == null || !node.hasConditionalAnswerRoutes()) {
             if (branchCommitFailed) return null
             setAnswer(text, id)
             if (advance) advanceToNext()
@@ -520,16 +551,21 @@ open class SurveyViewModel(
         if (id in inactiveBranchNodes) return null
         val selected = node.resolveNextId(text)
         val retained = reachableNodes(selected, id)
-        val excluded = (listOfNotNull(node.nextId) + node.nextIdByAnswer.values)
+        val excluded = (listOfNotNull(node.nextId) + node.nextIdByAnswer.values + node.numericRoutes.map { it.nextId })
             .flatMap { reachableNodes(it, id) }.toSet() - retained
-        val abandoned = if (getAnswer(id) == text) emptySet() else excluded
+        val unchangedBranch = if (node.type == NodeType.NUMBER) {
+            node.resolveNextId(getAnswer(id)) == selected
+        } else getAnswer(id) == text
+        val abandoned = if (unchangedBranch) emptySet() else excluded
         val revisions = nodeStateRevisions.toMutableMap().apply {
             if ("Q14b" in graph) putIfAbsent("Q14b", 0L)
+            excluded.forEach { putIfAbsent(it, nodeStateRevision(it)) }
             abandoned.forEach { put(it, nodeStateRevision(it) + 1) }
         }
-        val inactive = (inactiveBranchNodes - retained) + excluded
+        // An unchanged outer route must not reactivate a nested gate's abandoned branch.
+        val inactive = (if (unchangedBranch) inactiveBranchNodes else inactiveBranchNodes - retained) + excluded
         val state = SurveyBranchStateStore.State(surveyUuid.value,
-            answers.value.filterKeys { graph[it]?.nextIdByAnswer?.isNotEmpty() == true } + (id to text),
+            answers.value.filterKeys { graph[it]?.hasConditionalAnswerRoutes() == true } + (id to text),
             revisions, inactive)
         branchCommitPending = true
         return viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -544,6 +580,7 @@ open class SurveyViewModel(
                         inactiveBranchNodes.clear()
                         inactiveBranchNodes.addAll(state.inactive)
                         _answers.update { old -> old.mutableLinked().apply { put(id, text) } }
+                        _numberDrafts.update { it - id }
                         branchCommitPending = false
                         branchCommitFailed = false
                         failedBranchChoice = null
@@ -556,7 +593,8 @@ open class SurveyViewModel(
                         branchCommitPending = false
                         branchCommitFailed = true
                         failedBranchChoice = id to text
-                        _single.value = text
+                        if (node.type == NodeType.NUMBER) _numberDrafts.update { it + (id to text) }
+                        else _single.value = text
                         emitSnack("Could not save the conditional answer. Retry Next.")
                     }
                 }
@@ -581,12 +619,12 @@ open class SurveyViewModel(
         if (_pendingTextTranscript.value?.prompt?.questionId == id) return
         if (id in inactiveBranchNodes) return
         val node = graph[id]
-        if (branchStateStore != null &&
-            node?.type == NodeType.SINGLE_CHOICE && node.nextIdByAnswer.isNotEmpty()) {
-            submitSingleChoiceAnswer(text, id, advance = false)
+        if (node?.type == NodeType.NUMBER && node.hasConditionalAnswerRoutes() && !node.isValidNumberAnswer(text)) return
+        if (branchStateStore != null && node?.hasConditionalAnswerRoutes() == true) {
+            submitConditionalAnswer(text, id, advance = false)
             return
         }
-        if (node?.type == NodeType.SINGLE_CHOICE && node.nextIdByAnswer.isNotEmpty()) {
+        if (node?.hasConditionalAnswerRoutes() == true) {
             val previous = node.resolveNextId(getAnswer(id))
             val selected = node.resolveNextId(text)
             if (previous != selected) {
@@ -597,6 +635,7 @@ open class SurveyViewModel(
             }
         }
         _answers.update { old -> old.mutableLinked().apply { put(id, text) } }
+        _numberDrafts.update { it - id }
     }
 
     // Follow all configured edges so a shared successor's own conditional branches survive.
@@ -619,6 +658,7 @@ open class SurveyViewModel(
         inactiveBranchNodes.add(id)
         nodeStateRevisions[id] = nodeStateRevision(id) + 1
         clearAnswer(id)
+        _numberDrafts.update { it - id }
         _questions.update { it - id }
         _submittedAiOriginals.update { it - id }
         clearFollowups(id)
@@ -694,6 +734,7 @@ open class SurveyViewModel(
 
     fun resetAnswers() {
         _answers.value = LinkedHashMap()
+        _numberDrafts.value = emptyMap()
         _submittedAiOriginals.value = emptySet()
     }
 
