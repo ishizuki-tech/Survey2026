@@ -233,21 +233,31 @@ class ManagedNativeInferenceTest {
         val entered = CountDownLatch(1)
         val dispatchSettled = CountDownLatch(1)
         run.settled.invokeOnCompletion { dispatchSettled.countDown() }
+        val dispatchAllowed = CountDownLatch(1)
         val release = CountDownLatch(1)
         val returned = CountDownLatch(1)
-        val worker = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+        val executor = Executors.newSingleThreadExecutor()
+        val worker = executor.asCoroutineDispatcher()
         val native = CoroutineScope(SupervisorJob() + worker)
         var failed = false
         var healthy = false
         try {
             ManagedNativeInference(c, run, backgroundScope, native, 100).start(
-                send = { it.onDone() }, onMessage = {}, onHealthyTerminal = { healthy = true },
+                send = { check(dispatchAllowed.await(5, TimeUnit.SECONDS)); it.onDone() },
+                onMessage = {}, onHealthyTerminal = { healthy = true },
                 onFailure = { failed = true }, beforeManagedRelease = {
                     entered.countDown(); check(release.await(5, TimeUnit.SECONDS)); returned.countDown()
                 })
             runCurrent()
+            // Register the suspended control waiter before allowing native settlement.
+            dispatchAllowed.countDown()
             // Do not yield the virtual deadline clock while waiting for the real native executor.
             assertTrue(dispatchSettled.await(2, TimeUnit.SECONDS))
+            // The completion handler above may signal before await()'s continuation is queued.
+            // A FIFO executor barrier waits for dispatchReturned/complete to return in full,
+            // so runCurrent cannot drain the scheduler before that continuation is enqueued.
+            executor.submit {}.get(2, TimeUnit.SECONDS)
+            assertEquals(0L, testScheduler.currentTime)
             runCurrent()
             assertTrue(entered.await(2, TimeUnit.SECONDS))
             assertTrue(c.acquireEngineCreationLease(Any()) is NativeLifecycleCoordinator.EngineLeaseResult.Rejected)
@@ -257,11 +267,16 @@ class ManagedNativeInferenceTest {
             advanceTimeBy(101); runCurrent()
             assertTrue(failed)
             assertFalse(healthy)
+            val poison = c.restartRequired.value
             release.countDown()
             assertTrue(returned.await(2, TimeUnit.SECONDS))
+            // Wait for the entire late diagnostics job, including finishManagedRun, to return.
+            executor.submit {}.get(2, TimeUnit.SECONDS)
             assertNotNull(c.restartRequired.value)
+            assertSame(poison, c.restartRequired.value)
+            assertFalse(healthy)
         } finally {
-            release.countDown(); native.cancel(); worker.close()
+            dispatchAllowed.countDown(); release.countDown(); native.cancel(); worker.close()
         }
     }
     @Test fun finished_application_deadline_cannot_quarantine_successor_or_release_its_permit() = runTest {

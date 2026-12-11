@@ -1,0 +1,274 @@
+package com.negi.survey
+
+import android.text.Spanned
+import android.text.style.TtsSpan
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.test.platform.app.InstrumentationRegistry
+import com.negi.survey.config.SurveyConfigLoader
+import com.negi.survey.screens.SpeechController
+import com.negi.survey.slm.Repository
+import com.negi.survey.slm.RepositoryTraceContext
+import com.negi.survey.ui.theme.SurveyNavTheme
+import com.negi.survey.vm.*
+import io.mockk.every
+import io.mockk.mockk
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+
+/** Host wiring with deterministic speech and repository; never loads a native model. */
+class QuestionnaireInputInstrumentationTest {
+    @get:Rule val rule = createComposeRule()
+    private val context = InstrumentationRegistry.getInstrumentation().targetContext
+    private val speech = FakeSpeech()
+    private lateinit var survey: SurveyViewModel
+    private lateinit var backDispatcher: OnBackPressedDispatcher
+    private var mounted by mutableStateOf(true)
+    private var requests = 0
+    private val spoken = mutableListOf<String>()
+    private val speaker = mockk<TtsController>(relaxed = true).also {
+        every { it.isReady } returns MutableStateFlow(true)
+        every { it.isSpeaking } returns MutableStateFlow(false)
+        every { it.errorMessage } returns MutableStateFlow<String?>(null)
+        every { it.speak(any(), any()) } answers { spoken += firstArg<String>() }
+    }
+    private fun host(asset: String, nodeId: String, granted: Boolean = true, silent: Boolean = false) {
+        val config = SurveyConfigLoader.fromAssetsStrictValidated(context, asset)
+        val stack = NavBackStack<NavKey>(FlowHome)
+        survey = SurveyViewModel(stack, config).apply { goto(nodeId) }
+        val ai = AiViewModel(object : Repository {
+            override fun buildPrompt(userPrompt: String) = userPrompt
+            override suspend fun request(prompt: String, traceContext: RepositoryTraceContext?) =
+                flowOf("unexpected inference").also { requests++ }
+        })
+        val factory = object : ViewModelProvider.Factory {
+            @Suppress("UNCHECKED_CAST")
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = speaker as T
+        }
+        rule.setContent {
+            if (!mounted) return@setContent
+            backDispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
+            SurveyNavTheme {
+                SurveyNavHost(
+                    vmSurvey = survey, vmAI = ai, backStack = stack,
+                    ttsMeta = config.tts.copy(engine = null, requireEngine = false, requireOfflineVoice = false),
+                    speechControllerOverride = speech, ttsFactoryOverride = factory,
+                    microphonePermission = MicrophonePermissionState(granted, { granted }, {}, {}),
+                    sessionTtsDisabled = silent,
+                    onResolveUploadStatusDetails = { error("Unused") }, onClearCompletedSurveys = {},
+                )
+            }
+        }
+        rule.waitForIdle()
+    }
+
+    private fun dictation(asset: String) {
+        host(asset, "Q04")
+        for (id in listOf("Q04", "Q05")) {
+            rule.onNodeWithText("Record answer").performScrollTo().performClick()
+            rule.runOnIdle {
+                assertEquals(id, speech.recordingPrompt?.questionId)
+                assertEquals(RecordingPrompt.Kind.ORIGINAL, speech.recordingPrompt?.kind)
+            }
+            rule.onNodeWithText("Next").assertIsNotEnabled()
+            rule.onNodeWithText("Stop recording").performClick()
+            rule.onNodeWithText("Transcribing…").assertIsNotEnabled()
+            rule.runOnIdle { speech.complete("Mahindi, kunde, maharagwe; ng'ombe na kuku.") }
+            rule.waitForIdle()
+            rule.runOnIdle { assertEquals("Mahindi, kunde, maharagwe; ng'ombe na kuku.", survey.getAnswer(id)) }
+            rule.onNode(hasSetTextAction()).performTextReplacement("Typed correction: all names retained.")
+            rule.onNodeWithText("Next").performScrollTo().performClick()
+        }
+        rule.runOnIdle {
+            assertEquals(0, requests)
+            assertTrue(survey.followups.value.isEmpty())
+            assertTrue(survey.aiReasons.value.isEmpty())
+            assertEquals("Typed correction: all names retained.", survey.getAnswer("Q04"))
+            assertEquals("Typed correction: all names retained.", survey.getAnswer("Q05"))
+        }
+    }
+    @Test fun englishCropsAndLivestockUseDictationWithoutInference() = dictation("survey_config10.yaml")
+    @Test fun swahiliCropsAndLivestockUseDictationWithoutInference() = dictation("survey_config_sw_10.yaml")
+
+    @Test fun deniedMicrophoneStillPermitsTypedCompletionAndSessionSilence() {
+        host("survey_config10.yaml", "Q04", granted = false, silent = true)
+        rule.onNodeWithText("Record answer").performScrollTo().assertIsNotEnabled()
+        rule.onNode(hasSetTextAction()).performTextReplacement("Maize and beans")
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle {
+            assertEquals("Q05", survey.currentNodeId)
+            assertEquals("Maize and beans", survey.getAnswer("Q04"))
+            assertEquals(0, speech.starts)
+            assertEquals(0, requests)
+            assertTrue(spoken.isEmpty())
+        }
+    }
+
+    @Test fun actionsImmediatelyAfterProducerIdleCannotBeatTranscriptAdmission() {
+        host("survey_config10.yaml", "Q04")
+        // Capture real action callbacks before recording. Invoking them directly avoids
+        // performClick/performTextReplacement waiting for the admission effect to become idle.
+        val next = checkNotNull(rule.onNodeWithText("Next").fetchSemanticsNode().config[SemanticsActions.OnClick].action)
+        val back = checkNotNull(rule.onNodeWithText("Back").fetchSemanticsNode().config[SemanticsActions.OnClick].action)
+        val edit = checkNotNull(rule.onNode(hasSetTextAction()).fetchSemanticsNode().config[SemanticsActions.SetText].action)
+        val record = checkNotNull(rule.onNodeWithText("Record answer").fetchSemanticsNode().config[SemanticsActions.OnClick].action)
+        rule.onNodeWithText("Record answer").performScrollTo().performClick()
+        rule.onNodeWithText("Stop recording").performClick()
+        rule.runOnIdle {
+            val owner = checkNotNull(survey.pendingTextTranscript.value)
+            speech.complete("Completed result")
+            // All actions run in this same main-thread call, before LaunchedEffect can admit.
+            next()
+            back()
+            edit(AnnotatedString("Premature edit"))
+            record()
+            backDispatcher.onBackPressed()
+            assertSame(owner, survey.pendingTextTranscript.value)
+            assertEquals("Q04", survey.currentNodeId)
+            assertEquals("", survey.getAnswer("Q04"))
+            assertEquals(1, speech.starts)
+            assertEquals("Completed result", speech.partialText.value)
+        }
+        rule.waitForIdle()
+        rule.runOnIdle {
+            assertNull(survey.pendingTextTranscript.value)
+            assertEquals("Completed result", survey.getAnswer("Q04"))
+        }
+        rule.onNode(hasSetTextAction()).performTextReplacement("Edit after admission")
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle { assertEquals("Edit after admission", survey.getAnswer("Q04")) }
+    }
+
+    @Test fun pendingAdmissionSurvivesHostCompositionRecreation() {
+        host("survey_config_sw_10.yaml", "Q04")
+        rule.onNodeWithText("Record answer").performScrollTo().performClick()
+        rule.onNodeWithText("Stop recording").performClick()
+        val owner = rule.runOnIdle { checkNotNull(survey.pendingTextTranscript.value) }
+        rule.runOnIdle { mounted = false }
+        rule.waitForIdle()
+        rule.runOnIdle {
+            speech.complete("Mahindi na maharagwe")
+            assertSame(owner, survey.pendingTextTranscript.value)
+            survey.advanceToNext()
+            assertEquals("Q04", survey.currentNodeId)
+            mounted = true
+        }
+        rule.waitForIdle()
+        rule.runOnIdle {
+            assertNull(survey.pendingTextTranscript.value)
+            assertEquals("Mahindi na maharagwe", survey.getAnswer("Q04"))
+        }
+    }
+
+    @Test fun failedStartAndCancelledTranscriptionDoNotLeaveInputLocked() {
+        host("survey_config10.yaml", "Q04")
+        rule.onNode(hasSetTextAction()).performTextReplacement("Typed fallback")
+        rule.runOnIdle { speech.failStart = true }
+        rule.onNodeWithText("Record answer").performScrollTo().performClick()
+        rule.runOnIdle {
+            assertNull(survey.pendingTextTranscript.value)
+            assertFalse(survey.navigationLocked())
+            speech.failStart = false
+        }
+        rule.onNodeWithText("Record answer").performClick()
+        // System Back can still stop active capture, but cannot leave the pending question.
+        rule.runOnIdle { backDispatcher.onBackPressed() }
+        rule.runOnIdle {
+            assertFalse(speech.isRecording.value)
+            assertTrue(speech.isTranscribing.value)
+            assertEquals("Q04", survey.currentNodeId)
+            speech.errorMessage.value = "Cancelled"
+            speech.complete("Do not admit this partial result")
+        }
+        rule.waitForIdle()
+        rule.runOnIdle {
+            assertNull(survey.pendingTextTranscript.value)
+            assertFalse(survey.navigationLocked())
+            assertEquals("Typed fallback", survey.getAnswer("Q04"))
+        }
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle { assertEquals("Q05", survey.currentNodeId) }
+    }
+
+    @Test fun guidanceIsVisibleAndQ1Q2HaveNoPlaybackOrAutoplay() {
+        host("survey_config10.yaml", "Q01")
+        rule.onNodeWithText("INTERVIEWER: SELECT", substring = true).assertExists()
+        rule.onNodeWithText("🔊").assertDoesNotExist()
+        rule.onNodeWithText("Githunguri – Githunguri").performScrollTo().performClick()
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.onNodeWithText("ask the respondent politely", substring = true).assertExists()
+        rule.onNodeWithText("🔊").assertDoesNotExist()
+        rule.runOnIdle { assertTrue(spoken.isEmpty()) }
+    }
+
+    @Test fun categoryCanBeSkippedOrSelectedWithoutADefault() {
+        host("survey_config_sw_10.yaml", "RespondentCategory")
+        rule.onNodeWithText("Farmer").assertIsNotSelected()
+        rule.onNodeWithText("Agrodealer").assertIsNotSelected()
+        rule.onNodeWithText("Next").performClick()
+        rule.onNodeWithText("Back").performClick()
+        rule.onNodeWithText("Agrodealer").performClick()
+        rule.onNodeWithText("Next").performClick()
+        rule.runOnIdle { assertEquals("Agrodealer", survey.getAnswer("RespondentCategory")) }
+    }
+
+    @Test fun introductionSpeechMarksTelephoneOnlyInBothLanguagesAndPlaybackPaths() {
+        for (asset in listOf("survey_config10.yaml", "survey_config_sw_10.yaml")) {
+            val intro = SurveyConfigLoader.fromAssetsStrictValidated(context, asset).graph.nodes.single { it.id == "Q00" }.question
+            for (id in listOf("Q00", "sid=x|nid=Q00|visit=1|followup=null")) {
+                val speechInput = questionSpeechInput(intro, id) as Spanned
+                assertEquals(intro, speechInput.toString())
+                val span = speechInput.getSpans(0, speechInput.length, TtsSpan::class.java).single()
+                assertEquals(TtsSpan.TYPE_TELEPHONE, span.type)
+                assertEquals("254", span.args.getString(TtsSpan.ARG_COUNTRY_CODE))
+                assertEquals("724 740 197", span.args.getString(TtsSpan.ARG_NUMBER_PARTS))
+                assertEquals("+254 724 740 197", speechInput.subSequence(speechInput.getSpanStart(span), speechInput.getSpanEnd(span)).toString())
+            }
+            assertTrue(questionSpeechInput(intro, "Q03") is String)
+        }
+    }
+
+    private class FakeSpeech : SpeechController {
+        override val isRecording = MutableStateFlow(false)
+        override val isTranscribing = MutableStateFlow(false)
+        override val partialText = MutableStateFlow("")
+        override val errorMessage = MutableStateFlow<String?>(null)
+        override var recordingPrompt: RecordingPrompt? = null
+        var starts = 0
+        var failStart = false
+        override fun startRecording() = error("A frozen prompt is required")
+        override fun startRecording(prompt: RecordingPrompt) {
+            starts++
+            if (failStart) {
+                errorMessage.value = "Could not start the microphone"
+                return
+            }
+            recordingPrompt = prompt
+            partialText.value = ""
+            errorMessage.value = null
+            isRecording.value = true
+        }
+        override fun stopRecording() {
+            isTranscribing.value = true
+            isRecording.value = false
+        }
+        fun complete(text: String) {
+            partialText.value = text
+            isTranscribing.value = false
+        }
+    }
+}

@@ -25,6 +25,17 @@ graph:
       title: Mhoji
       question: Jina la Mhoji
       read_aloud: false
+      nextId: RespondentCategory
+
+    - id: RespondentCategory
+      type: SINGLE_CHOICE
+      title: Respondent Category
+      question: Respondent Category
+      options:
+        - Farmer
+        - Agrodealer
+      answer_required: false
+      read_aloud: false
       nextId: Pre3
 
     - id: Pre3
@@ -93,6 +104,8 @@ graph:
     - id: Q01
       type: SINGLE_CHOICE
       title: "Q01: Mahali"
+      interviewer_instruction: |-
+        ⚙️ INTERVIEWER: SELECT – DO NOT READ
       question: Unaishi sub-county na ward gani?
       options:
         - Githunguri – Githunguri
@@ -108,6 +121,9 @@ graph:
     - id: Q02
       type: SINGLE_CHOICE
       title: "Q02: Jinsia"
+      interviewer_instruction: |-
+        ⚙️ INTERVIEWER: RECORD – DO NOT ASK
+        If the interviewer is unsure, ask the respondent politely rather than assume.
       question: Jinsia ya Mhojiwa
       options:
         - Mwanaume
@@ -118,6 +134,10 @@ graph:
     - id: Q03
       type: NUMBER
       title: "Q03: Umri"
+      interviewer_instruction: |-
+        Andika umri kamili wa mhojiwa kwa miaka:
+        Record respondent's age in completed years: ______
+        INTERVIEWER: If the respondent gives their age, record the exact age. If they do not wish to provide their age, select “Sipendi kusema.”
       question: Una umri wa miaka mingapi?
       special_options:
         - Sipendi kusema
@@ -125,12 +145,14 @@ graph:
 
     - id: Q04
       type: TEXT
+      voice_input: true
       title: "Q04: Mazao"
       question: Unalima mimea gani?
       nextId: Q05
 
     - id: Q05
       type: TEXT
+      voice_input: true
       title: "Q05: Wanyama"
       question: Unafuga mifugo au wanyama gani?
       nextId: Q06
@@ -138,6 +160,13 @@ graph:
     - id: Q06
       type: NUMBER
       title: "Q06: Uzoefu"
+      interviewer_instruction: |-
+        Andika idadi kamili ya miaka:
+        Record the exact number of years: ______
+        INTERVIEWER: If the respondent gives a number, record the exact number of years. If they do not wish to answer, select “Sipendi kusema.”
+        Zaidi ya miaka 2 / More than 2 years → CONTINUE TO QUESTION 7
+        Miaka 2 au chini / 2 years or less → END INTERVIEW
+        Sipendi kusema / Prefer not to say → END INTERVIEW
       question: Umekuwa ukilima mahindi meupe kwa miaka mingapi?
       special_options:
         - Sipendi kusema
@@ -159,7 +188,7 @@ graph:
       type: AI
       title: Kubadilishana Mavuno kwa Kuvuna Siku 20 Mapema
       question: >-
-        Tafadhali sikiza mfano huu: ikiwa ungeweza kuvuna mahindi siku 20 mapema, lakini mavuno yatapungua kidogo, ungekubali kupoteza magunia mangapi ya mavuno?
+        Tafadhali sikiza mfano huu: Ikiwa  ungeweza kuvuna mahindi siku 20 mapema kuliko kawaida. Lakini mavuno yatapungua kidogo. Ungekubali kupoteza magunia mangapi ya mavuno?
       nextId: Q09
 
     - id: Q09
@@ -205,6 +234,9 @@ graph:
     - id: Q14a
       type: SINGLE_CHOICE
       title: "Q14a: Mahindi Meupe kwa Chakula cha Wanyama"
+      interviewer_instruction: |-
+        Kama ndiyo (Yes) → Proceed to 14b.
+        Kama hapana (No) → Skip 14b and move to Question 15.
       question: Je, unatumia mahindi meupe kulisha wanyama?
       options:
         - "Ndiyo"

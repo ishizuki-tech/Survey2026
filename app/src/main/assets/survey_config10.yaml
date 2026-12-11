@@ -25,6 +25,17 @@ graph:
       title: Interviewer
       question: Interviewer Name
       read_aloud: false
+      nextId: RespondentCategory
+
+    - id: RespondentCategory
+      type: SINGLE_CHOICE
+      title: Respondent Category
+      question: Respondent Category
+      options:
+        - Farmer
+        - Agrodealer
+      answer_required: false
+      read_aloud: false
       nextId: Pre3
 
     - id: Pre3
@@ -91,6 +102,8 @@ graph:
     - id: Q01
       type: SINGLE_CHOICE
       title: "Q01: Location"
+      interviewer_instruction: |-
+        ⚙️ INTERVIEWER: SELECT – DO NOT READ
       question: Which sub-county and ward do you live in?
       options:
         - Githunguri – Githunguri
@@ -106,6 +119,9 @@ graph:
     - id: Q02
       type: SINGLE_CHOICE
       title: "Q02: Gender"
+      interviewer_instruction: |-
+        ⚙️ INTERVIEWER: RECORD – DO NOT ASK
+        If the interviewer is unsure, ask the respondent politely rather than assume.
       question: Respondent Gender
       options:
         - Male
@@ -116,6 +132,10 @@ graph:
     - id: Q03
       type: NUMBER
       title: "Q03: Age"
+      interviewer_instruction: |-
+        Andika umri kamili wa mhojiwa kwa miaka:
+        Record respondent's age in completed years: ______
+        INTERVIEWER: If the respondent gives their age, record the exact age. If they do not wish to provide their age, select “Sipendi kusema.”
       question: What is your age?
       special_options:
         - Prefer not to say
@@ -123,12 +143,14 @@ graph:
 
     - id: Q04
       type: TEXT
+      voice_input: true
       title: "Q04: Crops"
       question: Which crops do you grow?
       nextId: Q05
 
     - id: Q05
       type: TEXT
+      voice_input: true
       title: "Q05: Livestock"
       question: Which livestock do you keep?
       nextId: Q06
@@ -136,6 +158,13 @@ graph:
     - id: Q06
       type: NUMBER
       title: "Q06: Experience"
+      interviewer_instruction: |-
+        Andika idadi kamili ya miaka:
+        Record the exact number of years: ______
+        INTERVIEWER: If the respondent gives a number, record the exact number of years. If they do not wish to answer, select “Sipendi kusema.”
+        Zaidi ya miaka 2 / More than 2 years → CONTINUE TO QUESTION 7
+        Miaka 2 au chini / 2 years or less → END INTERVIEW
+        Sipendi kusema / Prefer not to say → END INTERVIEW
       question: How many years have you been growing white maize?
       special_options:
         - Prefer not to say
@@ -157,7 +186,7 @@ graph:
       type: AI
       title: Yield Trade-off for 20-Day Earlier Harvest
       question: >-
-        Please listen to this example: if you could harvest your maize 20 days early, but your harvest would be smaller, how many bags of harvest would you accept to lose?
+        Please listen to this example: If you could harvest your maize 20 days earlier. But you would harvest fewer bags. How many bags of maize harvest would you accept to lose?
       nextId: Q09
 
     - id: Q09
@@ -192,12 +221,15 @@ graph:
       type: AI
       title: "Maize Allocation: Food, Feed, Sale"
       question: >-
-        After harvest, how do you divide your maize? How do you decide the amount for each use, for example food, animals, selling, or other uses?
+        After harvest, how do you divide your maize? How do you decide the amount for each use? For example: food, animals, selling, or other uses.
       nextId: Q14a
 
     - id: Q14a
       type: SINGLE_CHOICE
       title: "Q14a: White Maize for Animal Feed"
+      interviewer_instruction: |-
+        Kama ndiyo (Yes) → Proceed to 14b.
+        Kama hapana (No) → Skip 14b and move to Question 15.
       question: Do you use white maize to feed animals?
       options:
         - "Yes"
@@ -224,7 +256,7 @@ graph:
       type: AI
       title: Maize Seed Sourcing
       question: >-
-        Where do you usually get your white maize seed, and why do you like getting it from there?
+        Where do you usually get your white maize seed? Why do you like getting seed from there?
       required_component_catalog:
         - id: seed_source
           text: "Usual source of white maize seed"

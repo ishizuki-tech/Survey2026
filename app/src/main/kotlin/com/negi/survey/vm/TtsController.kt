@@ -76,6 +76,9 @@ internal fun shouldAutoPlayQuestion(
     speechTranscribing: Boolean = false
 ): Boolean = autoPlayEnabled && !speechRecording && !speechTranscribing
 
+/** Enforces Kiambu's Q1/Q2 no-read instructions while preserving other nodes' legacy replay. */
+internal fun Node.allowsManualQuestionReplay(): Boolean = readAloud || id !in setOf("Q01", "Q02")
+
 /** Performs the action represented by the question speaker button. */
 internal fun toggleQuestionSpeaker(
     speaker: QuestionSpeaker,
@@ -329,7 +332,7 @@ class TtsController internal constructor(
         }
 
         _error.value = null
-        val result = tts.speak(trimmed, TextToSpeech.QUEUE_FLUSH, Bundle(), utteranceId)
+        val result = tts.speak(questionSpeechInput(trimmed, utteranceId), TextToSpeech.QUEUE_FLUSH, Bundle(), utteranceId)
         if (result == TextToSpeech.ERROR) {
             Log.e(TAG, "speak() returned ERROR for utteranceId=$utteranceId")
             reportFailure("Text-to-speech failed to start")
