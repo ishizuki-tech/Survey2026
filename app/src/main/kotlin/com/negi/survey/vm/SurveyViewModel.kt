@@ -87,7 +87,10 @@ data class Node(
     val specialOptions: List<String> = emptyList(),
     val numericRoutes: List<NumericRoute> = emptyList(),
     val nextId: String? = null,
-    val nextIdByAnswer: Map<String, String> = emptyMap()
+    val nextIdByAnswer: Map<String, String> = emptyMap(),
+    val interviewerInstruction: String = "",
+    val voiceInput: Boolean = false,
+    val answerRequired: Boolean = true,
 )
 
 data class NumericRoute(
@@ -637,6 +640,19 @@ open class SurveyViewModel(
         answerTraceIds.consumeVoiceAccepted(questionId)
 
     fun getAnswer(key: String): String = answers.value[key.trim()].orEmpty()
+
+    /** Accepts plain dictation only for its still-visible question and survey visit. */
+    @Synchronized
+    internal fun acceptTextTranscript(prompt: RecordingPrompt, presentation: Long, text: String): Boolean {
+        val node = currentNode.value
+        if (node.type != NodeType.TEXT || !node.voiceInput ||
+            prompt.surveyId != surveyUuid.value || prompt.questionId != node.id ||
+            prompt.kind != RecordingPrompt.Kind.ORIGINAL || prompt.text != node.question ||
+            prompt.branchRevision != nodeStateRevision(node.id) ||
+            presentation != questionPresentation.value || text.isBlank()) return false
+        setAnswer(text, node.id)
+        return true
+    }
 
     fun clearAnswer(key: String) {
         _answers.update { old ->
@@ -1487,6 +1503,9 @@ open class SurveyViewModel(
             question = this.question,
             options = this.options,
             readAloud = this.readAloud,
+            interviewerInstruction = this.interviewerInstruction,
+            voiceInput = this.voiceInput,
+            answerRequired = this.answerRequired,
             otherTextOption = this.otherTextOption?.trim()?.takeIf { it.isNotEmpty() },
             specialOptions = this.specialOptions.map { it.trim() }.filter { it.isNotEmpty() },
             numericRoutes = this.numericRoutes.mapNotNull { route ->

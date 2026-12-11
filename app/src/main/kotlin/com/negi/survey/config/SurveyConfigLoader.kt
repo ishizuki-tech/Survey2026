@@ -901,6 +901,15 @@ data class SurveyConfig(
                 }
             }
 
+            if (node.voiceInput && node.nodeType() != NodeType.TEXT) {
+                issues += "node '${node.id}' voice_input is supported only for TEXT"
+            }
+            if (!node.answerRequired && node.nodeType() != NodeType.SINGLE_CHOICE) {
+                issues += "node '${node.id}' answer_required=false is supported only for SINGLE_CHOICE"
+            }
+            if (!node.answerRequired && node.nextIdByAnswer.isNotEmpty()) {
+                issues += "node '${node.id}' optional choices cannot define conditional answer routes"
+            }
             if (node.otherTextOption != null) {
                 when {
                     node.nodeType() != NodeType.SINGLE_CHOICE ->
@@ -1147,6 +1156,10 @@ data class NodeDTO(
     val nextId: String? = null,
     val nextIdByAnswer: Map<String, String> = emptyMap(),
     @SerialName("required_component_catalog") val requiredComponentCatalog: List<RequiredComponent> = emptyList(),
+    /** Interviewer-only text; never part of question speech or assessment input. */
+    @SerialName("interviewer_instruction") val interviewerInstruction: String = "",
+    @SerialName("voice_input") val voiceInput: Boolean = false,
+    @SerialName("answer_required") val answerRequired: Boolean = true,
 ) {
     fun nodeType(): NodeType = NodeType.from(type)
 }

@@ -197,6 +197,7 @@ import com.negi.survey.vm.ProcessTtsReadiness
 import com.negi.survey.vm.TtsReadinessStore
 import com.negi.survey.vm.TtsReadinessKey
 import com.negi.survey.vm.TtsController
+import com.negi.survey.vm.allowsManualQuestionReplay
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.negi.survey.screens.TtsEngineMissingScreen
 import com.negi.survey.vm.isTtsEngineInstalled
@@ -1432,7 +1433,9 @@ internal fun SurveyNavHost(
     )
 
     fun replayQuestion(nodeId: String, question: String) {
-        if (ttsEnabled && playbackLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+        if (ttsEnabled && vmSurvey.currentNodeId == nodeId && vmSurvey.currentNode.value.allowsManualQuestionReplay() &&
+            !speechController.isRecording.value && !speechController.isTranscribing.value &&
+            playbackLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
             if (!ttsController.isReady.value) vmSurvey.noteQueuedOrdinaryReplay(nodeId)
             toggleQuestionSpeaker(ttsController, question, nodeId)
         }
@@ -1616,7 +1619,16 @@ internal fun SurveyNavHost(
                         onNext = nextQuestion,
                         onBack = previousQuestion,
                         onReplay = { replayQuestion(node.id, node.question) },
-                        isSpeaking = ttsSpeaking
+                        isSpeaking = ttsSpeaking,
+                        interviewerInstruction = node.interviewerInstruction,
+                        inputEnabled = !speechRecording && !speechTranscribing,
+                        voiceControls = {
+                            if (node.voiceInput && voiceEnabled) {
+                                com.negi.survey.screens.TranscriptionOnlyInput(
+                                    vmSurvey, speechController, ttsController, microphonePermission
+                                )
+                            }
+                        },
                     )
                 }
 
@@ -1634,11 +1646,18 @@ internal fun SurveyNavHost(
                         onSelect = { vmSurvey.setSingleChoice(it) },
                         otherTextOption = node.otherTextOption,
                         initialOtherText = node.decomposeSingleChoiceAnswer(answers[node.id]).otherText,
+                        answerRequired = node.answerRequired,
+                        interviewerInstruction = node.interviewerInstruction,
+                        replayEnabled = node.allowsManualQuestionReplay(),
                         onSubmit = submit@{ selection, otherText ->
                             if (speechController.isTranscribing.value || vmAI.blocksNavigation()) return@submit
                             node.composeSingleChoiceAnswer(selection, otherText)?.let { answer ->
                                 runCatching { ttsController.stop() }
                                 vmSurvey.submitSingleChoiceAnswer(answer, node.id)
+                            }
+                            if (!node.answerRequired && selection == null) {
+                                vmSurvey.clearAnswer(node.id)
+                                nextQuestion()
                             }
                         },
                         onBack = previousQuestion,
@@ -1660,6 +1679,7 @@ internal fun SurveyNavHost(
                         question = node.question,
                         value = answer,
                         specialOptions = node.specialOptions,
+                        interviewerInstruction = node.interviewerInstruction,
                         onValueChange = { vmSurvey.setAnswer(it.filter(Char::isDigit), node.id) },
                         onSpecialSelect = { vmSurvey.setAnswer(it, node.id) },
                         canSubmit = node.isValidNumberAnswer(answer),
@@ -1924,6 +1944,15 @@ private fun StopNodeScreen(
     }
 }
 
+/** Separate visual treatment prevents interviewer instructions from becoming spoken question text. */
+@Composable
+internal fun InterviewerGuidance(text: String) {
+    if (text.isBlank()) return
+    Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small) {
+        Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(12.dp))
+    }
+}
+
 @Composable
 internal fun TextNodeScreen(
     title: String,
@@ -1934,7 +1963,10 @@ internal fun TextNodeScreen(
     onNext: () -> Unit,
     onBack: () -> Unit,
     onReplay: () -> Unit = {},
-    isSpeaking: Boolean = false
+    isSpeaking: Boolean = false,
+    interviewerInstruction: String = "",
+    inputEnabled: Boolean = true,
+    voiceControls: @Composable () -> Unit = {},
 ) {
     val backplate = outdoorBackplate()
     val scroll = rememberScrollState()
@@ -1980,9 +2012,12 @@ internal fun TextNodeScreen(
                     QuestionPlaybackButton(onReplay, isSpeaking)
                 }
 
+                InterviewerGuidance(interviewerInstruction)
+                voiceControls()
                 SurveyQuestionTextField(
                     questionId = questionId,
                     value = value,
+                    enabled = inputEnabled,
                     onValueChange = onValueChange,
                     autoFocus = true,
                     minLines = 3
@@ -1993,7 +2028,9 @@ internal fun TextNodeScreen(
                 SurveyNavigationButtons(
                     primaryLabel = "Next",
                     onPrimary = onNext,
+                    primaryEnabled = inputEnabled,
                     secondaryLabel = "Back",
+                    secondaryEnabled = inputEnabled,
                     onSecondary = onBack
                 )
             }
@@ -2015,7 +2052,10 @@ internal fun SingleChoiceNodeScreen(
     onBack: () -> Unit,
     onReplay: () -> Unit = {},
     isSpeaking: Boolean = false,
-    consentScroll: ConsentScrollState? = null
+    consentScroll: ConsentScrollState? = null,
+    interviewerInstruction: String = "",
+    answerRequired: Boolean = true,
+    replayEnabled: Boolean = true,
 ) {
     val isConsent = consentScroll != null
     val backplate = outdoorBackplate()
@@ -2075,7 +2115,7 @@ internal fun SingleChoiceNodeScreen(
                     } else {
                         Spacer(Modifier.weight(1f))
                     }
-                    QuestionPlaybackButton(onReplay, isSpeaking)
+                    if (replayEnabled) QuestionPlaybackButton(onReplay, isSpeaking)
                 }
 
                 Text(
@@ -2086,6 +2126,7 @@ internal fun SingleChoiceNodeScreen(
                 )
 
                 Spacer(Modifier.height(8.dp))
+                InterviewerGuidance(interviewerInstruction)
 
                 if (options.isEmpty()) {
                     Text(
@@ -2119,8 +2160,8 @@ internal fun SingleChoiceNodeScreen(
                 SurveyNavigationButtons(
                     primaryLabel = "Next",
                     onPrimary = { onSubmit(selected, otherText) },
-                    primaryEnabled = selected != null &&
-                            (selected != otherTextOption || otherText.isNotBlank()),
+                    primaryEnabled = (!answerRequired && selected == null) ||
+                            (selected != null && (selected != otherTextOption || otherText.isNotBlank())),
                     secondaryLabel = "Back",
                     onSecondary = onBack
                 )
@@ -2143,6 +2184,7 @@ internal fun NumberNodeScreen(
     onBack: () -> Unit,
     onReplay: () -> Unit = {},
     isSpeaking: Boolean = false,
+    interviewerInstruction: String = "",
 ) {
     val backplate = outdoorBackplate()
     val scroll = rememberScrollState()
@@ -2197,6 +2239,7 @@ internal fun NumberNodeScreen(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 )
 
+                InterviewerGuidance(interviewerInstruction)
                 specialOptions.forEach { option ->
                     val isSelected = value == option
                     AnswerOption(
@@ -2312,6 +2355,7 @@ private fun SurveyQuestionTextField(
     singleLine: Boolean = false,
     minLines: Int = 1,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    enabled: Boolean = true,
 ) {
     val focusRequester = remember(questionId) { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -2336,6 +2380,7 @@ private fun SurveyQuestionTextField(
 
     OutlinedTextField(
         value = editorValue,
+        enabled = enabled,
         onValueChange = { updated ->
             val textChanged = updated.text != editorState.text
             editorState = updated

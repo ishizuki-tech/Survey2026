@@ -39,13 +39,14 @@ internal fun SurveyQuestionAutoRead(
     val owner = remember(survey, presentation) { survey.questionSpeechOwner() }
     val node by survey.currentNode.collectAsState()
     val isAi = owner.nodeType == NodeType.AI
+    val usesVoiceInput = isAi || node.voiceInput
     val conversation = if (isAi) {
         remember(ai, owner.session, owner.nodeId) {
             ai.conversationStateFlow("sid=${owner.session}|nid=${owner.nodeId}")
         }
     } else null
-    val recording = if (isAi) speech?.isRecording?.collectAsState()?.value == true else false
-    val transcribing = if (isAi) speech?.isTranscribing?.collectAsState()?.value == true else false
+    val recording = if (usesVoiceInput) speech?.isRecording?.collectAsState()?.value == true else false
+    val transcribing = if (usesVoiceInput) speech?.isTranscribing?.collectAsState()?.value == true else false
 
     val target = when (owner.nodeType) {
         NodeType.AI -> {
@@ -73,8 +74,8 @@ internal fun SurveyQuestionAutoRead(
         lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) &&
         shouldAutoPlayQuestion(
             enabled,
-            isAi && speech?.isRecording?.value == true,
-            isAi && speech?.isTranscribing?.value == true
+            usesVoiceInput && speech?.isRecording?.value == true,
+            usesVoiceInput && speech?.isTranscribing?.value == true
         )
 
     fun logResult(accepted: Boolean) {
