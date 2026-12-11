@@ -2,6 +2,13 @@ package com.negi.survey
 
 import android.text.Spanned
 import android.text.style.TtsSpan
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.lifecycle.ViewModel
@@ -29,6 +36,8 @@ class QuestionnaireInputInstrumentationTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val speech = FakeSpeech()
     private lateinit var survey: SurveyViewModel
+    private lateinit var backDispatcher: OnBackPressedDispatcher
+    private var mounted by mutableStateOf(true)
     private var requests = 0
     private val spoken = mutableListOf<String>()
     private val speaker = mockk<TtsController>(relaxed = true).also {
@@ -51,6 +60,8 @@ class QuestionnaireInputInstrumentationTest {
             override fun <T : ViewModel> create(modelClass: Class<T>): T = speaker as T
         }
         rule.setContent {
+            if (!mounted) return@setContent
+            backDispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
             SurveyNavTheme {
                 SurveyNavHost(
                     vmSurvey = survey, vmAI = ai, backStack = stack,
@@ -107,6 +118,92 @@ class QuestionnaireInputInstrumentationTest {
         }
     }
 
+    @Test fun actionsImmediatelyAfterProducerIdleCannotBeatTranscriptAdmission() {
+        host("survey_config10.yaml", "Q04")
+        // Capture real action callbacks before recording. Invoking them directly avoids
+        // performClick/performTextReplacement waiting for the admission effect to become idle.
+        val next = checkNotNull(rule.onNodeWithText("Next").fetchSemanticsNode().config[SemanticsActions.OnClick].action)
+        val back = checkNotNull(rule.onNodeWithText("Back").fetchSemanticsNode().config[SemanticsActions.OnClick].action)
+        val edit = checkNotNull(rule.onNode(hasSetTextAction()).fetchSemanticsNode().config[SemanticsActions.SetText].action)
+        val record = checkNotNull(rule.onNodeWithText("Record answer").fetchSemanticsNode().config[SemanticsActions.OnClick].action)
+        rule.onNodeWithText("Record answer").performScrollTo().performClick()
+        rule.onNodeWithText("Stop recording").performClick()
+        rule.runOnIdle {
+            val owner = checkNotNull(survey.pendingTextTranscript.value)
+            speech.complete("Completed result")
+            // All actions run in this same main-thread call, before LaunchedEffect can admit.
+            next()
+            back()
+            edit(AnnotatedString("Premature edit"))
+            record()
+            backDispatcher.onBackPressed()
+            assertSame(owner, survey.pendingTextTranscript.value)
+            assertEquals("Q04", survey.currentNodeId)
+            assertEquals("", survey.getAnswer("Q04"))
+            assertEquals(1, speech.starts)
+            assertEquals("Completed result", speech.partialText.value)
+        }
+        rule.waitForIdle()
+        rule.runOnIdle {
+            assertNull(survey.pendingTextTranscript.value)
+            assertEquals("Completed result", survey.getAnswer("Q04"))
+        }
+        rule.onNode(hasSetTextAction()).performTextReplacement("Edit after admission")
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle { assertEquals("Edit after admission", survey.getAnswer("Q04")) }
+    }
+
+    @Test fun pendingAdmissionSurvivesHostCompositionRecreation() {
+        host("survey_config_sw_10.yaml", "Q04")
+        rule.onNodeWithText("Record answer").performScrollTo().performClick()
+        rule.onNodeWithText("Stop recording").performClick()
+        val owner = rule.runOnIdle { checkNotNull(survey.pendingTextTranscript.value) }
+        rule.runOnIdle { mounted = false }
+        rule.waitForIdle()
+        rule.runOnIdle {
+            speech.complete("Mahindi na maharagwe")
+            assertSame(owner, survey.pendingTextTranscript.value)
+            survey.advanceToNext()
+            assertEquals("Q04", survey.currentNodeId)
+            mounted = true
+        }
+        rule.waitForIdle()
+        rule.runOnIdle {
+            assertNull(survey.pendingTextTranscript.value)
+            assertEquals("Mahindi na maharagwe", survey.getAnswer("Q04"))
+        }
+    }
+
+    @Test fun failedStartAndCancelledTranscriptionDoNotLeaveInputLocked() {
+        host("survey_config10.yaml", "Q04")
+        rule.onNode(hasSetTextAction()).performTextReplacement("Typed fallback")
+        rule.runOnIdle { speech.failStart = true }
+        rule.onNodeWithText("Record answer").performScrollTo().performClick()
+        rule.runOnIdle {
+            assertNull(survey.pendingTextTranscript.value)
+            assertFalse(survey.navigationLocked())
+            speech.failStart = false
+        }
+        rule.onNodeWithText("Record answer").performClick()
+        // System Back can still stop active capture, but cannot leave the pending question.
+        rule.runOnIdle { backDispatcher.onBackPressed() }
+        rule.runOnIdle {
+            assertFalse(speech.isRecording.value)
+            assertTrue(speech.isTranscribing.value)
+            assertEquals("Q04", survey.currentNodeId)
+            speech.errorMessage.value = "Cancelled"
+            speech.complete("Do not admit this partial result")
+        }
+        rule.waitForIdle()
+        rule.runOnIdle {
+            assertNull(survey.pendingTextTranscript.value)
+            assertFalse(survey.navigationLocked())
+            assertEquals("Typed fallback", survey.getAnswer("Q04"))
+        }
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle { assertEquals("Q05", survey.currentNodeId) }
+    }
+
     @Test fun guidanceIsVisibleAndQ1Q2HaveNoPlaybackOrAutoplay() {
         host("survey_config10.yaml", "Q01")
         rule.onNodeWithText("INTERVIEWER: SELECT", substring = true).assertExists()
@@ -152,9 +249,14 @@ class QuestionnaireInputInstrumentationTest {
         override val errorMessage = MutableStateFlow<String?>(null)
         override var recordingPrompt: RecordingPrompt? = null
         var starts = 0
+        var failStart = false
         override fun startRecording() = error("A frozen prompt is required")
         override fun startRecording(prompt: RecordingPrompt) {
             starts++
+            if (failStart) {
+                errorMessage.value = "Could not start the microphone"
+                return
+            }
             recordingPrompt = prompt
             partialText.value = ""
             errorMessage.value = null

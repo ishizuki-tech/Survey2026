@@ -3,7 +3,6 @@ package com.negi.survey.screens
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.negi.survey.MicrophonePermissionNotice
 import com.negi.survey.MicrophonePermissionState
@@ -26,19 +25,18 @@ internal fun TranscriptionOnlyInput(
     val transcribing by speech.isTranscribing.collectAsStateWithLifecycle()
     val transcript by speech.partialText.collectAsStateWithLifecycle()
     val error by speech.errorMessage.collectAsStateWithLifecycle()
+    val admission by survey.pendingTextTranscript.collectAsStateWithLifecycle()
     val prompt = RecordingPrompt(
         surveyId, node.id, RecordingPrompt.Kind.ORIGINAL, node.question,
         branchRevision = survey.nodeStateRevision(node.id),
     )
-    // Survives composition recreation without accepting a different visit's transcript.
-    var awaitingTranscript by rememberSaveable(surveyId, node.id, presentation) { mutableStateOf(false) }
-
-    LaunchedEffect(recording, transcribing, transcript, error, awaitingTranscript) {
-        if (awaitingTranscript && !speech.isRecording.value && !speech.isTranscribing.value) {
-            if (speech.recordingPrompt == prompt && speech.errorMessage.value == null) {
-                survey.acceptTextTranscript(prompt, presentation, speech.partialText.value)
-            }
-            awaitingTranscript = false
+    LaunchedEffect(recording, transcribing, transcript, error, admission) {
+        val owner = admission
+        if (owner != null && !speech.isRecording.value && !speech.isTranscribing.value) {
+            survey.finishTextTranscript(
+                owner, speech.recordingPrompt,
+                speech.partialText.value.takeIf { speech.errorMessage.value == null },
+            )
         }
     }
 
@@ -49,12 +47,19 @@ internal fun TranscriptionOnlyInput(
             if (speech.isRecording.value) {
                 speech.stopRecording()
             } else if (!speech.isTranscribing.value && !survey.navigationLocked() && permission?.refresh() != false) {
-                toggleSpeechRecordingWithTtsInterlock(speech, speaker, prompt)
-                awaitingTranscript = speech.isRecording.value && speech.recordingPrompt == prompt
+                val owner = survey.beginTextTranscript(prompt, presentation) ?: return@TextButton
+                try {
+                    toggleSpeechRecordingWithTtsInterlock(speech, speaker, prompt)
+                } finally {
+                    // Permission loss, a busy recorder, or a thrown start must not strand the lease.
+                    if (!speech.isRecording.value || speech.recordingPrompt != prompt) {
+                        survey.finishTextTranscript(owner, null, null)
+                    }
+                }
             }
         },
     ) {
-        Text(if (recording) "Stop recording" else if (transcribing) "Transcribing…" else "Record answer")
+        Text(if (recording) "Stop recording" else if (transcribing || admission != null) "Transcribing…" else "Record answer")
     }
     if (error != null) Text(error.orEmpty())
 }

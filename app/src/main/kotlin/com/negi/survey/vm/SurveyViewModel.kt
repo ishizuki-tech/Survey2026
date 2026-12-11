@@ -476,6 +476,12 @@ open class SurveyViewModel(
     private val _answers = MutableStateFlow<Map<String, String>>(LinkedHashMap())
     val answers: StateFlow<Map<String, String>> = _answers.asStateFlow()
 
+    /** One recording's admission lease, retained with the survey across Activity recreation. */
+    internal class TextTranscriptAdmission(val prompt: RecordingPrompt, val presentation: Long)
+
+    private val _pendingTextTranscript = MutableStateFlow<TextTranscriptAdmission?>(null)
+    internal val pendingTextTranscript = _pendingTextTranscript.asStateFlow()
+
     private val _submittedAiOriginals = MutableStateFlow<Set<String>>(emptySet())
     internal val submittedAiOriginals = _submittedAiOriginals.asStateFlow()
 
@@ -572,6 +578,7 @@ open class SurveyViewModel(
     @Synchronized
     fun setAnswer(text: String, key: String) {
         val id = key.trim()
+        if (_pendingTextTranscript.value?.prompt?.questionId == id) return
         if (id in inactiveBranchNodes) return
         val node = graph[id]
         if (branchStateStore != null &&
@@ -641,20 +648,45 @@ open class SurveyViewModel(
 
     fun getAnswer(key: String): String = answers.value[key.trim()].orEmpty()
 
-    /** Accepts plain dictation only for its still-visible question and survey visit. */
+    /** Locks actions before starting capture; each recording receives a distinct admission owner. */
     @Synchronized
-    internal fun acceptTextTranscript(prompt: RecordingPrompt, presentation: Long, text: String): Boolean {
-        val node = currentNode.value
-        if (node.type != NodeType.TEXT || !node.voiceInput ||
-            prompt.surveyId != surveyUuid.value || prompt.questionId != node.id ||
-            prompt.kind != RecordingPrompt.Kind.ORIGINAL || prompt.text != node.question ||
-            prompt.branchRevision != nodeStateRevision(node.id) ||
-            presentation != questionPresentation.value || text.isBlank()) return false
-        setAnswer(text, node.id)
-        return true
+    internal fun beginTextTranscript(prompt: RecordingPrompt, presentation: Long): TextTranscriptAdmission? {
+        if (navigationLocked() || !ownsTextTranscript(prompt, presentation)) return null
+        return TextTranscriptAdmission(prompt, presentation).also { _pendingTextTranscript.value = it }
     }
 
+    private fun ownsTextTranscript(prompt: RecordingPrompt, presentation: Long): Boolean {
+        val node = currentNode.value
+        return node.type == NodeType.TEXT && node.voiceInput &&
+            prompt.surveyId == surveyUuid.value && prompt.questionId == node.id &&
+            prompt.kind == RecordingPrompt.Kind.ORIGINAL && prompt.text == node.question &&
+            prompt.branchRevision == nodeStateRevision(node.id) &&
+            presentation == questionPresentation.value
+    }
+
+    /** Publishes the owned answer before unlocking. Null text explicitly discards a failed/cancelled result. */
+    @Synchronized
+    internal fun finishTextTranscript(
+        admission: TextTranscriptAdmission,
+        capturedPrompt: RecordingPrompt?,
+        text: String?,
+    ): Boolean {
+        if (_pendingTextTranscript.value !== admission) return false
+        return try {
+            if (capturedPrompt != admission.prompt || text.isNullOrBlank() ||
+                !ownsTextTranscript(admission.prompt, admission.presentation)) false
+            else {
+                _answers.update { old -> old.mutableLinked().apply { put(admission.prompt.questionId, text) } }
+                true
+            }
+        } finally {
+            _pendingTextTranscript.value = null
+        }
+    }
+
+    @Synchronized
     fun clearAnswer(key: String) {
+        if (_pendingTextTranscript.value?.prompt?.questionId == key.trim()) return
         _answers.update { old ->
             old.mutableLinked().apply { remove(key.trim()) }
         }
@@ -1290,7 +1322,7 @@ open class SurveyViewModel(
 
     @Synchronized
     internal fun navigationLocked(): Boolean = branchCommitPending || branchCommitFailed ||
-        transcriptionState?.value == true || aiNavigationLocked()
+        _pendingTextTranscript.value != null || transcriptionState?.value == true || aiNavigationLocked()
 
     @Synchronized
     fun goto(nodeId: String) {

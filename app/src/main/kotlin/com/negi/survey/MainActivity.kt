@@ -1311,6 +1311,7 @@ internal fun SurveyNavHost(
 
     val speechTranscribing by speechController.isTranscribing.collectAsStateWithLifecycle()
     val speechRecording by speechController.isRecording.collectAsStateWithLifecycle()
+    val pendingTextTranscript by vmSurvey.pendingTextTranscript.collectAsStateWithLifecycle()
     val slmLoading by vmAI.loading.collectAsStateWithLifecycle()
     val slmRunning by vmAI.executionRunning.collectAsStateWithLifecycle()
     val submissionPending by vmAI.submissionPending.collectAsStateWithLifecycle()
@@ -1343,7 +1344,7 @@ internal fun SurveyNavHost(
             },
         )
     }
-    val navigationLocked = speechTranscribing || slmLoading || slmRunning || submissionPending
+    val navigationLocked = speechTranscribing || pendingTextTranscript != null || slmLoading || slmRunning || submissionPending
     SideEffect {
         vmSurvey.bindNavigationToProcessing(speechController.isTranscribing, vmAI::blocksNavigation)
     }
@@ -1450,7 +1451,14 @@ internal fun SurveyNavHost(
         vmSurvey.backToPrevious()
     }
 
+    fun canStopTextRecording() = vmSurvey.pendingTextTranscript.value != null &&
+        speechController.isRecording.value && !speechController.isTranscribing.value && !vmAI.blocksNavigation()
+
     fun systemBack() {
+        if (canStopTextRecording()) {
+            speechController.stopRecording()
+            return
+        }
         if (navigationLockedNow() || !vmSurvey.canGoBack.value) return
         runCatching { speechController.stopRecording() }
         // A Back press while recording can stop capture. A second press can leave once it settles.
@@ -1621,7 +1629,7 @@ internal fun SurveyNavHost(
                         onReplay = { replayQuestion(node.id, node.question) },
                         isSpeaking = ttsSpeaking,
                         interviewerInstruction = node.interviewerInstruction,
-                        inputEnabled = !speechRecording && !speechTranscribing,
+                        inputEnabled = !speechRecording && !speechTranscribing && pendingTextTranscript == null,
                         voiceControls = {
                             if (node.voiceInput && voiceEnabled) {
                                 com.negi.survey.screens.TranscriptionOnlyInput(
@@ -1791,7 +1799,7 @@ internal fun SurveyNavHost(
             override fun handleOnBackPressed() {
                 val blocked = gestureStartedWhileLocked || navigationLockedNow()
                 gestureStartedWhileLocked = false
-                if (blocked) return
+                if (blocked && !canStopTextRecording()) return
                 if (vmSurvey.canGoBack.value) {
                     latestBack()
                 } else {

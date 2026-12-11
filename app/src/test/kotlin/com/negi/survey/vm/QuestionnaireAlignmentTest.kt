@@ -10,6 +10,7 @@ import io.mockk.every
 import io.mockk.mockkStatic
 import java.io.File
 import kotlinx.serialization.json.*
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -73,13 +74,14 @@ class QuestionnaireAlignmentTest {
                 survey.currentNode.value.question, branchRevision = survey.nodeStateRevision(id))
             val visit = survey.questionPresentation.value
             val answer = "Mahindi, maharagwe, kunde; ng'ombe, mbuzi na kuku — all names retained."
-            assertTrue(survey.acceptTextTranscript(prompt, visit, answer))
+            val admission = checkNotNull(survey.beginTextTranscript(prompt, visit))
+            assertTrue(survey.finishTextTranscript(admission, prompt, answer))
             assertEquals(answer, survey.getAnswer(id))
             survey.setAnswer("$answer Edited.", id)
             survey.advanceToNext()
             survey.backToPrevious()
             assertEquals("$answer Edited.", survey.getAnswer(id))
-            assertFalse(survey.acceptTextTranscript(prompt, visit, "Late result"))
+            assertFalse(survey.finishTextTranscript(admission, prompt, "Late result"))
             assertEquals("$answer Edited.", survey.getAnswer(id))
         }
         assertTrue(survey.followups.value.isEmpty())
@@ -96,13 +98,14 @@ class QuestionnaireAlignmentTest {
             node.question, branchRevision = survey.nodeStateRevision(node.id))
         val visit = survey.questionPresentation.value
         survey.setAnswer("Typed fallback", node.id)
-        assertFalse(survey.acceptTextTranscript(prompt.copy(surveyId = "old-survey"), visit, "Wrong"))
-        assertFalse(survey.acceptTextTranscript(prompt.copy(questionId = "Q05"), visit, "Wrong"))
-        assertFalse(survey.acceptTextTranscript(prompt.copy(branchRevision = 99), visit, "Wrong"))
-        assertFalse(survey.acceptTextTranscript(prompt, visit, ""))
+        assertNull(survey.beginTextTranscript(prompt.copy(surveyId = "old-survey"), visit))
+        assertNull(survey.beginTextTranscript(prompt.copy(questionId = "Q05"), visit))
+        assertNull(survey.beginTextTranscript(prompt.copy(branchRevision = 99), visit))
+        val admission = checkNotNull(survey.beginTextTranscript(prompt, visit))
+        assertFalse(survey.finishTextTranscript(admission, prompt, ""))
         assertEquals("Typed fallback", survey.getAnswer(node.id))
         survey.goto("Pre2")
-        assertFalse(survey.acceptTextTranscript(prompt, visit, "Wrong"))
+        assertNull(survey.beginTextTranscript(prompt, visit))
         assertEquals("", survey.getAnswer("Pre2"))
     }
 
@@ -125,6 +128,91 @@ class QuestionnaireAlignmentTest {
             .contains("PRIVATE INTERVIEWER GUIDANCE"))
         assertFalse(other.getFollowupPrompt("Q07", "Question", "Answer", "{}").contains("PRIVATE INTERVIEWER GUIDANCE"))
     }
+
+    @Test fun idle_controller_does_not_unlock_actions_before_owned_transcript_admission() = scenario { _, survey ->
+        survey.goto("Q04")
+        survey.setAnswer("Typed draft", "Q04")
+        val prompt = textPrompt(survey)
+        val visit = survey.questionPresentation.value
+        val transcribing = MutableStateFlow(false)
+        survey.bindNavigationToProcessing(transcribing)
+        val admission = checkNotNull(survey.beginTextTranscript(prompt, visit))
+        transcribing.value = true
+        // Exact reported window: producer is idle, while the UI's admission effect has not run.
+        transcribing.value = false
+        assertTrue(survey.navigationLocked())
+        survey.advanceToNext()
+        survey.backToPrevious()
+        survey.goto("Q05")
+        survey.replaceTo("Q05")
+        survey.resetToStart()
+        survey.setAnswer("Premature edit", "Q04")
+        survey.clearAnswer("Q04")
+        assertNull(survey.beginTextTranscript(prompt, visit))
+        assertEquals("Q04", survey.currentNodeId)
+        assertEquals("Typed draft", survey.getAnswer("Q04"))
+        assertSame(admission, survey.pendingTextTranscript.value)
+
+        assertTrue(survey.finishTextTranscript(admission, prompt, "Full completed transcript"))
+        assertFalse(survey.navigationLocked())
+        assertEquals("Full completed transcript", survey.getAnswer("Q04"))
+        survey.setAnswer("Edit after admission", "Q04")
+        assertFalse(survey.finishTextTranscript(admission, prompt, "Late duplicate"))
+        assertEquals("Edit after admission", survey.getAnswer("Q04"))
+        survey.advanceToNext()
+        assertEquals("Q05", survey.currentNodeId)
+        survey.backToPrevious()
+        assertEquals("Edit after admission", survey.getAnswer("Q04"))
+    }
+
+    @Test fun admission_survives_activity_reattachment_and_stale_completion_cannot_release_next_recording() = scenario { _, survey ->
+        survey.goto("Q04")
+        val prompt = textPrompt(survey)
+        val visit = survey.questionPresentation.value
+        val first = checkNotNull(survey.beginTextTranscript(prompt, visit))
+        // The existing retained ViewModel is attached to the recreated Activity's navigation stack.
+        survey.attachNavigation(NavBackStack<NavKey>(FlowHome, FlowText))
+        assertSame(first, survey.pendingTextTranscript.value)
+        survey.advanceToNext()
+        assertEquals("Q04", survey.currentNodeId)
+        assertTrue(survey.finishTextTranscript(first, prompt, "First recording"))
+
+        val second = checkNotNull(survey.beginTextTranscript(prompt, visit))
+        assertNotSame(first, second)
+        assertFalse(survey.finishTextTranscript(first, prompt, "Old recording callback"))
+        assertSame(second, survey.pendingTextTranscript.value)
+        assertTrue(survey.navigationLocked())
+        assertEquals("First recording", survey.getAnswer("Q04"))
+        assertTrue(survey.finishTextTranscript(second, prompt, "Second recording"))
+        assertFalse(survey.navigationLocked())
+        assertEquals("Second recording", survey.getAnswer("Q04"))
+    }
+
+    @Test fun failed_cancelled_empty_or_mismatched_results_release_only_their_lease_and_keep_typed_answer() = scenario { _, survey ->
+        survey.goto("Q04")
+        survey.setAnswer("Keep typed answer", "Q04")
+        val prompt = textPrompt(survey)
+        for ((captured, result) in listOf(
+            null to null, // Failed start or explicit cancellation/discard.
+            prompt to null, // Controller error: successful-looking partial text is not admitted.
+            prompt to "", // Empty result.
+            prompt.copy(questionId = "Q05") to "Wrong owner",
+        )) {
+            val admission = checkNotNull(survey.beginTextTranscript(prompt, survey.questionPresentation.value))
+            assertFalse(survey.finishTextTranscript(admission, captured, result))
+            assertNull(survey.pendingTextTranscript.value)
+            assertFalse(survey.navigationLocked())
+            assertEquals("Keep typed answer", survey.getAnswer("Q04"))
+        }
+        survey.setAnswer("Typing still works", "Q04")
+        survey.advanceToNext()
+        assertEquals("Q05", survey.currentNodeId)
+    }
+
+    private fun textPrompt(survey: SurveyViewModel) = RecordingPrompt(
+        survey.surveyUuid.value, survey.currentNodeId, RecordingPrompt.Kind.ORIGINAL,
+        survey.currentNode.value.question, branchRevision = survey.nodeStateRevision(survey.currentNodeId),
+    )
 
     @Test fun phone_marking_targets_only_intro_contact_in_both_languages_and_playback_paths() {
         assets.forEach { asset ->
