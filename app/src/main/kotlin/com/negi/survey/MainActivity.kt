@@ -1678,8 +1678,9 @@ internal fun SurveyNavHost(
                 entry<FlowNumber> {
                     val node by vmSurvey.currentNode.collectAsStateWithLifecycle()
                     val answers by vmSurvey.answers.collectAsStateWithLifecycle()
+                    val drafts by vmSurvey.numberDrafts.collectAsStateWithLifecycle()
                     val ttsSpeaking by ttsController.isSpeaking.collectAsStateWithLifecycle()
-                    val answer = answers[node.id].orEmpty()
+                    val answer = drafts[node.id] ?: answers[node.id].orEmpty()
 
                     NumberNodeScreen(
                         questionId = node.id,
@@ -1688,10 +1689,16 @@ internal fun SurveyNavHost(
                         value = answer,
                         specialOptions = node.specialOptions,
                         interviewerInstruction = node.interviewerInstruction,
-                        onValueChange = { vmSurvey.setAnswer(it.filter(Char::isDigit), node.id) },
-                        onSpecialSelect = { vmSurvey.setAnswer(it, node.id) },
+                        onValueChange = { vmSurvey.updateNumberDraft(it.filter(Char::isDigit), node.id) },
+                        onSpecialSelect = { vmSurvey.updateNumberDraft(it, node.id) },
                         canSubmit = node.isValidNumberAnswer(answer),
-                        onNext = nextQuestion,
+                        onNext = {
+                            if (vmSurvey.currentNodeId == node.id &&
+                                !speechController.isTranscribing.value && !vmAI.blocksNavigation()) {
+                                runCatching { ttsController.stop() }
+                                vmSurvey.submitNumberAnswer(node.id)
+                            }
+                        },
                         onBack = previousQuestion,
                         onReplay = { replayQuestion(node.id, node.question) },
                         isSpeaking = ttsSpeaking,

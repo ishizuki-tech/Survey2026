@@ -77,6 +77,228 @@ class SurveyBranchInvalidationTest(private val asset: String, private val yes: S
         block(vm)
     }
 
+    @Test fun numericScreenOutInvalidatesDownstreamIncompleteExport() = scenario { vm ->
+        vm.setAnswer("3", "Q06")
+        vm.setAnswer("Downstream maize answer", "Q07")
+        val finalized = SurveyExportJsonBuilder.build(vm.createFinalizationSnapshot(), "original")
+        vm.goto("Q06")
+        vm.setAnswer("2", "Q06")
+        vm.advanceToNext()
+        assertEquals("Done", vm.currentNodeId)
+        assertEquals("", vm.getAnswer("Q07"))
+        assertClean(vm)
+        val snapshot = vm.createFinalizationSnapshot(SurveyCompletionStatus.INCOMPLETE)
+        val json = SurveyExportJsonBuilder.build(snapshot, "incomplete", listOf(recording(vm, "old.wav")))
+        assertFalse(json, json.contains("Q07"))
+        assertFalse(json, json.contains("Q14b"))
+        assertFalse(json, json.contains("old.wav"))
+        assertTrue(finalized.contains("Downstream maize answer"))
+    }
+
+    @Test fun numericDraftAndEligibleEditPreserveValidDownstreamState() = numericScenario { vm, branches, _ ->
+        val revision = vm.nodeStateRevision("Q07")
+        vm.goto("Q06")
+        vm.updateNumberDraft("2", "Q06")
+        assertEquals("3", vm.getAnswer("Q06"))
+        assertEquals("Downstream answer", vm.getAnswer("Q07"))
+        assertEquals("3", branches.read(vm.surveyUuid.value).choices["Q06"])
+        vm.attachNavigation(NavBackStack<NavKey>(FlowHome, FlowNumber))
+        assertEquals("2", vm.numberDrafts.value["Q06"])
+        vm.updateNumberDraft("20", "Q06")
+        vm.submitNumberAnswer("Q06")!!.join()
+        assertEquals("Q07", vm.currentNodeId)
+        assertEquals("20", vm.getAnswer("Q06"))
+        assertEquals("Downstream answer", vm.getAnswer("Q07"))
+        assertEquals(revision, vm.nodeStateRevision("Q07"))
+        vm.goto("Q06")
+        vm.updateNumberDraft("", "Q06")
+        assertNull(vm.submitNumberAnswer("Q06"))
+        assertEquals("20", vm.getAnswer("Q06"))
+        vm.resetAnswers()
+        assertTrue(vm.numberDrafts.value.isEmpty())
+    }
+
+    @Test fun numericIneligibleCommitPersistsInvalidationAndRecoveryOwnership() = numericScreeningChange("2")
+
+    @Test fun eligibleNumericEditPreservesNestedInvalidationAcrossDurableRecovery() = numericScenario { vm, branches, directory ->
+        vm.goto("Q14a")
+        vm.submitSingleChoiceAnswer(no, "Q14a", advance = false)!!.join()
+        val before = branches.read(vm.surveyUuid.value)
+        assertTrue("Q14b" in before.inactive)
+        val revision = vm.nodeStateRevision("Q14b")
+        val detached = persistRecording(directory, vm, "nested-detached", "Q14b", revision)
+        vm.goto("Q06")
+        vm.updateNumberDraft("20", "Q06")
+        vm.submitNumberAnswer("Q06")!!.join()
+        assertTrue("Nested branch must remain inactive", "Q14b" in vm.createFinalizationSnapshot().excludedNodeIds)
+        assertEquals(revision, vm.nodeStateRevision("Q14b"))
+        val reopened = SurveyBranchStateStore(File(directory, "branches"))
+        val restored = reopened.recoverySnapshot(vm.surveyUuid.value)
+        assertTrue("Q14b" in restored.excludedNodeIds)
+        assertEquals(before.revisions, restored.nodeStateRevisions)
+        assertEquals(no, reopened.read(vm.surveyUuid.value).choices["Q14a"])
+        vm.withNodeStateOwner(vm.surveyUuid.value, "Q14b", revision) {
+            vm.acceptAiOriginalAnswer("Q14b", "Late inactive owner")
+        }
+        assertEquals("", vm.getAnswer("Q14b"))
+        assertFalse(recoveredJson(directory, restored).contains(detached.route.basename))
+        assertTrue(detached.payload.isFile)
+    }
+
+    @Test fun ordinaryAgeNumberDraftPublishesAndNavigatesWithoutBranchCommit() = numericScenario { vm, branches, _ ->
+        vm.goto("Q03")
+        val before = branches.read(vm.surveyUuid.value)
+        vm.updateNumberDraft("51", "Q03")
+        assertEquals("51", vm.getAnswer("Q03"))
+        assertFalse("Q03" in vm.numberDrafts.value)
+        assertNull(vm.submitNumberAnswer("Q03"))
+        assertEquals("Q04", vm.currentNodeId)
+        assertEquals(before, branches.read(vm.surveyUuid.value))
+    }
+
+    @Test fun numericRefusalCommitPersistsInvalidationAndRecoveryOwnership() = numericScreeningChange(
+        if (asset == "survey_config10.yaml") "Prefer not to say" else "Sipendi kusema")
+
+    private fun numericScreeningChange(answer: String) = numericScenario { vm, branches, directory ->
+        vm.beginAnswerTransaction("Q07", "voice")
+        vm.acceptVoiceTranscript("Q07", "Downstream answer")
+        val revision = vm.nodeStateRevision("Q07")
+        val old = persistRecording(directory, vm, "old-q07", "Q07", revision)
+        val upstream = persistRecording(directory, vm, "upstream", "Q03", null)
+        val immutable = SurveyExportJsonBuilder.build(vm.createFinalizationSnapshot(), "finalized")
+        val frozen = V2ArtifactStore(File(directory, "finalized")).stage(
+            V2ArtifactStore.surveyKey(vm.surveyUuid.value), V2ArtifactStore.Kind.SURVEY, vm.surveyUuid.value,
+            V2ArtifactStore.profile, paths(vm.surveyUuid.value).surveyJson()) { it.write(immutable.toByteArray()) }
+        vm.goto("Q06")
+        vm.updateNumberDraft(answer, "Q06")
+        vm.submitNumberAnswer("Q06")!!.join()
+        assertEquals("Done", vm.currentNodeId)
+        assertEquals(answer, branches.read(vm.surveyUuid.value).choices["Q06"])
+        assertEquals("34", vm.getAnswer("Q03"))
+        assertEquals("", vm.getAnswer("Q07"))
+        assertFalse(vm.followups.value.containsKey("Q07"))
+        assertFalse(vm.aiReasons.value.containsKey("Q07"))
+        assertFalse("Q07" in vm.submittedAiOriginals.value)
+        assertNull(vm.answerTraceId("Q07"))
+        assertFalse(vm.consumeAcceptedVoiceTransaction("Q07"))
+        assertTrue(vm.getAudioRefs("Q07").isEmpty())
+        assertEquals(revision + 1, vm.nodeStateRevision("Q07"))
+        val snapshot = vm.createFinalizationSnapshot(SurveyCompletionStatus.INCOMPLETE)
+        assertFalse(snapshot.questions.containsKey("Q07"))
+        assertFalse(snapshot.answers.containsKey("Q07"))
+        assertFalse(recoveredJson(directory, snapshot).contains(old.route.basename))
+        val recovered = SurveyBranchStateStore(File(directory, "branches")).recoverySnapshot(vm.surveyUuid.value)
+        val recoveryJson = recoveredJson(directory, recovered)
+        assertFalse(recoveryJson, recoveryJson.contains("Q07"))
+        assertTrue(recoveryJson.contains(upstream.route.basename))
+        vm.acceptAiOriginalAnswer("Q07", "Late answer")
+        vm.setAiReason("Q07", SurveyAiReason.ACHIEVED)
+        assertFalse(vm.addFollowupQuestion("Q07", "Late followup"))
+        assertEquals(snapshot, vm.createFinalizationSnapshot(SurveyCompletionStatus.INCOMPLETE))
+        vm.goto("Q06")
+        vm.updateNumberDraft("3", "Q06")
+        vm.submitNumberAnswer("Q06")!!.join()
+        assertEquals("Q07", vm.currentNodeId)
+        assertEquals("", vm.getAnswer("Q07"))
+        vm.withNodeStateOwner(vm.surveyUuid.value, "Q07", revision) {
+            vm.acceptAiOriginalAnswer("Q07", "Stale owner after reentry")
+        }
+        vm.addAudioRef("Q07", "late.wav", expectedNodeRevision = revision)
+        assertEquals("", vm.getAnswer("Q07"))
+        assertTrue(vm.getAudioRefs("Q07").isEmpty())
+        assertTrue(old.payload.isFile)
+        assertTrue(upstream.payload.isFile)
+        assertEquals(immutable, frozen.payload.readText())
+        assertTrue(frozen.matchesPayload())
+    }
+
+    @Test fun numericCommitFailureBeforeWriteRequiresExactRetry() = numericCommitFailure(false)
+
+    @Test fun numericCommitFailureAfterWriteRequiresExactRetry() = numericCommitFailure(true)
+
+    private fun numericCommitFailure(afterWrite: Boolean) {
+        var fail = false
+        numericScenario(writer = { target, text ->
+            if (fail && !afterWrite) throw IOException("before atomic write")
+            V2ArtifactStore.writeAtomically(target, text)
+            if (fail) throw IOException("after atomic write")
+        }) { vm, branches, _ ->
+            vm.goto("Q06")
+            vm.updateNumberDraft("2", "Q06")
+            fail = true
+            vm.submitNumberAnswer("Q06")!!.join()
+            assertEquals("3", vm.getAnswer("Q06"))
+            assertTrue(vm.navigationLocked())
+            assertThrows(IllegalStateException::class.java) { vm.createFinalizationSnapshot() }
+            assertEquals(if (afterWrite) "2" else "3", branches.read(vm.surveyUuid.value).choices["Q06"])
+            vm.updateNumberDraft("3", "Q06")
+            vm.setAnswer("3", "Q06")
+            assertEquals("2", vm.numberDrafts.value["Q06"])
+            vm.advanceToNext()
+            vm.backToPrevious()
+            assertEquals("Q06", vm.currentNodeId)
+            fail = false
+            vm.submitNumberAnswer("Q06")!!.join()
+            assertEquals("Done", vm.currentNodeId)
+            assertFalse(vm.navigationLocked())
+            assertEquals("2", vm.getAnswer("Q06"))
+            assertEquals(1L, vm.nodeStateRevision("Q07"))
+            assertEquals(vm.createFinalizationSnapshot().nodeStateRevisions,
+                branches.read(vm.surveyUuid.value).revisions)
+        }
+    }
+
+    @Test fun pendingNumericCommitRetainsDraftAndBlocksNavigationAndExport() {
+        var pause = false
+        val entered = CompletableDeferred<Unit>()
+        val release = java.util.concurrent.CountDownLatch(1)
+        numericScenario(writer = { target, text ->
+            if (pause) {
+                entered.complete(Unit)
+                check(release.await(10, java.util.concurrent.TimeUnit.SECONDS))
+            }
+            V2ArtifactStore.writeAtomically(target, text)
+        }) { vm, _, _ ->
+            vm.goto("Q06")
+            vm.updateNumberDraft("2", "Q06")
+            pause = true
+            val commit = vm.submitNumberAnswer("Q06")!!
+            entered.await()
+            try {
+                assertTrue(vm.navigationLocked())
+                assertEquals("3", vm.getAnswer("Q06"))
+                assertEquals("Downstream answer", vm.getAnswer("Q07"))
+                assertThrows(IllegalStateException::class.java) { vm.createFinalizationSnapshot() }
+                vm.attachNavigation(NavBackStack<NavKey>(FlowHome, FlowNumber))
+                vm.updateNumberDraft("20", "Q06")
+                assertEquals("2", vm.numberDrafts.value["Q06"])
+                assertNull(vm.submitNumberAnswer("Q06"))
+                vm.advanceToNext()
+                vm.backToPrevious()
+                assertEquals("Q06", vm.currentNodeId)
+            } finally { release.countDown() }
+            commit.join()
+            assertEquals("Done", vm.currentNodeId)
+            assertEquals("", vm.getAnswer("Q07"))
+        }
+    }
+
+    private fun numericScenario(
+        writer: (File, String) -> Unit = { target, text -> V2ArtifactStore.writeAtomically(target, text) },
+        block: suspend (SurveyViewModel, SurveyBranchStateStore, File) -> Unit,
+    ) = durableScenario(writer) { vm, branches, directory ->
+        vm.goto("Q06")
+        vm.updateNumberDraft("3", "Q06")
+        vm.submitNumberAnswer("Q06")!!.join()
+        vm.setAnswer("34", "Q03")
+        vm.acceptAiOriginalAnswer("Q07", "Downstream answer")
+        vm.addFollowupQuestion("Q07", "Which crop?")
+        vm.answerLastFollowup("Q07", "Maize")
+        vm.setAiReason("Q07", SurveyAiReason.ACHIEVED)
+        vm.addAudioRef("Q07", "old.wav")
+        block(vm, branches, directory)
+    }
+
     @Test fun yesToNoInvalidatesAllBranchStateAndFinalizedJson() = scenario { vm ->
         val oldSnapshot = vm.createFinalizationSnapshot()
         vm.backToPrevious()
@@ -144,7 +366,11 @@ class SurveyBranchInvalidationTest(private val asset: String, private val yes: S
 
     @Test fun cancelledEvaluationCannotRestoreReenteredBranch() = lateAiResult(followupInFlight = false, cancelFirst = true)
 
-    private fun lateAiResult(followupInFlight: Boolean, cancelFirst: Boolean = false) = runTest {
+    @Test fun numericScreenOutRejectsLateEvaluation() = lateAiResult(followupInFlight = false, numericGate = true)
+
+    @Test fun numericReentryRejectsLateGeneratedFollowup() = lateAiResult(followupInFlight = true, numericGate = true)
+
+    private fun lateAiResult(followupInFlight: Boolean, cancelFirst: Boolean = false, numericGate: Boolean = false) = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         Dispatchers.setMain(dispatcher)
         try {
@@ -156,6 +382,7 @@ class SurveyBranchInvalidationTest(private val asset: String, private val yes: S
                 every { FollowupExtractor.fromRaw(any(), any()) } returns emptyList()
                 every { FollowupExtractor.extractFollowupQuestion(any()) } answers { firstArg<String>() }
                 scenario { vm ->
+                    if (numericGate) vm.setAnswer("3", "Q06")
                     val eval = CompletableDeferred<String>()
                     val followup = CompletableDeferred<String>()
                     var requests = 0
@@ -182,9 +409,18 @@ class SurveyBranchInvalidationTest(private val asset: String, private val yes: S
                         ai.resetStates()
                         runCurrent()
                     }
-                    vm.backToPrevious()
-                    vm.setAnswer(no, "Q14a")
+                    if (numericGate) {
+                        vm.goto("Q06")
+                        vm.setAnswer("2", "Q06")
+                    } else {
+                        vm.backToPrevious()
+                        vm.setAnswer(no, "Q14a")
+                    }
                     if (followupInFlight || cancelFirst) {
+                        if (numericGate) {
+                            vm.setAnswer("3", "Q06")
+                            vm.goto("Q14a")
+                        }
                         vm.setAnswer(yes, "Q14a")
                         vm.advanceToNext()
                         // Navigation3 Activity recreation attaches a new stack to the same owner.
