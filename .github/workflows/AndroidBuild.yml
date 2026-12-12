@@ -36,10 +36,6 @@ env:
   BUILD_TOOLS_VERSION: "36.0.0"
   NDK_VERSION: "29.0.14206865"
   CMAKE_VERSION: "3.22.1"
-  DEPLOYMENT_STATUS: "Field validated"
-  VERIFIED_DEVICE_MODEL: "Samsung SM-S731U"
-  VERIFIED_DEVICE_ANDROID_VERSION: "16"
-  VERIFIED_DEVICE_API_LEVEL: "36"
 
 jobs:
   build-release-apk:
@@ -540,10 +536,6 @@ jobs:
           SHORT_SHA: ${{ steps.apk.outputs.short_sha }}
           WHATS_NEW_TITLE_B64: ${{ steps.whats_new.outputs.title_b64 }}
           WHATS_NEW_BODY_B64: ${{ steps.whats_new.outputs.body_b64 }}
-          DEPLOYMENT_STATUS: ${{ env.DEPLOYMENT_STATUS }}
-          VERIFIED_DEVICE_MODEL: ${{ env.VERIFIED_DEVICE_MODEL }}
-          VERIFIED_DEVICE_ANDROID_VERSION: ${{ env.VERIFIED_DEVICE_ANDROID_VERSION }}
-          VERIFIED_DEVICE_API_LEVEL: ${{ env.VERIFIED_DEVICE_API_LEVEL }}
         run: |
           set -euo pipefail
           test -s "$APK"
@@ -572,12 +564,8 @@ jobs:
                   "english": {"sha256": os.environ["ENGLISH_CONFIG_SHA256"]},
                   "swahili": {"sha256": os.environ["SWAHILI_CONFIG_SHA256"]},
               },
-              "deployment_status": os.environ["DEPLOYMENT_STATUS"],
-              "verified_device": {
-                  "model": os.environ["VERIFIED_DEVICE_MODEL"],
-                  "android_version": os.environ["VERIFIED_DEVICE_ANDROID_VERSION"],
-                  "api_level": int(os.environ["VERIFIED_DEVICE_API_LEVEL"]),
-              },
+              "deployment_status": "CI validated",
+              "verified_device": None,
           }
           with open(sys.argv[1], "w", encoding="utf-8") as output:
               json.dump(data, output, indent=2, sort_keys=True)
@@ -638,8 +626,8 @@ jobs:
             echo "- English config SHA-256: ${ENGLISH_CONFIG_SHA256}"
             echo "- Swahili config SHA-256: ${SWAHILI_CONFIG_SHA256}"
             echo "- Signing certificate SHA-256: ${SIGNING_CERT_SHA256}"
-            echo "- Deployment status: ${DEPLOYMENT_STATUS}"
-            echo "- Verified device: ${VERIFIED_DEVICE_MODEL}, Android ${VERIFIED_DEVICE_ANDROID_VERSION} (API ${VERIFIED_DEVICE_API_LEVEL})"
+            echo "- Deployment status: CI validated"
+            echo "- Verified device: Not field-validated"
             echo
             echo "<!-- release-metadata:start -->"
             echo '```json'
@@ -707,10 +695,6 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           RUN_NUMBER: ${{ github.run_number }}
           SERVER_URL: ${{ github.server_url }}
-          DEPLOYMENT_STATUS: ${{ env.DEPLOYMENT_STATUS }}
-          VERIFIED_DEVICE_MODEL: ${{ env.VERIFIED_DEVICE_MODEL }}
-          VERIFIED_DEVICE_ANDROID_VERSION: ${{ env.VERIFIED_DEVICE_ANDROID_VERSION }}
-          VERIFIED_DEVICE_API_LEVEL: ${{ env.VERIFIED_DEVICE_API_LEVEL }}
         run: |
           set -euo pipefail
           for name in RELEASE_TAG RELEASE_URL DOWNLOAD_URL APK_NAME APK_SHA256 SIGNING_CERT_SHA256 ENGLISH_CONFIG_SHA256 SWAHILI_CONFIG_SHA256 SHORT_SHA BRANCH; do
@@ -777,12 +761,8 @@ jobs:
               "run_id": os.environ["RUN_ID"],
               "run_number": os.environ["RUN_NUMBER"],
               "generated_utc": os.environ["GENERATED_UTC"],
-              "deployment_status": os.environ["DEPLOYMENT_STATUS"],
-              "verified_device": {
-                  "model": os.environ["VERIFIED_DEVICE_MODEL"],
-                  "android_version": os.environ["VERIFIED_DEVICE_ANDROID_VERSION"],
-                  "api_level": int(os.environ["VERIFIED_DEVICE_API_LEVEL"]),
-              },
+              "deployment_status": "CI validated",
+              "verified_device": None,
           }
           with open("download-page/latest.json", "w", encoding="utf-8") as output:
               json.dump(data, output, indent=2)
@@ -854,8 +834,8 @@ jobs:
                   ${STABLE_TAG:+<p><strong>Stable checkpoint:</strong> <code>${STABLE_TAG}</code></p>}
                   <p>
                   <strong>Source:</strong> <code>${GITHUB_SHA}</code></p>
-                  <p><strong>Deployment status:</strong> <code>${DEPLOYMENT_STATUS}</code></p>
-                  <p><strong>Verified device:</strong> <code>${VERIFIED_DEVICE_MODEL}, Android ${VERIFIED_DEVICE_ANDROID_VERSION} (API ${VERIFIED_DEVICE_API_LEVEL})</code></p>
+                  <p><strong>Deployment status:</strong> <code>CI validated</code></p>
+                  <p><strong>Verified device:</strong> <code>Not field-validated</code></p>
                 </section>
                 ${WHATS_NEW_HTML}
                 <a class="download" href="${DOWNLOAD_URL}">Download APK</a>
@@ -966,10 +946,6 @@ jobs:
           ENGLISH_CONFIG_SHA256: ${{ needs.build-release-apk.outputs.english_config_sha256 }}
           SWAHILI_CONFIG_SHA256: ${{ needs.build-release-apk.outputs.swahili_config_sha256 }}
           PAGES_COMMIT: ${{ needs.publish-download-page.outputs.pages_commit }}
-          DEPLOYMENT_STATUS: ${{ env.DEPLOYMENT_STATUS }}
-          VERIFIED_DEVICE_MODEL: ${{ env.VERIFIED_DEVICE_MODEL }}
-          VERIFIED_DEVICE_ANDROID_VERSION: ${{ env.VERIFIED_DEVICE_ANDROID_VERSION }}
-          VERIFIED_DEVICE_API_LEVEL: ${{ env.VERIFIED_DEVICE_API_LEVEL }}
         run: |
           set -euo pipefail
           test -n "$PAGES_COMMIT"
@@ -993,12 +969,8 @@ jobs:
                   "english": {"sha256": os.environ["ENGLISH_CONFIG_SHA256"]},
                   "swahili": {"sha256": os.environ["SWAHILI_CONFIG_SHA256"]},
               },
-              "deployment_status": os.environ["DEPLOYMENT_STATUS"],
-              "verified_device": {
-                  "model": os.environ["VERIFIED_DEVICE_MODEL"],
-                  "android_version": os.environ["VERIFIED_DEVICE_ANDROID_VERSION"],
-                  "api_level": int(os.environ["VERIFIED_DEVICE_API_LEVEL"]),
-              },
+              "deployment_status": "CI validated",
+              "verified_device": None,
           }
           with open(sys.argv[1], "w", encoding="utf-8") as output:
               json.dump(data, output, indent=2, sort_keys=True)
