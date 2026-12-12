@@ -8,36 +8,32 @@
   <script id="release-metadata" type="application/json">{
   "repository": "ishizuki-tech/Survey2026",
   "stable_tag": "",
-  "source_commit_sha": "4f0b223ed5844a06f717018857d704608c8720a1",
-  "release_tag": "build-203-4f0b223",
+  "source_commit_sha": "f6047200a0257dbebfdf690847d743b374e4d8eb",
+  "release_tag": "build-204-f604720",
   "branch": "main",
-  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-203-4f0b223",
-  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-203-4f0b223/Survey2026-4f0b223-release.apk",
+  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-204-f604720",
+  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/Survey2026-f604720-release.apk",
   "config_files": {
     "english": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/4f0b223ed5844a06f717018857d704608c8720a1/app/src/main/assets/survey_config10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-203-4f0b223/survey_config10.yaml",
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/f6047200a0257dbebfdf690847d743b374e4d8eb/app/src/main/assets/survey_config10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/survey_config10.yaml",
       "sha256": "16199f57a919da2469df67e3fec61494a68ae8186b15967e2a17cc09c79a6a05"
     },
     "swahili": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/4f0b223ed5844a06f717018857d704608c8720a1/app/src/main/assets/survey_config_sw_10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-203-4f0b223/survey_config_sw_10.yaml",
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/f6047200a0257dbebfdf690847d743b374e4d8eb/app/src/main/assets/survey_config_sw_10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/survey_config_sw_10.yaml",
       "sha256": "39348c2524ba93d2a9e2a8c872011d1a39646131d83882ea96486e901b890209"
     }
   },
-  "apk_name": "Survey2026-4f0b223-release.apk",
-  "apk_sha256": "7068ee65624d4a87dafe234f1b2be11e02e20dd41ede4d0637c2103fd578760d",
+  "apk_name": "Survey2026-f604720-release.apk",
+  "apk_sha256": "6a00324f3ec8402c129444a2d23a4b25180dcc689968dd477e0c7d0222aaf317",
   "signing_cert_sha256": "d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea",
-  "short_sha": "4f0b223",
-  "run_id": "49029840498",
-  "run_number": "203",
-  "generated_utc": "2026-12-12T21:50:49Z",
-  "deployment_status": "Field validated",
-  "verified_device": {
-    "model": "Samsung SM-S731U",
-    "android_version": "16",
-    "api_level": 36
-  }
+  "short_sha": "f604720",
+  "run_id": "49031320825",
+  "run_number": "204",
+  "generated_utc": "2026-12-12T22:06:25Z",
+  "deployment_status": "CI validated",
+  "verified_device": null
 }</script>
   <style>
     :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -80,94 +76,109 @@
         <h2>Build provenance</h2>
         
         <p>
-        <strong>Source:</strong> <code>4f0b223ed5844a06f717018857d704608c8720a1</code></p>
-        <p><strong>Deployment status:</strong> <code>Field validated</code></p>
-        <p><strong>Verified device:</strong> <code>Samsung SM-S731U, Android 16 (API 36)</code></p>
+        <strong>Source:</strong> <code>f6047200a0257dbebfdf690847d743b374e4d8eb</code></p>
+        <p><strong>Deployment status:</strong> <code>CI validated</code></p>
+        <p><strong>Verified device:</strong> <code>Not field-validated</code></p>
       </section>
-      <section class="config-files"><h2>What's New</h2><h3>fix(survey): include survey notes in Start answers and Review</h3><pre class="whats-new-body">## Summary
+      <section class="config-files"><h2>What's New</h2><h3>fix(release): distinguish CI validation from field acceptance</h3><pre class="whats-new-body">## Summary
 
-Include the current run&#x27;s Survey Note in the configured START answer displayed in Review and persisted in newly generated survey exports.
+Correct production release metadata to distinguish successful CI validation from physical-device field acceptance.
 
-Addresses Engineering Issue #229 and the original Bug Report #226.
+Related to #221.
 
-## Root Cause
+## Problem
 
-Survey Notes were stored separately from ordinary survey answers. Review and finalization consumed the ordinary answers map without projecting the authoritative run note into the START answer.
+The production release workflow previously assigned `Field validated` status and a fixed Samsung SM-S731U device record to every production release, regardless of build-specific field-validation evidence.
 
-Historical investigation examined 56 production exports from the reporter&#x27;s device. All 42 exports containing nonblank notes stored them exclusively in metadata.
+These unsupported claims were propagated consistently across GitHub Release notes, embedded metadata, `gh-pages/latest.json`, and the production download page.
 
 ## Changes
 
-- Add a shared, side-effect-free START answer projection.
-- Use the configured START node ID rather than a hard-coded identifier.
-- Reactively display Survey Notes in Review.
-- Include notes in both completed and activated incomplete snapshots.
-- Preserve pre-activation draft-only exit behavior.
-- Preserve legacy `meta.session_free_text` metadata.
-- Preserve recording identity, transcript attribution, survey UUID ownership, and immutable staged artifacts.
-- Maintain restart snapshot verification and existing Review scroll behavior.
+- Default automated production releases to `CI validated`.
+- Set `verified_device` explicitly to `null`.
+- Display `Not field-validated` in human-readable release information.
+- Apply the corrected metadata contract consistently across all three workflow metadata-generation paths.
+- Strengthen parity validation to reject invalid deployment-status and verified-device combinations.
+- Validate human-readable provenance information against machine-readable metadata.
+- Preserve compatibility with legitimate historical field-validation metadata.
+- Add offline regression tests covering metadata contracts, publication surfaces, artifact identities, and actual workflow-generation paths.
 
-Production changes are limited to `SurveyViewModel.kt` and `ReviewScreen.kt`.
+## Modified Files
+
+- `.github/workflows/AndroidBuild.yml`
+- `tools/validate_release_parity.py`
+- `tools/test_validate_release_parity.py` (new)
 
 ## Validation
 
-- [x] 810 JVM tests passed across 103 test classes.
-- [x] 29 Android instrumentation tests passed on an isolated API 37 emulator.
-- [x] Zero test failures, errors, or skips.
-- [x] Debug APK assembly passed.
-- [x] Instrumentation APK assembly passed.
-- [x] SurveyViewer synthetic compatibility checks passed.
-- [x] SurveyViewerV2 synthetic compatibility checks passed.
-- [x] Independent diff review passed.
-- [x] `git diff --check` passed.
+- 23/23 offline regression tests passed.
+- All 16 workflow shell steps passed syntax validation.
+- Four embedded Python programs compiled successfully.
+- Workflow YAML parsed successfully.
+- Actual metadata-generation paths were exercised using local transport doubles.
+- `git diff --check` passed.
 
-## Scope
+No Android APK builds, device operations, production uploads, or real-model inference were performed during local validation.
 
-8 files changed: 233 insertions, 3 deletions.
+Live GitHub Actions validation remains pending.
 
-No questionnaire, routing, scoring, native runtime, dependency, recording identity, upload architecture, or release workflow changes.
+## Preserved Behavior
 
-## Known Limitations
+- Android application behavior.
+- Questionnaire configuration and survey routing.
+- Production build and signing configuration.
+- Release triggers, naming, and tagging.
+- APK and QR asset generation.
+- Artifact identity and checksum validation.
+- Pages publication and concurrency controls.
+- Branch APK Preview behavior.
 
-- Historical metadata-only staged artifacts remain immutable and may fail restart verification against newly projected snapshots. Existing fail-closed behavior is intentionally preserved.
-- Physical-device Whisper inference and final field acceptance remain outstanding.
-- Historical Review regression timing remains unverified.
-- SurveyViewer V1 upstream index generation was not executed as part of this change.
+## Post-Merge Publication
 
-## Related Issues
+Historical metadata corrections for Builds #200 and #201 have been prepared but not published.
 
-- Engineering: #229
-- Original Bug Report: #226
+After merging:
 
-Keep both issues open until the required acceptance checks have been completed.</pre></section>
-      <a class="download" href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-203-4f0b223/Survey2026-4f0b223-release.apk">Download APK</a>
+- Verify the resulting production release and download page.
+- Confirm `CI validated` status and explicit `verified_device: null` across all publication surfaces.
+- Apply separately authorized, body-only corrections to Builds #200 and #201.
+- Preserve existing APKs, release assets, tags, signing identities, checksums, and download URLs.
+- Do not overwrite a newer production download page with prepared Build #201 metadata.
+- Perform independent post-publication parity verification.
+
+## Remaining Limitations
+
+CI validation does not establish physical-device field acceptance. Field-validation claims require explicit, build-specific evidence.
+
+Issue #221 remains open pending its remaining acceptance requirements.</pre></section>
+      <a class="download" href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/Survey2026-f604720-release.apk">Download APK</a>
       <p class="note">Direct GitHub Release asset. No ZIP extraction is required.</p>
       <section class="config-files">
         <h2>Config files included in this APK</h2>
         <p class="note">These config files were extracted from the exact APK build shown on this page.</p>
-        <p><strong>English — survey_config10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/4f0b223ed5844a06f717018857d704608c8720a1/app/src/main/assets/survey_config10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-203-4f0b223/survey_config10.yaml">Download</a><br><code>SHA-256: 16199f57a919da2469df67e3fec61494a68ae8186b15967e2a17cc09c79a6a05</code></p>
-        <p><strong>Swahili — survey_config_sw_10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/4f0b223ed5844a06f717018857d704608c8720a1/app/src/main/assets/survey_config_sw_10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-203-4f0b223/survey_config_sw_10.yaml">Download</a><br><code>SHA-256: 39348c2524ba93d2a9e2a8c872011d1a39646131d83882ea96486e901b890209</code></p>
+        <p><strong>English — survey_config10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/f6047200a0257dbebfdf690847d743b374e4d8eb/app/src/main/assets/survey_config10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/survey_config10.yaml">Download</a><br><code>SHA-256: 16199f57a919da2469df67e3fec61494a68ae8186b15967e2a17cc09c79a6a05</code></p>
+        <p><strong>Swahili — survey_config_sw_10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/f6047200a0257dbebfdf690847d743b374e4d8eb/app/src/main/assets/survey_config_sw_10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/survey_config_sw_10.yaml">Download</a><br><code>SHA-256: 39348c2524ba93d2a9e2a8c872011d1a39646131d83882ea96486e901b890209</code></p>
       </section>
       <div class="qr-panel">
-        <div class="qr-box"><img src="qr.png" alt="QR code that downloads the Survey2026 APK for build-203-4f0b223" width="300" height="300"></div>
-        <div><h2>Scan with Android</h2><p class="subtitle">This QR code downloads the APK for this build (build-203-4f0b223).</p><code>https://github.com/ishizuki-tech/Survey2026/releases/download/build-203-4f0b223/Survey2026-4f0b223-release.apk</code></div>
+        <div class="qr-box"><img src="qr.png" alt="QR code that downloads the Survey2026 APK for build-204-f604720" width="300" height="300"></div>
+        <div><h2>Scan with Android</h2><p class="subtitle">This QR code downloads the APK for this build (build-204-f604720).</p><code>https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/Survey2026-f604720-release.apk</code></div>
       </div>
       <div class="grid">
-        <div class="item"><span class="label">Release tag</span><code>build-203-4f0b223</code></div>
+        <div class="item"><span class="label">Release tag</span><code>build-204-f604720</code></div>
         <div class="item"><span class="label">Branch</span><code>main</code></div>
-        <div class="item"><span class="label">Commit SHA</span><code>4f0b223</code></div>
-        <div class="item"><span class="label">APK filename</span><code>Survey2026-4f0b223-release.apk</code></div>
-        <div class="item"><span class="label">Workflow run number</span><code>203</code></div>
-        <div class="item"><span class="label">APK SHA-256</span><code>7068ee65624d4a87dafe234f1b2be11e02e20dd41ede4d0637c2103fd578760d</code></div>
+        <div class="item"><span class="label">Commit SHA</span><code>f604720</code></div>
+        <div class="item"><span class="label">APK filename</span><code>Survey2026-f604720-release.apk</code></div>
+        <div class="item"><span class="label">Workflow run number</span><code>204</code></div>
+        <div class="item"><span class="label">APK SHA-256</span><code>6a00324f3ec8402c129444a2d23a4b25180dcc689968dd477e0c7d0222aaf317</code></div>
         <div class="item"><span class="label">Signing certificate SHA-256</span><code>d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea</code></div>
-        <div class="item"><span class="label">Generated timestamp</span><code>2026-12-12T21:50:49Z</code></div>
+        <div class="item"><span class="label">Generated timestamp</span><code>2026-12-12T22:06:25Z</code></div>
       </div>
       <div class="links">
-        <a href="https://github.com/ishizuki-tech/Survey2026/releases/tag/build-203-4f0b223">GitHub Release</a>
-        <a href="https://github.com/ishizuki-tech/Survey2026/actions/runs/49029840498">GitHub Actions run</a>
+        <a href="https://github.com/ishizuki-tech/Survey2026/releases/tag/build-204-f604720">GitHub Release</a>
+        <a href="https://github.com/ishizuki-tech/Survey2026/actions/runs/49031320825">GitHub Actions run</a>
         <a href="https://github.com/ishizuki-tech/Survey2026">Repository</a>
       </div>
-      <footer>Survey2026 release metadata generated 2026-12-12T21:50:49Z.</footer>
+      <footer>Survey2026 release metadata generated 2026-12-12T22:06:25Z.</footer>
     </section>
   </main>
 </body>
