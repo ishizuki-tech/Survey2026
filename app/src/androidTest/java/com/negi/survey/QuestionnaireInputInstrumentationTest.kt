@@ -216,15 +216,68 @@ class QuestionnaireInputInstrumentationTest {
         rule.runOnIdle { assertEquals("Q05", survey.currentNodeId) }
     }
 
-    @Test fun guidanceIsVisibleAndQ1Q2HaveNoPlaybackOrAutoplay() {
-        host("survey_config10.yaml", "Q01")
-        rule.onNodeWithText("INTERVIEWER: SELECT", substring = true).assertExists()
-        rule.onNodeWithText("🔊").assertDoesNotExist()
-        rule.onNodeWithText("Githunguri – Githunguri").performScrollTo().performClick()
+    @Test fun englishQuestionnaireOmitsNotesWithoutChangingControlsOrPlayback() = questionnaireWithoutNotes("survey_config10.yaml")
+
+    @Test fun swahiliQuestionnaireOmitsNotesWithoutChangingControlsOrPlayback() = questionnaireWithoutNotes("survey_config_sw_10.yaml")
+
+    private fun assertQuestionWithoutNotes() {
+        val node = rule.runOnIdle { survey.currentNode.value }
+        rule.waitUntil { rule.onAllNodesWithText(node.question).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText(node.question).performScrollTo().assertIsDisplayed()
+        for (fragment in listOf("INTERVIEWER", "ask the respondent politely", "Andika umri", "Record respondent's age", "Andika idadi", "Record the exact number of years", "Kama ndiyo", "Kama hapana", "CONTINUE TO QUESTION 7")) {
+            rule.onAllNodes(hasText(fragment, substring = true)).assertCountEquals(0)
+        }
+        rule.runOnIdle { assertEquals("", node.interviewerInstruction) }
+        if (node.id in setOf("Q01", "Q02")) {
+            rule.onNodeWithText("🔊").assertDoesNotExist()
+            rule.runOnIdle { assertTrue(spoken.isEmpty()) }
+        } else {
+            rule.waitUntil { spoken.contains(node.question) }
+            val before = rule.runOnIdle { spoken.count { it == node.question } }
+            rule.onNodeWithText("🔊").performScrollTo().performClick()
+            rule.runOnIdle { assertEquals(before + 1, spoken.count { it == node.question }) }
+        }
+    }
+
+    private fun questionnaireWithoutNotes(asset: String) {
+        host(asset, "Q01")
+        assertQuestionWithoutNotes()
+        rule.onNodeWithText("Githunguri – Githunguri").performScrollTo().assertIsDisplayed().performClick()
         rule.onNodeWithText("Next").performScrollTo().performClick()
-        rule.onNodeWithText("ask the respondent politely", substring = true).assertExists()
-        rule.onNodeWithText("🔊").assertDoesNotExist()
-        rule.runOnIdle { assertTrue(spoken.isEmpty()) }
+        rule.runOnIdle { assertEquals("Q02", survey.currentNodeId) }
+        assertQuestionWithoutNotes()
+        val gender = rule.runOnIdle { survey.currentNode.value.options.first() }
+        rule.onNodeWithText(gender).performScrollTo().assertIsDisplayed().performClick()
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle { assertEquals("Q03", survey.currentNodeId) }
+        assertQuestionWithoutNotes()
+        rule.onNode(hasSetTextAction()).performScrollTo().assertIsDisplayed().performTextReplacement("35")
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle { assertEquals("Q04", survey.currentNodeId); assertEquals("35", survey.getAnswer("Q03")) }
+        rule.runOnIdle { survey.goto("Q03") }
+        val refusal = rule.runOnIdle { survey.currentNode.value.specialOptions.single() }
+        rule.waitUntil { rule.onAllNodesWithText(refusal).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText(refusal).performScrollTo().performClick()
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle { assertEquals("Q04", survey.currentNodeId); assertEquals(refusal, survey.getAnswer("Q03")) }
+
+        rule.runOnIdle { survey.goto("Q06") }
+        assertQuestionWithoutNotes()
+        rule.onNode(hasSetTextAction()).performScrollTo().assertIsDisplayed().performTextReplacement("3")
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle { assertEquals("Q07", survey.currentNodeId) }
+
+        rule.runOnIdle { survey.goto("Q14a") }
+        assertQuestionWithoutNotes()
+        val choices = rule.runOnIdle { survey.currentNode.value.options }
+        rule.onNodeWithText(choices.first()).performScrollTo().assertIsDisplayed().performClick()
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle { assertEquals("Q14b", survey.currentNodeId) }
+        rule.runOnIdle { survey.goto("Q14a") }
+        rule.waitUntil { rule.onAllNodesWithText(choices.last()).fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText(choices.last()).performScrollTo().performClick()
+        rule.onNodeWithText("Next").performScrollTo().performClick()
+        rule.runOnIdle { assertEquals("Q15", survey.currentNodeId); assertEquals(0, requests) }
     }
 
     @Test fun categoryCanBeSkippedOrSelectedWithoutADefault() {
