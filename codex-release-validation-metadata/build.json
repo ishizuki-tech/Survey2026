@@ -1,0 +1,12 @@
+{
+  "original_branch": "codex/release-validation-metadata",
+  "branch_slug": "codex-release-validation-metadata",
+  "commit_sha": "dae5969d15436ef11a1ec9cad087538d7168f543",
+  "short_sha": "dae5969",
+  "apk_name": "Survey2026-codex-release-validation-metadata-dae5969.apk",
+  "apk_sha256": "b168cce31e6b337f20bb46770618f8dadeea0e96ee154aa2f0627774c00c3113",
+  "apk_download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/branch-preview-codex-release-validation-metadata-dae5969-run-254/Survey2026-codex-release-validation-metadata-dae5969.apk",
+  "page_url": "https://ishizuki-tech.github.io/Survey2026/codex-release-validation-metadata/",
+  "run_url": "https://github.com/ishizuki-tech/Survey2026/actions/runs/49008140586",
+  "generated_utc": "2026-12-12T18:17:28Z"
+}
