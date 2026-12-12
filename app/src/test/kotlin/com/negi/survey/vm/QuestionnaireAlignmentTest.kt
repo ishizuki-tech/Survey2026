@@ -109,21 +109,24 @@ class QuestionnaireAlignmentTest {
         assertEquals("", survey.getAnswer("Pre2"))
     }
 
-    @Test fun guidance_is_separate_from_question_and_prompt_input_and_mapped_for_ui() = scenario { config, survey ->
+    @Test fun removed_guidance_defaults_to_empty_and_synthetic_guidance_stays_separate() = scenario { config, survey ->
         for (id in listOf("Q01", "Q02", "Q03", "Q06", "Q14a")) {
             val dto = config.graph.nodes.single { it.id == id }
-            assertTrue(dto.interviewerInstruction.isNotBlank())
+            assertEquals("", dto.interviewerInstruction)
             assertEquals(dto.interviewerInstruction, dto.toVmNode().interviewerInstruction)
             survey.goto(id)
             assertEquals(dto.interviewerInstruction, survey.currentNode.value.interviewerInstruction)
             assertFalse(dto.question.contains("INTERVIEWER"))
         }
-        val q2 = config.graph.nodes.single { it.id == "Q02" }
-        assertTrue(q2.interviewerInstruction.contains("ask the respondent politely rather than assume"))
         val withGuidance = config.copy(graph = config.graph.copy(nodes = config.graph.nodes.map {
             if (it.id == "Q07") it.copy(interviewerInstruction = "PRIVATE INTERVIEWER GUIDANCE") else it
         }))
+        val synthetic = withGuidance.graph.nodes.single { it.id == "Q07" }
+        assertEquals("PRIVATE INTERVIEWER GUIDANCE", synthetic.toVmNode().interviewerInstruction)
+        assertFalse(synthetic.question.contains("PRIVATE INTERVIEWER GUIDANCE"))
         val other = SurveyViewModel(NavBackStack<NavKey>(FlowHome), withGuidance)
+        other.goto("Q07")
+        assertEquals("PRIVATE INTERVIEWER GUIDANCE", other.currentNode.value.interviewerInstruction)
         assertFalse(other.getEvalPrompt("Q07", withGuidance.graph.nodes.single { it.id == "Q07" }.question, "No attack")
             .contains("PRIVATE INTERVIEWER GUIDANCE"))
         assertFalse(other.getFollowupPrompt("Q07", "Question", "Answer", "{}").contains("PRIVATE INTERVIEWER GUIDANCE"))
