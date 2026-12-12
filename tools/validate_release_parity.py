@@ -21,9 +21,7 @@ REQUIRED_PATHS = (
     "config_files.english.sha256",
     "config_files.swahili.sha256",
     "deployment_status",
-    "verified_device.model",
-    "verified_device.android_version",
-    "verified_device.api_level",
+    "verified_device",
 )
 
 
@@ -78,7 +76,106 @@ def metadata_from_html(path: str) -> dict:
     return json.loads("".join(parser.parts))
 
 
+def validate_metadata_contract(data: dict, surface: str, errors: list[str]) -> None:
+    try:
+        status = value_at(data, "deployment_status")
+        device = value_at(data, "verified_device")
+    except ValueError as error:
+        errors.append(f"{surface}: {error}")
+        return
+    if status == "CI validated":
+        if device is not None:
+            errors.append(f"{surface}: CI validated requires verified_device: null")
+    elif status == "Field validated":
+        if not isinstance(device, dict):
+            errors.append(f"{surface}: Field validated requires a complete verified_device object")
+            return
+        for field in ("model", "android_version"):
+            value = device.get(field)
+            if not isinstance(value, str) or not value.strip() or value.lower() in {"none", "null", "not field-validated"}:
+                errors.append(f"{surface}: invalid verified_device.{field}")
+        api = device.get("api_level")
+        if type(api) is not int or api <= 0:
+            errors.append(f"{surface}: invalid verified_device.api_level")
+    else:
+        errors.append(f"{surface}: unsupported deployment_status {status!r}")
+
+
+def device_description(device) -> str:
+    if device is None:
+        return "Not field-validated"
+    if not isinstance(device, dict):
+        return "Invalid verified device"
+    return f"{device.get('model')}, Android {device.get('android_version')} (API {device.get('api_level')})"
+
+
+class ProvenanceDisplayParser(html.parser.HTMLParser):
+    """Read labeled values only in the actual Build provenance section."""
+
+    def __init__(self):
+        super().__init__()
+        self.sections = []
+        self.heading = None
+        self.paragraph = None
+        self.part = None
+        self.values = {"Deployment status:": [], "Verified device:": []}
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "section":
+            self.sections.append("")
+        elif tag == "h2" and self.sections:
+            self.heading = ""
+        elif tag == "p" and self.sections and self.sections[-1] == "Build provenance":
+            self.paragraph = {"label": "", "value": "", "text": ""}
+        elif self.paragraph is not None and tag in {"strong", "code"}:
+            self.part = "label" if tag == "strong" else "value"
+
+    def handle_endtag(self, tag):
+        if tag == "h2" and self.heading is not None:
+            self.sections[-1] = " ".join(self.heading.split())
+            self.heading = None
+        elif tag == "section" and self.sections:
+            self.sections.pop()
+        elif tag == "p" and self.paragraph is not None:
+            label = " ".join(self.paragraph["label"].split())
+            if label in self.values:
+                value = " ".join(self.paragraph["value"].split())
+                # Reject contradictory text beside an otherwise correct code fragment.
+                full_text = " ".join(self.paragraph["text"].split())
+                self.values[label].append(value if full_text == f"{label} {value}" else None)
+            self.paragraph = None
+            self.part = None
+        elif tag in {"strong", "code"}:
+            self.part = None
+
+    def handle_data(self, data):
+        if self.heading is not None:
+            self.heading += data
+        if self.paragraph is not None:
+            self.paragraph["text"] += data
+            if self.part is not None:
+                self.paragraph[self.part] += data
+
+
+def validate_display(expected: dict, release_body: str, page_html: str, errors: list[str]) -> None:
+    wanted = {
+        "Deployment status:": expected.get("deployment_status"),
+        "Verified device:": device_description(expected.get("verified_device")),
+    }
+    parser = ProvenanceDisplayParser()
+    parser.feed(page_html)
+    # What's New may quote older notes. The final source-provenance block owns these labels.
+    provenance = release_body.split("<!-- release-metadata:start -->", 1)[0].rsplit("- Source commit SHA:", 1)[-1]
+    for label, value in wanted.items():
+        if parser.values[label] != [value]:
+            errors.append(f"rendered download page: {label} expected {value!r} in Build provenance")
+        lines = re.findall(rf"^- {re.escape(label)} (.*)$", provenance, re.MULTILINE)
+        if lines != [value]:
+            errors.append(f"GitHub Release notes: {label} expected {value!r}")
+
+
 def compare_metadata(expected: dict, actual: dict, surface: str, errors: list[str]) -> None:
+    validate_metadata_contract(actual, surface, errors)
     for path in REQUIRED_PATHS:
         try:
             expected_value = value_at(expected, path)
@@ -117,14 +214,8 @@ def main() -> int:
         page_metadata = {}
 
     page_html = Path(args.html).read_text(encoding="utf-8")
-    visible_device_text = (
-        f"{expected.get('deployment_status', '')}</code>"
-        in page_html
-        and expected.get("verified_device", {}).get("model", "") in page_html
-        and f"API {expected.get('verified_device', {}).get('api_level', '')}" in page_html
-    )
-    if not visible_device_text:
-        errors.append("rendered download page: deployment status or verified device is not visible")
+    validate_metadata_contract(expected, "expected metadata", errors)
+    validate_display(expected, release.get("body", ""), page_html, errors)
 
     for surface, metadata in (
         ("GitHub Release notes", release_metadata),
