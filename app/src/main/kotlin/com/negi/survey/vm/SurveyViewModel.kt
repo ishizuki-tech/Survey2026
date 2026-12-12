@@ -326,6 +326,19 @@ open class SurveyViewModel(
         return linkedMapOf(EXPORT_META_SESSION_FREE_TEXT to t.take(SESSION_FREE_TEXT_MAX_CHARS))
     }
 
+    /** Projects the authoritative note without changing ordinary answers or activating a run. */
+    internal fun projectSurveyAnswers(
+        answers: Map<String, String>,
+        runNote: String,
+        runActive: Boolean,
+    ): Map<String, String> {
+        if (!runActive) return answers
+        val note = runNote.trim()
+        // Preserve absent blank answers, but replace any existing START value when cleared.
+        if (note.isEmpty() && startId !in answers) return answers
+        return answers + (startId to note)
+    }
+
     /** Captures immutable export data without activating or mutating the survey. */
     @Synchronized
     fun createFinalizationSnapshot(
@@ -335,7 +348,7 @@ open class SurveyViewModel(
         val surveyId = _surveyUuid.value
         val runAudioRefs = getAudioRefsForRunFlat(surveyId).toList()
         val snapshotQuestions = questions.value
-        val snapshotAnswers = answers.value
+        val snapshotAnswers = projectSurveyAnswers(answers.value, _runNoteFreeText.value, _isRunActive.value)
         val exportQuestionIds = linkedSetOf<String>().apply {
             addAll(snapshotQuestions.keys)
             addAll(snapshotAnswers.keys)

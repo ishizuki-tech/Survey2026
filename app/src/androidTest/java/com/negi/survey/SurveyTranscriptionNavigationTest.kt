@@ -216,7 +216,14 @@ class SurveyTranscriptionNavigationTest {
         pressSystemBack()
         rule.runOnIdle { assertEquals(1, rootBacks) }
         rule.onNodeWithText("Next").performClick()
-        rule.runOnIdle { assertEquals("Info", survey.currentNodeId) }
+        rule.runOnIdle {
+            assertEquals("Info", survey.currentNodeId)
+            val snapshot = survey.createFinalizationSnapshot()
+            assertEquals("Original note\nDictated note", snapshot.answers["Start"])
+            assertEquals(snapshot.answers["Start"], snapshot.extraMeta["session_free_text"])
+        }
+        rule.onNodeWithText("Next").performClick()
+        rule.onNodeWithText("A: Original note\nDictated note").assertExists()
     }
 
     @Test
