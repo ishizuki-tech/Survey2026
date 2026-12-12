@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -18,6 +19,7 @@ import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTouchInput
@@ -172,6 +174,47 @@ class ReviewScreenScrollTest {
         scrollable.performTouchInput { swipeUp() }
         assertTrue(scrollRange().value() > before)
         rule.onNodeWithText("Finish").assertIsNotDisplayed()
+    }
+
+    @Test
+    fun noteEditsAndClearingUpdateOneOriginalAnswerWithoutResettingScroll() {
+        val vm = survey()
+        vm.setRunFreeText("First note\nSecond line")
+        showReview(vm)
+        scrollable.performScrollToIndex(1)
+        rule.onAllNodesWithText("A: First note\nSecond line").assertCountEquals(1)
+        val position = scrollRange().value()
+        rule.runOnIdle { vm.setRunFreeText("Edited note\nSecond line") }
+        assertEquals(position, scrollRange().value(), 0f)
+        rule.onAllNodesWithText("A: First note\nSecond line").assertCountEquals(0)
+        rule.onAllNodesWithText("A: Edited note\nSecond line").assertCountEquals(1)
+        rule.runOnIdle {
+            vm.backToPrevious()
+            vm.setRunFreeText("")
+            vm.advanceToNext()
+        }
+        scrollable.performScrollToIndex(1)
+        rule.onAllNodesWithText("A: Edited note\nSecond line").assertCountEquals(0)
+    }
+
+    @Test fun englishNoteUsesConfiguredQuestion() = assertConfiguredNote("survey_config10.yaml")
+
+    @Test fun swahiliNoteUsesConfiguredQuestion() = assertConfiguredNote("survey_config_sw_10.yaml")
+
+    private fun assertConfiguredNote(asset: String) {
+        val config = com.negi.survey.config.SurveyConfigLoader.fromAssets(
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext, asset
+        )
+        val vm = SurveyViewModel(NavBackStack<NavKey>(FlowHome), config)
+        val note = (1..40).joinToString("\n") { "Synthetic note line $it" }
+        vm.setRunFreeText(note)
+        vm.advanceToNext()
+        showReview(vm)
+        scrollable.performScrollToIndex(1)
+        val startQuestion = vm.nodes.getValue(config.graph.startId).question
+        rule.onNodeWithText("Q: $startQuestion").assertExists()
+        rule.onAllNodesWithText("A: $note").assertCountEquals(1)
+        assertEquals(note, vm.createFinalizationSnapshot().answers[config.graph.startId])
     }
 
     private fun showReview(

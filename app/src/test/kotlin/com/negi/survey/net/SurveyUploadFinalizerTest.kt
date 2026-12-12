@@ -557,6 +557,44 @@ class SurveyUploadFinalizerTest {
         assertFalse(sameRestartSnapshot(json, json.replace("Question", "changed question")))
     }
 
+    @Test fun projectedNoteRestartReusesCompletedJsonAndRejectsEditsWithoutRewriting() = runBlocking {
+        val operations = FakeOperations(directory)
+        val finalizer = finalizer(operations)
+        val completed = snapshot().copy(
+            questions = mapOf("Q1" to "Question", "Entry" to "Survey note question"),
+            answers = mapOf("Q1" to "Answer", "Entry" to "Current note"),
+            extraMeta = mapOf("session_free_text" to "Current note")
+        )
+        val result = finalizer.finalize(completed, null, tag(), STAMP) as SurveyFinalizationResult.StagedPending
+        val bytes = result.file.readBytes()
+        val incomplete = completed.copy(status = SurveyCompletionStatus.INCOMPLETE)
+        assertTrue(finalizer.finalizeForRestart(incomplete, config(), tag(), STAMP) is SurveyFinalizationResult.Queued)
+        val changed = incomplete.copy(
+            answers = incomplete.answers + ("Entry" to "Edited note"),
+            extraMeta = mapOf("session_free_text" to "Edited note")
+        )
+        assertTrue(finalizer.finalizeForRestart(changed, config(), tag(), STAMP) is SurveyFinalizationResult.Failure)
+        assertTrue(bytes.contentEquals(result.file.readBytes()))
+        assertEquals(1, operations.stageCalls.get())
+    }
+
+    @Test fun metadataOnlyHistoricalArtifactIsReusedForRetryButFailsProjectedRestart() = runBlocking {
+        val operations = FakeOperations(directory)
+        val finalizer = finalizer(operations)
+        val historical = snapshot().copy(extraMeta = mapOf("session_free_text" to "Current note"))
+        val result = finalizer.finalize(historical, null, tag(), STAMP) as SurveyFinalizationResult.StagedPending
+        val bytes = result.file.readBytes()
+        val projected = historical.copy(
+            questions = historical.questions + ("Entry" to "Survey note question"),
+            answers = historical.answers + ("Entry" to "Current note"),
+            status = SurveyCompletionStatus.INCOMPLETE
+        )
+        assertTrue(finalizer.finalize(projected, null, tag(), STAMP) is SurveyFinalizationResult.StagedPending)
+        assertTrue(finalizer.finalizeForRestart(projected, config(), tag(), STAMP) is SurveyFinalizationResult.Failure)
+        assertTrue(bytes.contentEquals(result.file.readBytes()))
+        assertEquals(1, operations.stageCalls.get())
+    }
+
     private fun snapshot(surveyId: String = "survey-uuid") = SurveyFinalizationSnapshot(
         surveyId = surveyId,
         questions = mapOf("Q1" to "Question"),

@@ -92,6 +92,7 @@ class SurveySessionActivityRecreationTest {
             survey = ViewModelProvider(owner, surveyFactory(NavBackStack<NavKey>(FlowHome)))["survey", SurveyViewModel::class.java]
 
             survey.advanceToNext()
+            survey.setRunFreeText("Retained survey note")
             survey.setAnswer("kept draft", "Q1")
             assertEquals("Q1", survey.currentNodeId)
             playbackOwner = survey.questionSpeechOwner()
@@ -114,6 +115,8 @@ class SurveySessionActivityRecreationTest {
             assertSame(survey, restoredSurvey)
             assertEquals("Q1", restoredSurvey.currentNodeId)
             assertEquals("kept draft", restoredSurvey.getAnswer("Q1"))
+            assertEquals("Retained survey note", restoredSurvey.runNoteFreeText.value)
+            assertEquals("Retained survey note", restoredSurvey.createFinalizationSnapshot().answers["Start"])
 
             val restoredNav = NavBackStack<NavKey>(FlowHome, FlowAI)
             restoredSurvey.attachNavigation(restoredNav)
@@ -128,6 +131,7 @@ class SurveySessionActivityRecreationTest {
             val nextOwner = sessions.ownerFor(sessionKey)
             val nextSurvey = ViewModelProvider(nextOwner, surveyFactory(NavBackStack<NavKey>(FlowHome)))["survey", SurveyViewModel::class.java]
             assertEquals("Start", nextSurvey.currentNodeId)
+            assertTrue(nextSurvey.runNoteFreeText.value.isEmpty())
         }
 
         scenario.close()

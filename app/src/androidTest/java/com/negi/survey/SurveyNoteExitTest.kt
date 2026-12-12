@@ -142,6 +142,7 @@ class SurveyNoteExitTest {
         val record = pendingExport(id)
         assertEquals("incomplete", record.string("status"))
         assertEquals("Updated note", record.getValue("meta").jsonObject.string("session_free_text"))
+        assertEquals("Updated note", record.getValue("answers").jsonObject.getValue("Start").jsonObject.string("answer"))
         assertEquals("First answer", record.getValue("answers").jsonObject.getValue("Q1").jsonObject.string("answer"))
         assertEquals("achieved", record.getValue("ai_outcomes").jsonObject.string("Q1"))
         val followup = record.getValue("followups").jsonObject.getValue("Q1").jsonArray.single().jsonObject
@@ -150,6 +151,7 @@ class SurveyNoteExitTest {
         assertEquals(id, audio.string("survey_id"))
         assertEquals(voice.route.basename, audio.string("file"))
         assertEquals("survey_note", audio.string("prompt_kind"))
+        assertEquals(HOME_FREE_TEXT_QID, audio.string("question_id"))
         assertEquals("Survey Note", audio.string("prompt_text"))
     }
 
@@ -167,6 +169,7 @@ class SurveyNoteExitTest {
         val record = pendingExport(id)
         assertEquals("completed", record.string("status"))
         assertEquals("Run note", record.getValue("meta").jsonObject.string("session_free_text"))
+        assertEquals("Run note", record.getValue("answers").jsonObject.getValue("Start").jsonObject.string("answer"))
         assertEquals("Completed answer", record.getValue("answers").jsonObject.getValue("Q1").jsonObject.string("answer"))
     }
 

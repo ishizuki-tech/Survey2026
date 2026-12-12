@@ -100,7 +100,12 @@ fun ReviewScreen(
 
     // The first measure needs the current content to resolve the scroll bounds.
     val allQuestions by vm.questions.collectAsState()
-    val allAnswers by vm.answers.collectAsState()
+    val ordinaryAnswers by vm.answers.collectAsState()
+    val runNote by vm.runNoteFreeText.collectAsState()
+    val runActive by vm.isRunActive.collectAsState()
+    val allAnswers = remember(vm, ordinaryAnswers, runNote, runActive) {
+        vm.projectSurveyAnswers(ordinaryAnswers, runNote, runActive)
+    }
     val allFollowups by vm.followups.collectAsState()
 
     // Navigation 3 can keep the outgoing Review composed during its transition.
