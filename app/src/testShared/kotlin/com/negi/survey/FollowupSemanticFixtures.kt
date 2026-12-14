@@ -49,7 +49,7 @@ internal object FollowupSemanticFixtures {
         "Q16_PARTIAL" to "I sell to buyers who come to the village.",
         "Q07_COMPLETE" to "Yes, fall armyworms attacked my maize last season. They ate the leaves and cobs, and I lost about a quarter of the harvest.",
         "Q08_COMPLETE" to "I would accept losing up to ten percent of the harvest, that is about two bags per acre, to harvest 20 days earlier.",
-        "Q09_COMPLETE" to "If more than thirty percent of my plants are damaged by pests or diseases, I would change the maize variety.",
+        "Q09_COMPLETE" to "If pests or diseases cause me to lose three bags of maize, I would change my seed.",
         "Q10_COMPLETE" to "I would want a variety that matures in four months, tolerates drought and fall armyworm, and yields at least twenty bags per acre.",
         "Q11_COMPLETE" to "In a bad season, if I harvest at least ten bags per acre, I would still keep planting this variety.",
         "Q12_COMPLETE" to "Drought causes the greatest loss when maize is tasseling and silking, because the cobs do not fill well.",
@@ -218,7 +218,7 @@ internal object FollowupSemanticFixtures {
         private fun completeFixtures() = listOf(
             sourceFixture("Q07", FixtureCategory.COMPLETE, "Ndiyo, funza jeshi walishambulia mahindi yangu msimu uliopita. Walikula majani na masuke, nikapoteza karibu robo ya mavuno.", "No unresolved information; FAW occurrence and damage/loss are supplied.", "FAW occurrence, crop damage, and approximate harvest loss are supplied."),
             sourceFixture("Q08", FixtureCategory.COMPLETE, "Ningekubali kupoteza hadi asilimia kumi ya mavuno, yaani kama magunia mawili kwa ekari, ili nivune siku 20 mapema.", "No unresolved information; maximum acceptable loss is supplied.", "Ten percent / two bags per acre is supplied."),
-            sourceFixture("Q09", FixtureCategory.COMPLETE, "Kama zaidi ya asilimia thelathini ya mimea yangu itaharibiwa na wadudu au magonjwa, ningebadilisha aina ya mahindi.", "No unresolved information; damage threshold is supplied.", "More than thirty percent plant damage is supplied."),
+            sourceFixture("Q09", FixtureCategory.COMPLETE, "Kama wadudu au magonjwa wakinisababishia kupoteza magunia matatu ya mahindi, ningebadilisha mbegu yangu.", "No unresolved information; bags-lost threshold for changing seed is supplied.", "Three bags of maize lost to pests or diseases triggers a seed change.", expectedMissingIds = emptyList()),
             sourceFixture("Q10", FixtureCategory.COMPLETE, "Ningetaka aina inayokomaa kwa miezi minne, inayostahimili ukame na funza jeshi, na inayotoa angalau magunia ishirini kwa ekari.", "No unresolved information; priority traits and measurable criterion are supplied.", "Maturity, drought and FAW tolerance, and yield target are supplied."),
             sourceFixture("Q11", FixtureCategory.COMPLETE, "Msimu ukiwa mbaya, nikivuna angalau magunia kumi kwa ekari, bado ningeendelea kupanda aina hii.", "No unresolved information; minimum acceptable yield is supplied.", "Ten bags per acre is supplied."),
             sourceFixture("Q12", FixtureCategory.COMPLETE, "Ukame unaleta hasara kubwa zaidi wakati mahindi yanatoa kishada na hariri, kwa sababu masuke hayajai vizuri.", "No unresolved information; growth stage is supplied.", "Tasseling and silking stage is supplied."),
