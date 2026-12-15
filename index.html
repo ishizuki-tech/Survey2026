@@ -8,30 +8,30 @@
   <script id="release-metadata" type="application/json">{
   "repository": "ishizuki-tech/Survey2026",
   "stable_tag": "",
-  "source_commit_sha": "f6047200a0257dbebfdf690847d743b374e4d8eb",
-  "release_tag": "build-204-f604720",
+  "source_commit_sha": "129c0f8b89a9f43af34926fb93b07c70a6efc4ba",
+  "release_tag": "build-205-129c0f8",
   "branch": "main",
-  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-204-f604720",
-  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/Survey2026-f604720-release.apk",
+  "release_url": "https://github.com/ishizuki-tech/Survey2026/releases/tag/build-205-129c0f8",
+  "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-205-129c0f8/Survey2026-129c0f8-release.apk",
   "config_files": {
     "english": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/f6047200a0257dbebfdf690847d743b374e4d8eb/app/src/main/assets/survey_config10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/survey_config10.yaml",
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/129c0f8b89a9f43af34926fb93b07c70a6efc4ba/app/src/main/assets/survey_config10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-205-129c0f8/survey_config10.yaml",
       "sha256": "16199f57a919da2469df67e3fec61494a68ae8186b15967e2a17cc09c79a6a05"
     },
     "swahili": {
-      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/f6047200a0257dbebfdf690847d743b374e4d8eb/app/src/main/assets/survey_config_sw_10.yaml",
-      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/survey_config_sw_10.yaml",
+      "view_url": "https://github.com/ishizuki-tech/Survey2026/blob/129c0f8b89a9f43af34926fb93b07c70a6efc4ba/app/src/main/assets/survey_config_sw_10.yaml",
+      "download_url": "https://github.com/ishizuki-tech/Survey2026/releases/download/build-205-129c0f8/survey_config_sw_10.yaml",
       "sha256": "39348c2524ba93d2a9e2a8c872011d1a39646131d83882ea96486e901b890209"
     }
   },
-  "apk_name": "Survey2026-f604720-release.apk",
-  "apk_sha256": "6a00324f3ec8402c129444a2d23a4b25180dcc689968dd477e0c7d0222aaf317",
+  "apk_name": "Survey2026-129c0f8-release.apk",
+  "apk_sha256": "463fea26c98db372bafb9daead5314772422ebb91c7c24f1cde103a8608f41ae",
   "signing_cert_sha256": "d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea",
-  "short_sha": "f604720",
-  "run_id": "49031320825",
-  "run_number": "204",
-  "generated_utc": "2026-12-12T22:06:25Z",
+  "short_sha": "129c0f8",
+  "run_id": "49425214191",
+  "run_number": "205",
+  "generated_utc": "2026-12-15T00:12:36Z",
   "deployment_status": "CI validated",
   "verified_device": null
 }</script>
@@ -76,109 +76,80 @@
         <h2>Build provenance</h2>
         
         <p>
-        <strong>Source:</strong> <code>f6047200a0257dbebfdf690847d743b374e4d8eb</code></p>
+        <strong>Source:</strong> <code>129c0f8b89a9f43af34926fb93b07c70a6efc4ba</code></p>
         <p><strong>Deployment status:</strong> <code>CI validated</code></p>
         <p><strong>Verified device:</strong> <code>Not field-validated</code></p>
       </section>
-      <section class="config-files"><h2>What's New</h2><h3>fix(release): distinguish CI validation from field acceptance</h3><pre class="whats-new-body">## Summary
+      <section class="config-files"><h2>What's New</h2><h3>test(survey): align bilingual Q9 fixtures with bags-lost threshold</h3><pre class="whats-new-body">## Summary
 
-Correct production release metadata to distinguish successful CI validation from physical-device field acceptance.
+- Align English and Kiswahili Q9 COMPLETE fixtures with the December 9, 2026 Kiambu questionnaire.
+- Replace percentage-based plant damage with an explicit threshold of three bags of maize lost to pests or diseases before changing seed.
+- Add bilingual regression coverage for questionnaire wording, EVAL/FOLLOWUP prompts, fixture semantics, and expected AI decisions.
 
-Related to #221.
+## Scope
 
-## Problem
+- `EnglishConfigurationFixtureTest.kt`
+- `FollowupSemanticFixtures.kt`
 
-The production release workflow previously assigned `Field validated` status and a fixed Samsung SM-S731U device record to every production release, regardless of build-specific field-validation evidence.
+Test-only changes: 2 files, 27 insertions, 2 deletions.
 
-These unsupported claims were propagated consistently across GitHub Release notes, embedded metadata, `gh-pages/latest.json`, and the production download page.
-
-## Changes
-
-- Default automated production releases to `CI validated`.
-- Set `verified_device` explicitly to `null`.
-- Display `Not field-validated` in human-readable release information.
-- Apply the corrected metadata contract consistently across all three workflow metadata-generation paths.
-- Strengthen parity validation to reject invalid deployment-status and verified-device combinations.
-- Validate human-readable provenance information against machine-readable metadata.
-- Preserve compatibility with legitimate historical field-validation metadata.
-- Add offline regression tests covering metadata contracts, publication surfaces, artifact identities, and actual workflow-generation paths.
-
-## Modified Files
-
-- `.github/workflows/AndroidBuild.yml`
-- `tools/validate_release_parity.py`
-- `tools/test_validate_release_parity.py` (new)
+No production code, survey YAML, AI prompts, scoring, routing, export contracts, or native runtime changes.
 
 ## Validation
 
-- 23/23 offline regression tests passed.
-- All 16 workflow shell steps passed syntax validation.
-- Four embedded Python programs compiled successfully.
-- Workflow YAML parsed successfully.
-- Actual metadata-generation paths were exercised using local transport doubles.
-- `git diff --check` passed.
+- [x] Q9 focused tests: 7 passed.
+- [x] Questionnaire regression tests: 220 passed.
+- [x] Full JVM suite: 811 passed; zero failures, errors, or skips.
+- [x] Debug and instrumentation APK builds.
+- [x] Targeted emulator instrumentation: all 32 selected tests have passing evidence across two runs.
+- [x] Independent local diff review.
+- [x] Git diff checks.
+- [ ] GitHub CI.
 
-No Android APK builds, device operations, production uploads, or real-model inference were performed during local validation.
+One Swahili Q6 instrumentation test failed during the initial run and passed unchanged on a targeted rerun. A clean single-run 32/32 result is not claimed.
 
-Live GitHub Actions validation remains pending.
+## Remaining acceptance
 
-## Preserved Behavior
+- Bounded bilingual Q9 real-model EVAL validation.
+- Introduction TTS audible and physical-device acceptance.
+- Q3 downstream age-category classification.
+- Remaining questionnaire wording and field acceptance decisions.
 
-- Android application behavior.
-- Questionnaire configuration and survey routing.
-- Production build and signing configuration.
-- Release triggers, naming, and tagging.
-- APK and QR asset generation.
-- Artifact identity and checksum validation.
-- Pages publication and concurrency controls.
-- Branch APK Preview behavior.
+No real-model inference or physical-device testing was performed.
 
-## Post-Merge Publication
+## Related issue
 
-Historical metadata corrections for Builds #200 and #201 have been prepared but not published.
+Refs #221
 
-After merging:
-
-- Verify the resulting production release and download page.
-- Confirm `CI validated` status and explicit `verified_device: null` across all publication surfaces.
-- Apply separately authorized, body-only corrections to Builds #200 and #201.
-- Preserve existing APKs, release assets, tags, signing identities, checksums, and download URLs.
-- Do not overwrite a newer production download page with prepared Build #201 metadata.
-- Perform independent post-publication parity verification.
-
-## Remaining Limitations
-
-CI validation does not establish physical-device field acceptance. Field-validation claims require explicit, build-specific evidence.
-
-Issue #221 remains open pending its remaining acceptance requirements.</pre></section>
-      <a class="download" href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/Survey2026-f604720-release.apk">Download APK</a>
+This PR resolves the confirmed Q9 fixture inconsistency without closing the broader questionnaire alignment issue.</pre></section>
+      <a class="download" href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-205-129c0f8/Survey2026-129c0f8-release.apk">Download APK</a>
       <p class="note">Direct GitHub Release asset. No ZIP extraction is required.</p>
       <section class="config-files">
         <h2>Config files included in this APK</h2>
         <p class="note">These config files were extracted from the exact APK build shown on this page.</p>
-        <p><strong>English — survey_config10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/f6047200a0257dbebfdf690847d743b374e4d8eb/app/src/main/assets/survey_config10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/survey_config10.yaml">Download</a><br><code>SHA-256: 16199f57a919da2469df67e3fec61494a68ae8186b15967e2a17cc09c79a6a05</code></p>
-        <p><strong>Swahili — survey_config_sw_10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/f6047200a0257dbebfdf690847d743b374e4d8eb/app/src/main/assets/survey_config_sw_10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/survey_config_sw_10.yaml">Download</a><br><code>SHA-256: 39348c2524ba93d2a9e2a8c872011d1a39646131d83882ea96486e901b890209</code></p>
+        <p><strong>English — survey_config10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/129c0f8b89a9f43af34926fb93b07c70a6efc4ba/app/src/main/assets/survey_config10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-205-129c0f8/survey_config10.yaml">Download</a><br><code>SHA-256: 16199f57a919da2469df67e3fec61494a68ae8186b15967e2a17cc09c79a6a05</code></p>
+        <p><strong>Swahili — survey_config_sw_10.yaml</strong><br><a href="https://github.com/ishizuki-tech/Survey2026/blob/129c0f8b89a9f43af34926fb93b07c70a6efc4ba/app/src/main/assets/survey_config_sw_10.yaml">View in browser</a> · <a href="https://github.com/ishizuki-tech/Survey2026/releases/download/build-205-129c0f8/survey_config_sw_10.yaml">Download</a><br><code>SHA-256: 39348c2524ba93d2a9e2a8c872011d1a39646131d83882ea96486e901b890209</code></p>
       </section>
       <div class="qr-panel">
-        <div class="qr-box"><img src="qr.png" alt="QR code that downloads the Survey2026 APK for build-204-f604720" width="300" height="300"></div>
-        <div><h2>Scan with Android</h2><p class="subtitle">This QR code downloads the APK for this build (build-204-f604720).</p><code>https://github.com/ishizuki-tech/Survey2026/releases/download/build-204-f604720/Survey2026-f604720-release.apk</code></div>
+        <div class="qr-box"><img src="qr.png" alt="QR code that downloads the Survey2026 APK for build-205-129c0f8" width="300" height="300"></div>
+        <div><h2>Scan with Android</h2><p class="subtitle">This QR code downloads the APK for this build (build-205-129c0f8).</p><code>https://github.com/ishizuki-tech/Survey2026/releases/download/build-205-129c0f8/Survey2026-129c0f8-release.apk</code></div>
       </div>
       <div class="grid">
-        <div class="item"><span class="label">Release tag</span><code>build-204-f604720</code></div>
+        <div class="item"><span class="label">Release tag</span><code>build-205-129c0f8</code></div>
         <div class="item"><span class="label">Branch</span><code>main</code></div>
-        <div class="item"><span class="label">Commit SHA</span><code>f604720</code></div>
-        <div class="item"><span class="label">APK filename</span><code>Survey2026-f604720-release.apk</code></div>
-        <div class="item"><span class="label">Workflow run number</span><code>204</code></div>
-        <div class="item"><span class="label">APK SHA-256</span><code>6a00324f3ec8402c129444a2d23a4b25180dcc689968dd477e0c7d0222aaf317</code></div>
+        <div class="item"><span class="label">Commit SHA</span><code>129c0f8</code></div>
+        <div class="item"><span class="label">APK filename</span><code>Survey2026-129c0f8-release.apk</code></div>
+        <div class="item"><span class="label">Workflow run number</span><code>205</code></div>
+        <div class="item"><span class="label">APK SHA-256</span><code>463fea26c98db372bafb9daead5314772422ebb91c7c24f1cde103a8608f41ae</code></div>
         <div class="item"><span class="label">Signing certificate SHA-256</span><code>d6edef47ec6734a46122ab7fddb5e4f17d19d4d51ae3eaddfb32f309ee5036ea</code></div>
-        <div class="item"><span class="label">Generated timestamp</span><code>2026-12-12T22:06:25Z</code></div>
+        <div class="item"><span class="label">Generated timestamp</span><code>2026-12-15T00:12:36Z</code></div>
       </div>
       <div class="links">
-        <a href="https://github.com/ishizuki-tech/Survey2026/releases/tag/build-204-f604720">GitHub Release</a>
-        <a href="https://github.com/ishizuki-tech/Survey2026/actions/runs/49031320825">GitHub Actions run</a>
+        <a href="https://github.com/ishizuki-tech/Survey2026/releases/tag/build-205-129c0f8">GitHub Release</a>
+        <a href="https://github.com/ishizuki-tech/Survey2026/actions/runs/49425214191">GitHub Actions run</a>
         <a href="https://github.com/ishizuki-tech/Survey2026">Repository</a>
       </div>
-      <footer>Survey2026 release metadata generated 2026-12-12T22:06:25Z.</footer>
+      <footer>Survey2026 release metadata generated 2026-12-15T00:12:36Z.</footer>
     </section>
   </main>
 </body>
